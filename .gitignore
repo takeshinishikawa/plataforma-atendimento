@@ -1,0 +1,5 @@
+node_modules/
+evals/resultados/
+evals/meus/
+*.sqlite
+.env

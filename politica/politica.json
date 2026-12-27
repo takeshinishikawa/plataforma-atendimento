@@ -1,0 +1,49 @@
+{
+  "versoes": [
+    {
+      "versao": 1,
+      "vigente_desde": "2026-12-27",
+      "situacao": "publicada",
+      "aprovada_por": "sponsor do projeto (o aval do jurídico é fictício)",
+      "regras": [
+        { "codigo": "A1", "tipo": "arrependimento", "titulo": "Prazo",
+          "texto": "O cliente pode desistir em até {{A1.dias}} dias corridos depois de receber o produto, sem dar motivo. A contagem começa no dia seguinte à entrega.",
+          "campos": { "dias": { "valor": 7, "melhor": "maior", "minimo_legal": 7, "fonte": "CDC, art. 49" } } },
+        { "codigo": "A2", "tipo": "arrependimento", "titulo": "Dinheiro de volta",
+          "texto": "A loja devolve tudo o que foi pago, inclusive o frete da compra. O financeiro inicia o estorno assim que recebe o pedido.", "campos": {} },
+        { "codigo": "A3", "tipo": "arrependimento", "titulo": "Frete da devolução",
+          "texto": "É por conta da loja.", "campos": {} },
+        { "codigo": "A4", "tipo": "arrependimento", "titulo": "Caixa aberta",
+          "texto": "Abrir a caixa não tira o direito de desistir.", "campos": {} },
+        { "codigo": "A5", "tipo": "arrependimento", "titulo": "Sinal de uso ou dano",
+          "texto": "Uma pessoa avalia. A IA não responde.", "campos": {} },
+        { "codigo": "A6", "tipo": "arrependimento", "titulo": "Confirmação",
+          "texto": "O cliente recebe na hora a confirmação de que o pedido de desistência chegou.", "campos": {} },
+        { "codigo": "D1", "tipo": "defeito", "titulo": "Prazo para reclamar",
+          "texto": "O cliente tem {{D1.dias}} dias depois da entrega. Todos os produtos da loja são duráveis.",
+          "campos": { "dias": { "valor": 90, "melhor": "maior", "minimo_legal": 90, "fonte": "CDC, art. 26" } } },
+        { "codigo": "D2", "tipo": "defeito", "titulo": "Conserto",
+          "texto": "A loja tem até {{D2.dias}} dias para resolver. Se o produto for essencial para o cliente, ou o conserto o desvalorizar, a escolha da regra D3 pode ser imediata. Uma pessoa avalia.",
+          "campos": { "dias": { "valor": 30, "melhor": "menor", "maximo_legal": 30, "fonte": "CDC, art. 18" } } },
+        { "codigo": "D3", "tipo": "defeito", "titulo": "Se não resolver no prazo da regra D2",
+          "texto": "O cliente escolhe: {{D3.opcoes}}. A loja apresenta todas as opções e não escolhe por ele.",
+          "campos": { "opcoes": { "valor": ["outro produto igual", "dinheiro de volta", "desconto no preço"], "fonte": "CDC, art. 18" } } },
+        { "codigo": "D4", "tipo": "defeito", "titulo": "Defeito que aparece depois de {{D1.dias}} dias",
+          "texto": "Pode ser defeito oculto. Uma pessoa avalia.", "campos": {} },
+        { "codigo": "D5", "tipo": "defeito", "titulo": "Garantia do fabricante",
+          "texto": "Soma com a garantia da lei, não a substitui.", "campos": {} },
+        { "codigo": "D6", "tipo": "defeito", "titulo": "O que pedir ao cliente",
+          "texto": "Número do pedido, descrição do problema e uma foto ou vídeo. Nada além disso.", "campos": {} },
+        { "codigo": "E1", "tipo": "atraso", "titulo": "Dentro do prazo prometido",
+          "texto": "Informar a situação do rastreio e a data prometida.", "campos": {} },
+        { "codigo": "E2", "tipo": "atraso", "titulo": "Prazo vencido",
+          "texto": "O cliente escolhe: {{E2.opcoes}}.",
+          "campos": { "opcoes": { "valor": ["continuar esperando", "receber um produto equivalente", "cancelar com devolução total"], "fonte": "CDC, art. 35" } } },
+        { "codigo": "E3", "tipo": "atraso", "titulo": "Consta entregue, mas o cliente não recebeu",
+          "texto": "A loja abre apuração com a transportadora e avisa o cliente. A IA pode reunir os dados; quem abre a apuração é uma pessoa.", "campos": {} },
+        { "codigo": "E4", "tipo": "atraso", "titulo": "Nova data",
+          "texto": "Só informar data que veio do rastreio. Nunca estimar.", "campos": {} }
+      ]
+    }
+  ]
+}

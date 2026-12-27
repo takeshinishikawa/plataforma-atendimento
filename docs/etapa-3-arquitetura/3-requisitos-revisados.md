@@ -21,6 +21,11 @@ A pergunta para cada um: **se eu tirar, o que quebra?** O texto original continu
 - *Nasceu de:* leitura da OWASP sobre vazamento. As entrevistas não pegaram.
 - *Passa se:* 10 casos com remetente diferente vão todos para pessoa.
 
+**RF17. Um prazo, um lugar.** Cada prazo ou lista de opções existe só num campo da regra.
+- *Nasceu de:* uma pergunta do sponsor ao ler esta etapa.
+- *Passa se:* mudar o campo de A1 de 7 para 10 muda o cálculo, o texto da regra, o pedido ao modelo e a resposta pronta; nenhum prazo aparece escrito no código; e a política recusa valor abaixo da lei. **Este teste já existe** em `testes/regras.test.ts`.
+- *Pedido antigo:* fica com o prazo melhor para o cliente. Também tem teste.
+
 ## Ficaram como estavam
 
 | Requisito | Se tirar, o que quebra |
@@ -42,11 +47,11 @@ A pergunta para cada um: **se eu tirar, o que quebra?** O texto original continu
 | RQ6 trocar peças | Só serve ao Salesforce |
 | RQ8 simplicidade | "Morre", como disse o Renato |
 
-**Conta:** 23 − 3 + 1 = **21**.
+**Conta:** 23 − 3 + 2 = **22**.
 
 ## Em que etapa cada um é testado
 
-- **Etapa 4:** RF03, RF06, RF07, RQ4, com um protótipo mínimo.
+- **Etapa 4:** RF03, RF06, RF07, RQ4, com um protótipo mínimo, e RF17.
 - **Etapa 5:** RF05, RF08, RF09, RF16, RQ1, RQ2, RQ3, e os da etapa 4 de novo.
 - **Etapa 6:** RF01, RF04, RF10 a RF14, RQ6, RQ7.
 - **Etapa 7:** tudo de novo, em paralelo.

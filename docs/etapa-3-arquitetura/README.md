@@ -5,6 +5,8 @@
 Leitura: uns 15 minutos. Quem escreve é o agente de IA que fez a etapa; quem decide é o sponsor.
 Anexos: [tecnologias](1-tecnologias.md) · [guardrails](2-guardrails.md) · [requisitos revisados](3-requisitos-revisados.md) · [respostas das perguntas](4-respostas.md)
 
+> **Decidido em 27/12/2026:** busca simples, comparando com as outras na etapa 4. O sponsor também achou um furo: o desenho não dizia onde os prazos ficam. A seção 6 foi completada, e os requisitos passaram de 21 para 22.
+
 ## Em 1 minuto
 
 **Um programa só, um arquivo de banco e um modelo local.** Nada de microsserviços, fila separada ou banco vetorial.
@@ -20,7 +22,7 @@ Anexos: [tecnologias](1-tecnologias.md) · [guardrails](2-guardrails.md) · [req
 2. Li as páginas da OWASP que na etapa 1 só tinha visto pelo título.
 3. Conferi versão e licença de cada tecnologia na fonte.
 4. Desenhei o sistema e procurei onde ele quebra.
-5. Questionei os 23 requisitos. Ficaram 21.
+5. Questionei os 23 requisitos. Ficaram 22.
 
 ## 2. As partes
 
@@ -127,6 +129,25 @@ O texto do agente passa pela **mesma conferência** do fluxo. Trocar um pelo out
 2. A política inteira, já que é curta.
 3. Busca por significado, com embeddings.
 
+### Onde ficam os prazos
+
+A pergunta foi do sponsor: se um prazo mudar, como garantir que nenhum trecho fique desatualizado?
+
+**Cada prazo é um campo da própria regra, e só existe ali.** A regra A1 tem o campo "dias", com o valor 7. O cálculo, o texto da regra e a resposta ao cliente leem esse campo.
+
+- **Quem edita:** a página da política, com aprovação de outra pessoa e versão nova.
+- **Trava da lei:** o campo guarda o mínimo ou o máximo legal. O sistema recusa publicar A1 com 5 dias.
+- **Trava do esquecimento:** o sistema recusa um número escrito à mão dentro do texto da regra.
+
+**O que estava repetido.** Procurei outros casos e achei quatro:
+
+1. O prazo da regra D1 aparecia de novo em D4. Agora D4 aponta para D1.
+2. O prazo de D2 aparecia de novo em D3. Agora D3 cita a regra, não o número.
+3. As opções do cliente em D3 e E2 iriam para o texto da regra e para as respostas. Viraram uma lista só.
+4. Limites internos, como o alerta do terceiro dia e os 6 passos do agente, estavam só nos documentos. Foram para `config/limites.json`. Quem os muda é o TI, porque não são promessa ao cliente.
+
+**E um pedido feito antes da mudança?** Vale o prazo melhor para o cliente: o do dia da compra ou o atual. Se a loja oferecia 15 dias e baixou para 7, quem comprou antes continua com 15. Se subiu de 7 para 15, quem comprou antes também ganha. É escolha da loja, apoiada na ideia de que a oferta vincula (CDC, art. 30), e um jurídico real precisaria confirmar.
+
 A busca fica atrás de uma peça só. Uma empresa com 300 páginas de política troca a peça, não o sistema.
 
 ## 7. Quando algo falha
@@ -190,12 +211,12 @@ A OWASP afirma que [não há prevenção confiável](https://github.com/GenAI-Se
 
 ## 12. O que mudou nos requisitos
 
-Dos 23, ficaram 21. Os detalhes estão em [requisitos revisados](3-requisitos-revisados.md).
+Dos 23, ficaram 22. Os detalhes estão em [requisitos revisados](3-requisitos-revisados.md).
 
 - **Saiu do nosso código:** confirmar o recebimento (RF02). O Salesforce [já faz isso](https://help.salesforce.com/s/articleView?language=en_US&id=creating_auto-response_rules.htm&type=5) para e-mail e formulário. No WhatsApp, falta verificar.
 - **Juntou:** pedir uma pessoa (RF15) entrou nos motivos de encaminhamento (RF09).
 - **Virou restrição:** custo zero (RQ5) limita as escolhas, não é algo que o sistema faz.
-- **Entrou:** conferir o dono do pedido (RF16).
+- **Entraram:** conferir o dono do pedido (RF16) e ter cada prazo num lugar só (RF17, pergunta do sponsor).
 - **Encolheram:** alerta de prazo, teste da política e painel.
 
 ## 13. O que ficou de fora para manter simples

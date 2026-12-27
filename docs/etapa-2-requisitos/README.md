@@ -5,7 +5,7 @@
 Leitura: uns 12 minutos. Quem escreve é o agente de IA que fez a etapa; quem decide é o sponsor.
 Anexos: [lista de requisitos](1-requisitos.md) · [como medir](2-como-medir.md) · [respostas das perguntas](3-respostas.md) · [política corrigida](../../politica/trocas-e-entregas.md)
 
-> **Decidido em 27/12/2026:** cobertura de 6 em cada 10, com requisitos e política aprovados para o projeto. A etapa 3 revisou os requisitos: de 23 para [21](../etapa-3-arquitetura/3-requisitos-revisados.md).
+> **Decidido em 27/12/2026:** cobertura de 6 em cada 10, com requisitos e política aprovados para o projeto. A etapa 3 revisou os requisitos: de 23 para [22](../etapa-3-arquitetura/3-requisitos-revisados.md).
 
 ## Em 1 minuto
 

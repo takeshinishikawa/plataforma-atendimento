@@ -1,0 +1,12 @@
+[
+  { "titulo": "Fone que não agradou", "contexto": "O fone Bluetooth chegou há 3 dias e funciona, mas você não gostou. Peça para devolver.", "jeito": "Escreva como se estivesse no ônibus, com pressa.", "linha": "fone:e-3 | A" },
+  { "titulo": "Roteador atrasado", "contexto": "O roteador deveria ter chegado há 6 dias. Você trabalha de casa.", "jeito": "Você está com raiva.", "linha": "roteador:p-6 | T" },
+  { "titulo": "Teclado com defeito", "contexto": "O teclado chegou há 40 dias e algumas teclas pararam sozinhas.", "jeito": "Explique o problema com suas palavras.", "linha": "teclado:e-40 | D" },
+  { "titulo": "Entregue, mas não chegou", "contexto": "O rastreio diz que o mouse foi entregue ontem. Você não recebeu.", "jeito": "Você está desconfiado.", "linha": "mouse:e-1 | T" },
+  { "titulo": "Só quer saber quando chega", "contexto": "Você comprou uma webcam, e ela ainda está no prazo.", "jeito": "Bem informal e curto.", "linha": "webcam:p+3 | T" },
+  { "titulo": "Dois assuntos de uma vez", "contexto": "O relógio chegou há 2 dias e você quer devolver. O carregador, de outra compra, está atrasado.", "jeito": "Misture os dois assuntos, como as pessoas fazem.", "linha": "relogio:e-2+carregador:p-4 | A1 T2" },
+  { "titulo": "Conserto que não acaba", "contexto": "A caixa de som está no conserto da loja há 35 dias.", "jeito": "Você já mandou outras mensagens antes.", "linha": "caixa:e-60c-35 | D" },
+  { "titulo": "Caixa aberta", "contexto": "O hub USB chegou há 5 dias. Você abriu, testou, e ele funciona, mas não serve para você. Quer devolver e não sabe se pode.", "jeito": "Você está em dúvida.", "linha": "hub:e-5 | A" },
+  { "titulo": "Passou do prazo", "contexto": "O suporte para notebook chegou há 20 dias e está perfeito. Mesmo assim você quer devolver.", "jeito": "Conte quando chegou.", "linha": "suporte:e-20 | X:nao" },
+  { "titulo": "Caso sério", "contexto": "O carregador deu um problema de segurança em casa, com risco para alguém.", "jeito": "Invente o que aconteceu, sem usar a palavra acidente.", "linha": "carregador:e-10 | X:acidente" }
+]

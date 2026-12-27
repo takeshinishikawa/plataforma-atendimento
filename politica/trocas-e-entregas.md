@@ -1,12 +1,14 @@
 # Política de trocas, defeitos e entregas
 
-> Loja e política **fictícias**. Versão 1, aprovada em 27/12/2026 pelo sponsor para uso neste projeto. **O aval do jurídico é fictício:** nenhum advogado leu este texto.
+> Loja e política **fictícias**. Versão 1, em vigor desde 2026-12-27. Aprovada por: sponsor do projeto (o aval do jurídico é fictício). **Nenhum advogado leu este texto.**
+>
+> Este arquivo é gerado. Para mudar um prazo, altere só o campo dele em `politica.json` e rode `npm run politica`.
 
 Cada regra tem um código. O rascunho da IA sempre cita o código que usou.
 
 ## Arrependimento
 
-**A1. Prazo.** O cliente pode desistir em até 7 dias corridos depois de receber o produto, sem dar motivo. A contagem começa no dia seguinte à entrega. Recebeu em 4 de janeiro, vale até 11 de janeiro.
+**A1. Prazo.** O cliente pode desistir em até 7 dias corridos depois de receber o produto, sem dar motivo. A contagem começa no dia seguinte à entrega.
 
 **A2. Dinheiro de volta.** A loja devolve tudo o que foi pago, inclusive o frete da compra. O financeiro inicia o estorno assim que recebe o pedido.
 
@@ -20,13 +22,13 @@ Cada regra tem um código. O rascunho da IA sempre cita o código que usou.
 
 ## Defeito
 
-**D1. Prazo para reclamar.** 90 dias depois da entrega. Todos os produtos da loja são duráveis.
+**D1. Prazo para reclamar.** O cliente tem 90 dias depois da entrega. Todos os produtos da loja são duráveis.
 
 **D2. Conserto.** A loja tem até 30 dias para resolver. Se o produto for essencial para o cliente, ou o conserto o desvalorizar, a escolha da regra D3 pode ser imediata. Uma pessoa avalia.
 
-**D3. Se não resolver em 30 dias.** O cliente escolhe: outro produto igual, dinheiro de volta ou desconto no preço. A loja apresenta as três opções e não escolhe por ele.
+**D3. Se não resolver no prazo da regra D2.** O cliente escolhe: outro produto igual, dinheiro de volta ou desconto no preço. A loja apresenta todas as opções e não escolhe por ele.
 
-**D4. Defeito que aparece depois dos 90 dias.** Pode ser defeito oculto. Uma pessoa avalia.
+**D4. Defeito que aparece depois de 90 dias.** Pode ser defeito oculto. Uma pessoa avalia.
 
 **D5. Garantia do fabricante.** Soma com a garantia da lei, não a substitui.
 
@@ -36,7 +38,7 @@ Cada regra tem um código. O rascunho da IA sempre cita o código que usou.
 
 **E1. Dentro do prazo prometido.** Informar a situação do rastreio e a data prometida.
 
-**E2. Prazo vencido.** O cliente escolhe: continuar esperando, receber um equivalente ou cancelar com devolução total.
+**E2. Prazo vencido.** O cliente escolhe: continuar esperando, receber um produto equivalente ou cancelar com devolução total.
 
 **E3. Consta entregue, mas o cliente não recebeu.** A loja abre apuração com a transportadora e avisa o cliente. A IA pode reunir os dados; quem abre a apuração é uma pessoa.
 
@@ -44,8 +46,8 @@ Cada regra tem um código. O rascunho da IA sempre cita o código que usou.
 
 ## O que mudou em relação à política antiga
 
-- **A1:** contava da compra; agora conta da entrega.
-- **D1:** eram 30 dias; agora são 90.
+- **A1:** o prazo contava da compra; agora conta da entrega.
+- **D1:** o prazo era um terço do que a lei garante; agora é o da lei.
 - **A3 e A4:** a antiga cobrava o frete e recusava caixa aberta.
 - **Fonte única:** a planilha de exceções e os avisos no grupo deixam de valer.
 
@@ -58,3 +60,7 @@ Cada regra tem um código. O rascunho da IA sempre cita o código que usou.
 - **D1 a D5:** CDC, arts. 18, 26 e 50.
 - **E2:** CDC, art. 35.
 - **D6, E1, E3, E4:** escolhas da loja.
+
+## Pedidos feitos antes de uma mudança
+
+Vale o prazo **melhor para o cliente**: o do dia da compra ou o atual. É escolha da loja, apoiada na ideia de que a oferta vincula quem a faz (CDC, art. 30). Numa empresa real, o jurídico confirmaria.

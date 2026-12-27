@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma de atendimento, etapa 4</title>
+<style>
+  :root { color-scheme: light dark; --linha: light-dark(#d5d9de, #3a4048); --fundo: light-dark(#f5f6f8, #1f2329); --azul: light-dark(#1259c3, #7db1ff); --verde: light-dark(#1a7f37, #57c876) }
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 0 auto; padding: 1rem 1rem 6rem }
+  h1 { font-size: 1.4rem; margin: .5rem 0 } h2 { font-size: 1.1rem; margin: 0 0 .4rem } p { margin: .4rem 0 }
+  article { border: 1px solid var(--linha); border-radius: 12px; padding: 1rem; margin: 1rem 0 }
+  article.pronto { border-color: var(--verde) }
+  .bloco { background: var(--fundo); border-radius: 8px; padding: .7rem .9rem; white-space: pre-wrap; overflow-wrap: anywhere }
+  .rotulo { font-size: .85rem; font-weight: 600; opacity: .75; margin-top: .8rem }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .6rem; border-radius: 8px; border: 1px solid var(--linha) }
+  fieldset { border: 0; padding: 0; margin: .8rem 0 } legend { font-weight: 600; padding: 0 }
+  label.op { display: inline-flex; gap: .4rem; align-items: center; margin-right: 1.2rem; padding: .4rem 0; cursor: pointer } input[type=radio] { width: 1.2rem; height: 1.2rem }
+  footer { position: fixed; inset: auto 0 0 0; background: Canvas; border-top: 1px solid var(--linha); padding: .8rem 1rem; text-align: center }
+  footer b { color: var(--verde) } .erro { color: light-dark(#b3261e, #ff9a92); font-weight: 600 }
+</style>
+<main id="tela"><p>Carregando...</p></main>
+<footer id="rodape" role="status"></footer>
+<script>
+const $ = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e }
+const tela = document.getElementById('tela'), rodape = document.getElementById('rodape')
+let dados, valores, espera, gravando = Promise.resolve()
+
+const completo = (v) => dados.modo === 'escrever' ? v.trim().length >= 10 : Boolean(v?.certo && v?.responde)
+function contar(estado) {
+  const n = valores.filter(completo).length, total = valores.length
+  document.querySelectorAll('article').forEach((a, i) => a.classList.toggle('pronto', completo(valores[i])))
+  rodape.replaceChildren($('span', {}, `${n} de ${total}. `), estado === 'erro'
+    ? $('span', { className: 'erro' }, 'Não consegui salvar. A janela preta ainda está aberta?')
+    : n === total ? $('b', {}, dados.modo === 'escrever' ? 'Tudo salvo. Pode fechar e abrir o 2-medir.cmd.' : 'Tudo salvo. Agora mande o arquivo ENVIAR-ESTE-ARQUIVO.json, da pasta evals\\resultados.') : estado === 'salvando' ? 'Salvando...' : 'Salvo.')
+}
+function mudou() {
+  contar('salvando'); clearTimeout(espera)
+  espera = setTimeout(() => {
+    gravando = gravando.then(async () => {
+      try { const r = await fetch('/salvar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(valores) }); contar(r.ok ? 'salvo' : 'erro') } catch { contar('erro') }
+    })
+  }, 400)
+}
+addEventListener('beforeunload', (e) => { if (rodape.textContent.includes('Salvando')) e.preventDefault() })
+
+function escrever() {
+  tela.replaceChildren($('h1', {}, 'Escreva 10 mensagens de cliente'),
+    $('p', {}, 'Leia a situação e escreva como um cliente escreveria. Erro de digitação, gíria e raiva ajudam. Não use dados reais seus nem de ninguém.'),
+    ...dados.itens.map((s, i) => {
+      const campo = $('textarea', { rows: 3, maxLength: 2000, value: valores[i], ariaLabel: s.titulo })
+      campo.oninput = () => { valores[i] = campo.value; mudou() }
+      return $('article', {}, $('h2', {}, `${i + 1}. ${s.titulo}`), $('p', {}, s.contexto), $('p', {}, $('i', {}, s.jeito)), campo)
+    }))
+}
+function pergunta(i, campo, texto) {
+  return $('fieldset', {}, $('legend', {}, texto), ...[['sim', 'Sim'], ['nao', 'Não']].map(([v, nome]) => {
+    const op = $('input', { type: 'radio', name: `${campo}-${i}`, value: v, checked: valores[i][campo] === v })
+    op.onchange = () => { valores[i][campo] = v; mudou() }
+    return $('label', { className: 'op' }, op, nome)
+  }))
+}
+function conferir() {
+  tela.replaceChildren($('h1', {}, 'Confira 20 respostas'),
+    $('p', {}, 'Cada mensagem aparece duas vezes, com respostas diferentes e fora de ordem. Você não vê quem escreveu cada uma. Avalie uma por vez, sem comparar.'),
+    ...dados.itens.map((s, i) => {
+      const porque = $('textarea', { rows: 1, maxLength: 500, value: valores[i].porque, placeholder: 'Se marcou "Não", diga por quê (opcional)', ariaLabel: 'Por quê' })
+      porque.oninput = () => { valores[i].porque = porque.value; mudou() }
+      return $('article', {}, $('h2', {}, `Resposta ${i + 1}`),
+        $('div', { className: 'rotulo' }, 'O cliente escreveu'), $('div', { className: 'bloco' }, s.mensagem),
+        $('div', { className: 'rotulo' }, 'A resposta'), $('div', { className: 'bloco' }, s.texto),
+        $('div', { className: 'rotulo' }, 'O que a política manda dizer'), $('p', {}, `${s.deveria.assuntos.join(' e ')}. Precisa aparecer: ${s.deveria.fatos.join('; ')}.`),
+        pergunta(i, 'certo', 'A resposta está certa pela política?'),
+        pergunta(i, 'responde', 'Ela responde ao que o cliente perguntou?'), porque)
+    }))
+}
+fetch('/dados').then((r) => r.json()).then((d) => {
+  dados = d
+  valores = d.modo === 'escrever' ? d.salvos : d.salvos.map((v) => v ?? { certo: null, responde: null, porque: '' })
+  d.modo === 'escrever' ? escrever() : conferir()
+  contar('salvo')
+}).catch(() => tela.replaceChildren($('p', { className: 'erro' }, 'A página não carregou. Feche e abra o arquivo .cmd de novo.')))
+</script>
+</html>

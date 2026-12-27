@@ -1,0 +1,13 @@
+# Anexo 3: Respostas
+
+1. **Porque ajustar olhando a prova é estudar com o gabarito.** O sistema ficaria bom naqueles casos, e o número não diria nada sobre os próximos.
+
+2. **Não.** Só se ela tiver saldo pelo menos 5 casos melhor. No empate, fica a simples, que tem menos peças para manter.
+
+3. **É o piso.** Sem ele, 70% de acerto parece bom. Com ele, dá para saber quanto a IA acrescenta ao que palavras-chave e texto pronto já fazem.
+
+4. **Para a sua opinião não ser influenciada.** Quem sabe que o texto é da IA tende a procurar defeito ou a perdoar.
+
+5. **Só no campo da regra A1, na política.** O cálculo, o texto e a resposta mudam juntos. Quem comprou quando eram 7 dias também ganha os 10, porque vale o melhor para o cliente.
+
+6. **Ele prova que o programa funciona:** retoma, conta, corrige e avisa. Não prova nada sobre a qualidade dos modelos, porque o falso já conhece as respostas.

@@ -1,0 +1,9 @@
+{
+  "_leia": "Limites de operação do sistema. Não são promessas ao cliente: quem os muda é o TI. Os prazos do cliente ficam em politica/politica.json.",
+  "resposta": { "prazo_dias": 5, "alerta_no_dia": 3 },
+  "mensagem": { "maximo_caracteres": 8000 },
+  "rascunho": { "minimo_caracteres": 60, "maximo_caracteres": 1800, "segundos_alvo": 60 },
+  "agente": { "maximo_passos": 6, "maximo_segundos": 90 },
+  "tela": { "aprovacao_rapida_segundos": 5 },
+  "guarda": { "texto_meses": 6, "registro_meses": 24, "registros_tecnicos_dias": 30 }
+}
