@@ -9,8 +9,8 @@ Projeto de aprendizado de FDE, de ponta a ponta: um sistema em que agentes de IA
 ## Em que etapa estamos
 
 1. **Descoberta:** concluída. O sponsor escolheu "acerto primeiro". [Ler o documento](docs/etapa-1-descoberta/README.md)
-2. **Requisitos:** pronta para revisão. [Ler o documento](docs/etapa-2-requisitos/README.md)
-3. **Arquitetura e guardrails:** ainda não começou
+2. **Requisitos:** concluída. O sponsor escolheu cobertura de 6 em cada 10. [Ler o documento](docs/etapa-2-requisitos/README.md)
+3. **Arquitetura e guardrails:** pronta para revisão. [Ler o documento](docs/etapa-3-arquitetura/README.md)
 4. **Evals e escolha do modelo:** ainda não começou
 5. **Agentes e RAG:** ainda não começou
 6. **Aplicação:** ainda não começou
@@ -29,5 +29,6 @@ No fim de cada etapa o trabalho para, o sponsor lê o documento e decide se segu
 ## Como o repositório se organiza
 
 - `docs/etapa-N-nome/`: o documento de cada etapa. O `README.md` da pasta é o texto principal; os outros são anexos.
+- `docs/decisoes.md`: o que o sponsor decidiu, e quando.
 - `politica/`: a política da loja, que será a fonte do RAG.
 - As pastas de código e evals nascem na etapa que precisar delas. Ainda não há código.

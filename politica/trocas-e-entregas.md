@@ -1,6 +1,6 @@
 # Política de trocas, defeitos e entregas
 
-> Loja e política **fictícias**. Versão 1, **rascunho**: ainda sem aprovação. Texto de estudo, não parecer jurídico.
+> Loja e política **fictícias**. Versão 1, aprovada em 27/12/2026 pelo sponsor para uso neste projeto. **O aval do jurídico é fictício:** nenhum advogado leu este texto.
 
 Cada regra tem um código. O rascunho da IA sempre cita o código que usou.
 
@@ -53,7 +53,7 @@ Cada regra tem um código. O rascunho da IA sempre cita o código que usou.
 
 - **A1, A2:** [CDC](https://planalto.gov.br/ccivil_03/leis/l8078compilado.htm), art. 49. O [Idec](https://idec.org.br/dicas-e-direitos/direito-do-consumidor-devolucao) inclui o frete da compra no estorno. Contar a partir do dia seguinte é a leitura mais favorável ao cliente, escolhida por segurança.
 - **A3:** o STJ decidiu assim no [REsp 1.340.604](https://www.conjur.com.br/2015-mai-03/consumidor-direito-arrepender-compra-aponta-stj//?print=1) (lido em notícia, não no acórdão).
-- **A4, A5:** a lei não fala de caixa aberta. Uma [nota da Senacon](https://idec.org.br/em-acao/em-foco/idec-apoia-as-diretrizes-para-as-boas-praticas-do-comercio-eletronico), criticada pelo Idec nesse ponto, diz que o produto deve voltar em condição de revenda. Por isso aceitamos a caixa aberta e deixamos uso e dano para uma pessoa. **É escolha da loja e precisa do aval do jurídico.**
+- **A4, A5:** a lei não fala de caixa aberta. Uma [nota da Senacon](https://idec.org.br/em-acao/em-foco/idec-apoia-as-diretrizes-para-as-boas-praticas-do-comercio-eletronico), criticada pelo Idec nesse ponto, diz que o produto deve voltar em condição de revenda. Por isso aceitamos a caixa aberta e deixamos uso e dano para uma pessoa. **É escolha da loja. Numa empresa real, precisaria do aval do jurídico.**
 - **A6:** [Decreto 7.962](https://planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm), art. 5º.
 - **D1 a D5:** CDC, arts. 18, 26 e 50.
 - **E2:** CDC, art. 35.
