@@ -32,7 +32,7 @@
 
 - **Busca automática do pedido:** de 6,0 para 1,5 minuto. São 150 horas, uns R$ 5.000 por mês.
 - **Ajuda da IA:** 2,7 minutos, se o ganho médio de 15% do [estudo](https://arxiv.org/abs/2304.11771) valesse aqui. São 91 horas, uns R$ 3.000 por mês.
-- **As duas juntas:** 7,2 minutos, ou seja, 13,7 minutos por chamado no melhor caso.
+- **As duas juntas:** 7,2 minutos, ou seja, 13,7 minutos por chamado no melhor caso. *Corrigido na etapa 2: isso só valeria se a IA ajudasse nos sete tipos. [Conta nova](../etapa-2-requisitos/2-como-medir.md).*
 - **Meta de 15 minutos:** pede 5,9 minutos a menos. São 197 horas, uns R$ 6.600 por mês.
 
 O estudo é de outra empresa e outro tipo de suporte. Serve de freio ao otimismo, não de previsão.

@@ -4,6 +4,8 @@
 
 Leitura: uns 15 minutos. Quem escreve é o agente de IA que fez a etapa; quem decide é o sponsor. Anexos: [entrevistas](1-entrevistas.md) · [linha de base](2-linha-de-base.md) · [regras e riscos](3-regras-e-riscos.md) · [respostas das perguntas](4-respostas.md)
 
+> **Correção feita na etapa 2:** a estimativa de 13,7 minutos por chamado supunha a IA ajudando em todos os tipos, mas ela só rascunha três. E o erro de 14%, medido contra a política corrigida, virou 16%. As contas novas estão em [como medir](../etapa-2-requisitos/2-como-medir.md).
+
 ## Em 1 minuto
 
 **O problema em uma frase:** na Tomada Azul, metade do tempo de cada chamado vai em procurar informação, e 7 de 50 respostas conferidas contrariam a política da loja.
