@@ -1,12 +1,12 @@
 # Etapa 4: Evals e escolha do modelo
 
-> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. Falta a prova final. Este texto conta como a etapa foi montada; o que ela achou está no [resultado](4-resultado.md).
+> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. **Em 29/12/2026 a prova final não passou,** por 2 erros graves: [o que houve e as opções](5-prova.md). Este texto conta como a etapa foi montada.
 >
 > A loja, as pessoas e os chamados são **inventados**. O que é real tem link.
 
 Leitura: uns 10 minutos. Quem escreve é o agente de IA que fez a etapa; quem decide é o sponsor.
 
-**Comece pelo [resultado](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
+**Comece pela [prova final](5-prova.md) e pelo [resultado da comparação](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
 
 ## Em 1 minuto
 
@@ -16,6 +16,7 @@ Leitura: uns 10 minutos. Quem escreve é o agente de IA que fez a etapa; quem de
 - **O piso, sem IA,** acertou 46 de 80 e errou feio em 2 casos.
 - **O que a medição mostrou:** o Qwen 3.5 9B entende bem as mensagens e acerta 70 de 80 com texto pronto. Quando ele mesmo escreve, erra pelo menos 1 em cada 5.
 - **A correção automática não viu isso.** Só a leitura dos textos mostrou.
+- **A prova final reprovou o sistema.** Acertou os 170 rascunhos comuns e deixou passar 2 dos 40 casos sérios. A meta era zero.
 
 ## 1. O que foi feito
 
@@ -93,7 +94,7 @@ Sobre a sua pergunta: ir para a busca por significado **não** é o passo seguin
 - A placa: se cada modelo cabe em 8 GB e quanto demora.
 - Se um modelo pequeno segue bem os marcadores. **Era a maior dúvida da etapa.** A resposta veio na medição: os dois menores, em cerca de um terço das vezes, e o 9B, em 59 de 71.
 
-**Atualização de 28/12/2026:** o pacote rodou inteiro no Windows, sem erro. A prova final (`4-prova.cmd`) foi testada aqui com o modelo falso e ainda não no Windows.
+**Atualização de 28/12/2026:** o pacote rodou inteiro no Windows, sem erro. A prova final (`4-prova.cmd`) também rodou no Windows, em 29/12/2026.
 
 ## 7. Como foi decidido
 
@@ -125,8 +126,9 @@ Depois da medição, o pedido foi este:
 4. **Falha silenciosa no Windows.** A primeira versão podia abrir e fechar sem fazer nada, dependendo de como o Windows escreve a letra do disco. Troquei a forma de iniciar.
 5. **Correção cega.** Ela apontou 1 erro em 59 rascunhos da IA; a leitura achou pelo menos 12. Conferia se a data estava no texto, não o que o texto dizia dela.
 6. **Marcador mal desenhado.** "30 dias" virou "30 dias dias". O modelo falso nunca faria isso, e por isso o teste não pegou.
+7. **Alerta sem segunda proteção.** Quatro alertas tinham uma lista de palavras no código. Dano causado pelo cliente e produto essencial dependiam só do modelo, e eu não percebi. A prova pegou.
 
-**Custo da etapa até aqui:** cerca de US$ 13, **estimado**, entre 8 e 21: uns US$ 9 para montar e US$ 4 para ler o resultado e preparar a prova. **Acumulado:** cerca de US$ 24, entre 15 e 39. Não inclui a conversa de coordenação.
+**Custo da etapa até aqui:** cerca de US$ 16, **estimado**, entre 10 e 26: uns US$ 9 para montar, US$ 4 para ler a comparação e US$ 3 para a prova e a análise dela. **Acumulado:** cerca de US$ 27, entre 17 e 44. Não inclui a conversa de coordenação.
 
 ## 9. Crítica do próprio trabalho
 
@@ -158,7 +160,13 @@ Depois da medição, o pedido foi este:
 
 **Ponto cego da métrica:** é o erro que a medida não enxerga. **No projeto:** a correção via a data certa e não via a frase errada em volta dela.
 
+**Barreira:** é uma regra fixa que age mesmo quando o modelo erra. **No projeto:** manda o caso para uma pessoa, e nunca escreve ao cliente.
+
+**Teste de regressão:** é conferir se algo que funcionava deixou de funcionar. **No projeto:** os 240 casos gastos servem para isso.
+
 ## 11. De PO para FDE: o que muda
+
+- **Reprovar é a prova fazendo o trabalho dela.** O erro apareceu num teste, não com um cliente.
 
 - **Número bom pede leitura.** 58 certos em 59 parecia pronto para lançar. Ler os textos levou à decisão contrária.
 
@@ -177,6 +185,7 @@ Responda antes de abrir as [respostas](3-respostas.md).
 5. A loja quer dar 10 dias para desistir. Onde se muda, e o que acontece com quem comprou ontem?
 6. O teste com o modelo falso passou. O que isso prova?
 7. Por que a correção automática serve para o texto pronto e não serve para o texto da IA?
+8. O conserto resolve os 2 casos que falharam. Por que isso não prova que ele funciona?
 
 ## Fontes
 

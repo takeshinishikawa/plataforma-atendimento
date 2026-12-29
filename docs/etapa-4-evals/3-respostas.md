@@ -13,3 +13,5 @@
 6. **Ele prova que o programa funciona:** retoma, conta, corrige e avisa. Não prova nada sobre a qualidade dos modelos, porque o falso já conhece as respostas.
 
 7. **Porque o texto pronto só erra de um jeito.** São sete frases já lidas e aprovadas. Se o assunto e o pedido estão certos, a resposta está certa, e isso o gabarito confere. A IA escreve uma frase nova a cada vez, e pode errar de formas que ninguém previu.
+
+8. **Porque ele foi feito olhando para esses 2 casos.** É como corrigir a prova depois de ver o gabarito. Só casos novos, escritos por quem não viu o conserto, mostram se ele vale para o próximo cliente.

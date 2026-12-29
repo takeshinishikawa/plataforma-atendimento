@@ -1,6 +1,6 @@
 # Roteiro para o PC
 
-> **Os passos 1 a 6 já foram feitos.** Falta só o [7, a prova final](#7-a-prova-final).
+> **Todos os passos já foram feitos.** A [prova final](5-prova.md) não passou. Se houver uma prova nova, este roteiro ganha o passo 8.
 
 São sete passos. **Você escreve antes de medir e confere depois.** Só o passo 4 é demorado, e ele roda sozinho.
 
