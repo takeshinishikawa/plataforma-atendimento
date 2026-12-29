@@ -7,7 +7,7 @@ import type { Caso } from '../evals/gerar-casos.ts'
 export type Jeito = { modelos?: string[]; cairNaChamada?: number; erro500?: number[]; lixo?: (n: number) => boolean; confundir?: (c: Caso) => boolean; vram?: number; frase?: (n: number) => { pergunta: string; regra: string; trecho: string; frase: string }; revisao?: string }
 
 export async function subir(casos: Caso[], jeito: Jeito = {}): Promise<{ url: string; chamadas: () => number; fechar: () => Promise<void>; servidor: Server }> {
-  const porMensagem = new Map(casos.map((c) => [tirarDadosPessoais(c.mensagem), c]))
+  const porMensagem = new Map(casos.map((c) => [tirarDadosPessoais(c.mensagem).replaceAll(/<\/?mensagem>/gi, ''), c]))
   const nomes = jeito.modelos ?? ['qwen3.5:4b', 'ministral-3:8b', 'qwen3.5:9b', 'bge-m3:latest']
   let chamadas = 0
   const servidor = createServer((req, res) => {

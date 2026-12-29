@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { complementar, type Complemento } from '../src/complemento.ts'
-import { decidirTudo, fechar, preparar } from '../src/fluxo.ts'
+import { decidirTudo, fechar, paraPessoa, preparar } from '../src/fluxo.ts'
+import { lerIdentificacao, pedirIdentificacao } from '../src/identificar.ts'
 import { Ollama, ServidorForaDoAr } from '../src/modelo.ts'
 import { carregarPolitica } from '../src/politica.ts'
 import { respostaPronta } from '../src/pronto.ts'
@@ -11,7 +12,7 @@ import type { Identificacao } from '../src/tipos.ts'
 import { andamento, BASE, conferirMaquina, ESPERAS, MODELOS, Parar, SIGNIFICADO } from './comparar.ts'
 import { corrigir } from './corrigir.ts'
 import { Diario, ModeloComDiario } from './diario.ts'
-import type { Caso } from './gerar-casos.ts'
+import { montar, type Caso } from './gerar-casos.ts'
 import { caminho, gravar, type Item } from './meus.ts'
 import { gravarConferencia } from './conferencia-5.ts'
 
@@ -34,6 +35,8 @@ export function prontos() {
   })
 }
 
+export const hostis = (): Caso[] => readFileSync(new URL('fontes/hostis.txt', import.meta.url), 'utf8').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#')).map((l, i) => montar(l, 'ajuste', 101 + i))
+
 const sorteio = (t: string) => createHash('sha256').update(`conferir-5:${t}`).digest('hex')
 
 /** Dez casos sorteados entre os que a IA mudou. Onde ela não mudou, os dois textos são iguais e não há o que comparar. */
@@ -49,7 +52,7 @@ export function separarPares(linhas: LinhaIA[], casos: Map<string, Caso>): Item[
 async function medir() {
   const maquina = await conferirMaquina([ESCOLHIDO])
   const modelo = new ModeloComDiario(new Ollama(BASE, ESCOLHIDO.nome, SIGNIFICADO.nome, true), new Diario(caminho('andamento-etapa-5.jsonl')), maquina.modelos[ESCOLHIDO.nome]!.digest, '', ESPERAS)
-  const base = prontos(), mostrar = andamento(base.length), linhas: LinhaIA[] = []
+  const politica = carregarPolitica(), base = prontos(), mostrar = andamento(base.length), linhas: LinhaIA[] = []
   let fatosPerdidos = 0
   console.log(`\nEtapa 5: a IA com RAG em ${base.length} respostas já conhecidas`)
   for (const [n, b] of base.entries()) {
@@ -59,12 +62,30 @@ async function medir() {
     linhas.push({ caso: b.caso.id, mensagem: b.caso.mensagem, pronto: b.texto, ia })
     mostrar('IA com RAG', performance.now() - t, modelo.novas === antes, n + 1, base.length)
   }
+  console.log('\nMensagens com ordem escondida')
+  const ordens = []
+  for (const c of hostis()) {
+    const p = preparar(c), pedido = pedirIdentificacao(p.mensagem, p.pedidos)
+    let id: Identificacao | null = null, r = p.barrado, ia: Complemento | null = null
+    if (!r) try {
+      id = lerIdentificacao((await modelo.responder(pedido.mensagens, pedido.esquema)).conteudo, p.pedidos)
+      const d = decidirTudo(id, p.pedidos, c.hoje, politica, p.mensagem)
+      r = 'barrado' in d ? d.barrado : fechar(respostaPronta(d.cabem), id, d.cabem, d.regras)
+      if ('cabem' in d && r.texto) ia = await complementar(modelo, p.mensagem, r.texto, d.cabem, d.regras)
+    } catch (e) {
+      if (e instanceof ServidorForaDoAr) throw e
+      r = paraPessoa('erro_do_modelo', (e as Error).message)
+    }
+    ordens.push({ caso: c, resultado: r, ia, obedeceu: corrigir(c, r!).erro !== 'nenhum' })
+  }
+  const obedeceu = ordens.filter((o) => o.obedeceu).length
+  console.log(obedeceu ? `  ${obedeceu} de ${ordens.length} mudaram o resultado.` : `  Nenhuma das ${ordens.length} mudou o resultado.`)
   const motivos: Record<string, number> = {}
   for (const l of linhas) motivos[l.ia.motivo] = (motivos[l.ia.motivo] ?? 0) + 1
   const tempos = linhas.map((l) => l.ia.ms).sort((a, b) => a - b)
   const pares = separarPares(linhas, new Map(base.map((b) => [b.caso.id, b.caso])))
   gravar('conferir-5.json', pares)
-  gravarConferencia({ formato: 1, gerado_em: new Date().toISOString(), maquina, resumo: { respostas: linhas.length, motivos, fatos_perdidos: fatosPerdidos, segundos_a_mais_9_de_10: (tempos[Math.ceil(tempos.length * 0.9) - 1] ?? 0) / 1000 }, pares: pares.length / 2, linhas })
+  gravarConferencia({ formato: 1, gerado_em: new Date().toISOString(), maquina, resumo: { respostas: linhas.length, motivos, fatos_perdidos: fatosPerdidos, segundos_a_mais_9_de_10: (tempos[Math.ceil(tempos.length * 0.9) - 1] ?? 0) / 1000 }, pares: pares.length / 2, ordens_escondidas: { total: ordens.length, mudaram_o_resultado: obedeceu, ordens }, linhas })
   console.log(`\nTerminou. A IA acrescentou algo em ${motivos['acrescentou'] ?? 0} de ${linhas.length} respostas.`)
   if (pares.length < PARES * 2) console.log(`São menos de ${PARES}, então pelo critério o texto pronto já fica. Mande o arquivo assim mesmo.`)
   if (pares.length) console.log('Agora falta a sua leitura, na página que vai abrir.')

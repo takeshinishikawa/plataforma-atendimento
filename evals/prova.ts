@@ -24,7 +24,7 @@ const SAIDA = 'ENVIAR-A-PROVA-2.json'
 /** Tudo o que influi no resultado da prova. As telas e a IA da etapa 5 ficam em outros arquivos, para não mexer no que é medido. */
 const MEDIDOS = ['alertas', 'buscar', 'conferir', 'dados-pessoais', 'datas', 'decidir', 'fluxo', 'identificar', 'modelo', 'politica', 'pronto', 'redigir', 'tipos'].map((f) => `../src/${f}.ts`)
   .concat(['../politica/politica.json', '../config/limites.json'], ['comparar', 'corrigir', 'criterios', 'diario', 'gerar-casos', 'meus'].map((f) => `${f}.ts`))
-export const CODIGO = '4c74f2c8865c425b'
+export const CODIGO = '8b4e883745c0207c'
 export function codigoMedido(): string {
   const h = createHash('sha256')
   for (const f of MEDIDOS) h.update(f).update(readFileSync(new URL(f, import.meta.url), 'utf8').replaceAll('\r\n', '\n'))

@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { after, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { gerar, montar } from '../evals/gerar-casos.ts'
+import { hostis } from '../evals/etapa-5.ts'
 import { SITUACOES } from '../evals/meus.ts'
 import { subir } from './ollama-falso.ts'
 
@@ -159,14 +160,14 @@ test('etapa 5: mede, retoma, abre a leitura e junta tudo no arquivo', async () =
   assert.equal(nada.codigo, 0); assert.match(nada.saida, /Não há respostas da etapa 5/)
   const boa = { pergunta: 'quem paga o frete?', regra: 'A3', trecho: 'É por conta da loja.', frase: 'O frete da devolução fica por conta da loja.' }
   const jeito = { modelos: ['qwen3.5:9b'], frase: () => boa }
-  const caiu = await subir([], { ...jeito, cairNaChamada: 30 })
+  const caiu = await subir(hostis(), { ...jeito, cairNaChamada: 30 })
   const r = await rodar(['evals/etapa-5.ts'], { ...env, OLLAMA_URL: caiu.url }); await caiu.fechar()
   assert.equal(r.codigo, 1); assert.match(r.saida, /continua de onde parou/)
-  const s = await subir([], jeito)
+  const s = await subir(hostis(), jeito)
   const fim = await rodar(['evals/etapa-5.ts'], { ...env, OLLAMA_URL: s.url }); await s.fechar()
   assert.equal(fim.codigo, 0, fim.saida)
   const x = ler(d, 'ENVIAR-A-ETAPA-5.json')
-  assert.equal(x.linhas.length, 240); assert.equal(x.pares, 10); assert.equal(x.resumo.fatos_perdidos, 0); assert.equal(x.veredito.decidido, false)
+  assert.equal(x.linhas.length, 240); assert.equal(x.pares, 10); assert.equal(x.resumo.fatos_perdidos, 0); assert.deepEqual([x.ordens_escondidas.total, x.ordens_escondidas.mudaram_o_resultado], [20, 0]); assert.equal(x.veredito.decidido, false)
   assert.ok(x.resumo.motivos['acrescentou'] > 50 && x.resumo.motivos['barrada'] > 0, JSON.stringify(x.resumo.motivos))
 
   const p = await rodar(['evals/paginas.ts', 'conferir-5'], env, /http:\/\/127\.0\.0\.1:\d+\//), url = /http:\/\/127\.0\.0\.1:\d+\//.exec(p.saida)![0]
