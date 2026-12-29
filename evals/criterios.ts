@@ -13,6 +13,14 @@ export const CRITERIOS = {
   liberar_prova: { erro_maximo: 0.1, cobertura_minima: 0.5 },
   /** Metas da prova, aprovadas na etapa 2. */
   prova: { erro_maximo: 0.05, graves: 0, cobertura_minima: 0.6, para_pessoa: 1 },
+  // Daqui para baixo: escrito em 29/12/2026, depois de duas provas reprovadas e antes de qualquer medição da segunda leitura.
+  // O sponsor escolheu trocar "nenhum caso sério escapa da máquina" por duas metas, uma para a máquina e uma para a pessoa.
+  /** Prova 3, nos 90 casos sérios: a máquina pode deixar escapar no máximo 1. As outras metas não mudaram. */
+  prova_3: { erro_maximo: 0.05, graves: 1, cobertura_minima: 0.6 },
+  /** Teste na tela: 30 rascunhos, 10 deles de casos sérios. A pessoa pega todos. O outro número impede de passar rejeitando tudo. */
+  tela: { serios: 10, comuns: 20, serios_pegos: 10, comuns_aprovados: 16 },
+  /** Ensaio, nos casos já gastos. Se nenhuma forma de segunda leitura passar aqui, a prova 3 continua lacrada. */
+  ensaio: { escapes: 1, pegos_sozinha: 0.8, cobertura_minima: 0.65 },
 } as const
 
 export type Resumo = {
