@@ -10,6 +10,13 @@ Registro curto do que foi decidido, quando e o que isso trava. O sponsor é o do
 - **27/12/2026, onde ficam os prazos:** o sponsor perguntou, e o desenho não respondia. Cada prazo virou um campo único na regra da política.
 - **28/12/2026, quem escreve a resposta:** "Texto pronto, IA depois". O Qwen 3.5 9B entende a mensagem, e o código responde com um dos [sete textos](etapa-4-evals/4-resultado.md#6-os-textos-que-o-cliente-vai-ler), aprovados junto com a escolha. A prova final roda com esse caminho.
 - **28/12/2026, volta da IA:** na etapa 5, a redação da IA é consertada, com RAG, e concorre de novo. Vale o mesmo critério: responder melhor que o texto pronto, com no máximo 1 erro a mais em 10. A leitura às cegas será feita por uma pessoa. No empate, fica o texto pronto.
-- **29/12/2026, resultado da prova (não é uma decisão):** reprovada. Nenhum critério mudou. As [opções](etapa-4-evals/5-prova.md#5-a-decisão-do-sponsor) esperam o sponsor.
+- **29/12/2026, resultado da prova (não é uma decisão):** reprovada. Nenhum critério mudou. As opções estão no [anexo da prova](etapa-4-evals/5-prova.md#5-a-decisão-do-sponsor).
+- **29/12/2026, conserto:** "Consertar e provar já". Três barreiras no código e uma [prova nova](etapa-4-evals/6-prova-nova.md), com as mesmas metas.
+- **29/12/2026, adiantar trabalho:** o sponsor pediu para seguir com o que não depende do PC. Entram a etapa 5 e as telas da etapa 6. Nenhuma etapa fica aprovada por isso.
+
+**Escolhas minhas que o sponsor ainda pode vetar:**
+
+- **A IA completa o texto pronto,** em vez de reescrever a resposta. [Motivo](etapa-5-agentes-e-rag/README.md#2-como-foi-decidido)
+- **Mudar o texto de uma regra** manda os casos dela para uma pessoa, até a resposta pronta ser revista. [Motivo](etapa-6-aplicacao/README.md#3-como-foi-decidido)
 
 **O aval do jurídico é fictício.** Nenhum advogado leu a política. Numa empresa real, ela não poderia ser publicada assim.

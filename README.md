@@ -11,13 +11,15 @@ Projeto de aprendizado de FDE, de ponta a ponta: um sistema em que agentes de IA
 1. **Descoberta:** concluída. O sponsor escolheu "acerto primeiro". [Ler o documento](docs/etapa-1-descoberta/README.md)
 2. **Requisitos:** concluída. O sponsor escolheu cobertura de 6 em cada 10. [Ler o documento](docs/etapa-2-requisitos/README.md)
 3. **Arquitetura e guardrails:** concluída. O sponsor escolheu começar com a busca simples. [Ler o documento](docs/etapa-3-arquitetura/README.md)
-4. **Evals e escolha do modelo:** o Qwen 3.5 9B entende a mensagem, e um texto pronto responde. A prova final não passou, por 2 casos sérios, e o sponsor vai escolher o conserto. [Ler a prova](docs/etapa-4-evals/5-prova.md) · [Ler o resultado](docs/etapa-4-evals/4-resultado.md) · [Ler o documento](docs/etapa-4-evals/README.md)
-5. **Agentes e RAG:** ainda não começou
-6. **Aplicação:** ainda não começou
+4. **Evals e escolha do modelo:** o Qwen 3.5 9B entende a mensagem, e um texto pronto responde. A primeira prova não passou, por 2 casos sérios. O conserto está pronto, e a prova nova espera o PC. [Ler o conserto](docs/etapa-4-evals/6-prova-nova.md) · [Ler a prova](docs/etapa-4-evals/5-prova.md) · [Ler o resultado](docs/etapa-4-evals/4-resultado.md) · [Ler o documento](docs/etapa-4-evals/README.md)
+5. **Agentes e RAG:** código pronto, falta medir no PC. [Ler o documento](docs/etapa-5-agentes-e-rag/README.md)
+6. **Aplicação:** telas prontas com dados inventados, falta o Salesforce. [Ler o documento](docs/etapa-6-aplicacao/README.md)
 7. **Validação:** ainda não começou
 8. **Entrega:** ainda não começou
 
-No fim de cada etapa o trabalho para, o sponsor lê o documento e decide se segue.
+**Próximo passo:** o [roteiro único para o PC](docs/roteiro-do-pc.md). As etapas 4, 5 e 6 ainda não estão aprovadas.
+
+No fim de cada etapa o trabalho para, o sponsor lê o documento e decide se segue. As etapas 5 e 6 foram adiantadas a pedido dele, só no que não depende da prova.
 
 ## Já decidido
 
@@ -32,6 +34,8 @@ No fim de cada etapa o trabalho para, o sponsor lê o documento e decide se segu
 - `docs/decisoes.md`: o que o sponsor decidiu, e quando.
 - `politica/politica.json`: a política da loja, com cada prazo num campo só. O texto para leitura é gerado a partir dele.
 - `config/limites.json`: limites internos, que não são promessa ao cliente.
-- `src/`: o protótipo mínimo, usado para medir. As telas e o banco vêm nas próximas etapas.
+- `src/`: o núcleo, que entende, decide e escreve. É o que a prova mede.
+- `app/`: as telas, o banco e os conectores.
 - `evals/`: os casos com gabarito, a correção e a comparação.
-- `testes/`: testes automáticos. Rodam com `npm test`, sem placa de vídeo.
+- `testes/`: testes automáticos. Rodam com `npm test`, depois de `npm.cmd ci`, sem placa de vídeo.
+- `docs/roteiro-do-pc.md`: o que rodar no PC agora.

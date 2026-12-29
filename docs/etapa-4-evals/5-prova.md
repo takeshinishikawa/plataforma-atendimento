@@ -95,6 +95,8 @@ Os 240 casos estão gastos. Eles viram **teste de regressão**, que é conferir 
 
 ## 5. A decisão do sponsor
 
+> **Ele escolheu a 1,** em 29/12/2026. O que foi feito está no [anexo 6](6-prova-nova.md).
+
 1. **Consertar e provar já (recomendada).** As três barreiras e a prova nova inteira. Uns US$ 4 e uma rodada de uns 8 minutos no PC.
 2. **Consertar já e provar no fim da etapa 5.** Uma prova só, junto com a volta da IA. Uns US$ 1 agora e nada no PC. A etapa 5 seria construída sobre uma base ainda reprovada.
 3. **Mexer também na instrução do modelo.** Ataca a causa mais a fundo. Uns US$ 7 e duas rodadas no PC, porque a comparação precisa ser refeita antes da prova.

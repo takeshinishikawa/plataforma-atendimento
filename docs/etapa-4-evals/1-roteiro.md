@@ -1,6 +1,6 @@
 # Roteiro para o PC
 
-> **Todos os passos já foram feitos.** A [prova final](5-prova.md) não passou. Se houver uma prova nova, este roteiro ganha o passo 8.
+> **Todos os passos daqui já foram feitos.** Guardo como registro. Para rodar agora, use o [roteiro único para o PC](../roteiro-do-pc.md). O `4-prova.cmd` do passo 7 não existe mais.
 
 São sete passos. **Você escreve antes de medir e confere depois.** Só o passo 4 é demorado, e ele roda sozinho.
 

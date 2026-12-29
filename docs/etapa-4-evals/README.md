@@ -1,12 +1,12 @@
 # Etapa 4: Evals e escolha do modelo
 
-> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. **Em 29/12/2026 a prova final não passou,** por 2 erros graves: [o que houve e as opções](5-prova.md). Este texto conta como a etapa foi montada.
+> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. **Em 29/12/2026 a prova final não passou,** por 2 erros graves: [o que houve](5-prova.md). O sponsor escolheu consertar, e a [prova nova](6-prova-nova.md) está pronta para rodar. Este texto conta como a etapa foi montada.
 >
 > A loja, as pessoas e os chamados são **inventados**. O que é real tem link.
 
 Leitura: uns 10 minutos. Quem escreve é o agente de IA que fez a etapa; quem decide é o sponsor.
 
-**Comece pela [prova final](5-prova.md) e pelo [resultado da comparação](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
+**Comece pelo [conserto e a prova nova](6-prova-nova.md), pela [primeira prova](5-prova.md) e pelo [resultado da comparação](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
 
 ## Em 1 minuto
 
@@ -94,7 +94,7 @@ Sobre a sua pergunta: ir para a busca por significado **não** é o passo seguin
 - A placa: se cada modelo cabe em 8 GB e quanto demora.
 - Se um modelo pequeno segue bem os marcadores. **Era a maior dúvida da etapa.** A resposta veio na medição: os dois menores, em cerca de um terço das vezes, e o 9B, em 59 de 71.
 
-**Atualização de 28/12/2026:** o pacote rodou inteiro no Windows, sem erro. A prova final (`4-prova.cmd`) também rodou no Windows, em 29/12/2026.
+**Atualização de 28/12/2026:** o pacote rodou inteiro no Windows, sem erro. A primeira prova também rodou no Windows, em 29/12/2026. A nova roda pelo `4-rodar-tudo.cmd`, que ainda não foi testado lá.
 
 ## 7. Como foi decidido
 
@@ -127,8 +127,9 @@ Depois da medição, o pedido foi este:
 5. **Correção cega.** Ela apontou 1 erro em 59 rascunhos da IA; a leitura achou pelo menos 12. Conferia se a data estava no texto, não o que o texto dizia dela.
 6. **Marcador mal desenhado.** "30 dias" virou "30 dias dias". O modelo falso nunca faria isso, e por isso o teste não pegou.
 7. **Alerta sem segunda proteção.** Quatro alertas tinham uma lista de palavras no código. Dano causado pelo cliente e produto essencial dependiam só do modelo, e eu não percebi. A prova pegou.
+8. **Pista na conferência.** Os códigos dos casos novos revelavam a ordem, e a ordem revelava o gabarito. A conferência foi refeita.
 
-**Custo da etapa até aqui:** cerca de US$ 16, **estimado**, entre 10 e 26: uns US$ 9 para montar, US$ 4 para ler a comparação e US$ 3 para a prova e a análise dela. **Acumulado:** cerca de US$ 27, entre 17 e 44. Não inclui a conversa de coordenação.
+**Custo da etapa até aqui:** cerca de US$ 21, **estimado**, entre 13 e 33: uns US$ 9 para montar, US$ 4 para ler a comparação, US$ 3 para a prova e a análise dela, e US$ 5 para o conserto e a prova nova. **Acumulado até esta etapa:** cerca de US$ 32. Não inclui a conversa de coordenação.
 
 ## 9. Crítica do próprio trabalho
 
