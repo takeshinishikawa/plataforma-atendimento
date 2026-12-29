@@ -3,3 +3,6 @@ evals/resultados/
 evals/meus/
 *.sqlite
 .env
+*.sqlite-wal
+*.sqlite-shm
+app/dados/
