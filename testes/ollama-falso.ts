@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net'
 import { tirarDadosPessoais } from '../src/dados-pessoais.ts'
 import type { Caso } from '../evals/gerar-casos.ts'
 
-export type Jeito = { modelos?: string[]; cairNaChamada?: number; erro500?: number[]; lixo?: (n: number) => boolean; confundir?: (c: Caso) => boolean; vram?: number }
+export type Jeito = { modelos?: string[]; cairNaChamada?: number; erro500?: number[]; lixo?: (n: number) => boolean; confundir?: (c: Caso) => boolean; vram?: number; frase?: (n: number) => { pergunta: string; regra: string; trecho: string; frase: string }; revisao?: string }
 
 export async function subir(casos: Caso[], jeito: Jeito = {}): Promise<{ url: string; chamadas: () => number; fechar: () => Promise<void>; servidor: Server }> {
   const porMensagem = new Map(casos.map((c) => [tirarDadosPessoais(c.mensagem), c]))
@@ -40,9 +40,12 @@ function vetor(t: string): number[] {
   return v
 }
 
+let frases = 0
 type Pedido = { messages: { role: string; content: string }[]; format: { properties: Record<string, unknown> } }
 function responder(b: Pedido, casos: Map<string, Caso>, jeito: Jeito): unknown {
   const usuario = b.messages[1]!.content
+  if (b.format.properties['sustentada']) return { sustentada: jeito.revisao ?? 'sim', responde: 'sim' }
+  if (b.format.properties['frase']) return jeito.frase?.(++frases) ?? { pergunta: 'nenhuma', regra: 'nenhuma', trecho: '', frase: '' }
   const c = casos.get(/<mensagem>\n([\s\S]*)\n<\/mensagem>/.exec(usuario)![1]!)
   if (!c) throw new Error(`Mensagem desconhecida: ${usuario}`)
   const g = c.gabarito

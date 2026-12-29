@@ -1,25 +1,32 @@
-// Duas páginas locais: escrever as 10 mensagens e conferir as 20 respostas. Só aceita conexão deste computador.
+// Páginas locais: escrever as 10 mensagens, conferir as 20 respostas da etapa 4 e as 20 da etapa 5. Só aceita conexão deste computador.
 import { spawn } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { itens5, leitura, SAIDA_5, salvarLeitura } from './conferencia-5.ts'
 import { arquivo, arquivoMeus, gravar, gravarEm, juntarVotos, lerJson, lerMeus, SITUACOES, votosDe, type Item, type Voto } from './meus.ts'
 
 const modo = process.argv[2]
-if (modo !== 'escrever' && modo !== 'conferir') { console.log('Use: escrever ou conferir'); process.exit(1) }
+if (modo !== 'escrever' && modo !== 'conferir' && modo !== 'conferir-5') { console.log('Use: escrever, conferir ou conferir-5'); process.exit(1) }
 
 if (modo === 'conferir' && (!existsSync(arquivo('conferir.json')) || !existsSync(arquivo('ENVIAR-ESTE-ARQUIVO.json')))) {
   console.log('\nAinda não há respostas para conferir. Rode antes o arquivo "2-medir.cmd" até o fim.')
   process.exit(1)
 }
-const itens = modo === 'conferir' ? lerJson<Item[]>('conferir.json') : []
+const itens = modo === 'conferir' ? lerJson<Item[]>('conferir.json') : modo === 'conferir-5' ? itens5() : []
+if (modo === 'conferir-5' && !itens.length) { console.log('\nNão há respostas da etapa 5 para ler. Se a medição terminou, mande assim mesmo o arquivo ' + SAIDA_5 + '.'); process.exit(0) }
 if (modo === 'conferir' && !itens.length) { console.log('\nNenhum modelo escreveu respostas para conferir. Mande assim mesmo o arquivo ENVIAR-ESTE-ARQUIVO.json.'); process.exit(1) }
 
 function dados() {
   if (modo === 'escrever') return { modo, itens: SITUACOES.map(({ titulo, contexto, jeito }) => ({ titulo, contexto, jeito })), salvos: lerMeus() }
+  if (modo === 'conferir-5') {
+    const l = leitura(itens)
+    return { modo, itens: itens.map(({ id, mensagem, texto, deveria }) => ({ id, mensagem, texto, deveria })), salvos: l.votos, feito_por_mim: l.feito_por_mim }
+  }
   return { modo, itens: itens.map(({ id, mensagem, texto, deveria }) => ({ id, mensagem, texto, deveria })), salvos: votosDe(itens) }
 }
 
 function salvar(corpo: unknown): void {
+  if (modo === 'conferir-5') return salvarLeitura(itens, corpo)
   if (!Array.isArray(corpo)) throw new Error('Formato inesperado.')
   if (modo === 'escrever') return gravarEm(arquivoMeus(), JSON.stringify(SITUACOES.map((_, i) => String(corpo[i] ?? '').slice(0, 2000)), null, 2))
   const opcao = (x: unknown) => x === 'sim' || x === 'nao' ? x : null

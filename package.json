@@ -1,6 +1,6 @@
 {
   "name": "plataforma-atendimento",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "description": "Projeto de aprendizado: atendimento com IA para uma loja fictícia",
   "type": "module",
@@ -13,7 +13,9 @@
     "escrever": "node evals/paginas.ts escrever",
     "medir": "node evals/medir.ts",
     "conferir": "node evals/paginas.ts conferir",
-    "prova": "node evals/prova.ts"
+    "prova": "node evals/prova.ts",
+    "etapa-5": "node evals/etapa-5.ts",
+    "conferir-5": "node evals/paginas.ts conferir-5"
   },
   "devDependencies": { "@types/node": "26.6.12", "typescript": "7.1.2" }
 }

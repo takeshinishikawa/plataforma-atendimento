@@ -152,3 +152,28 @@ test('prova: roda uma vez, retoma se cair e recusa modelo trocado', async () => 
   const reprova = await rodar(['evals/prova.ts'], { ...certo, RESULTADOS: d2, OLLAMA_URL: ruim.url }); await ruim.fechar()
   assert.match(reprova.saida, /não passou/); assert.equal(ler(d2, 'ENVIAR-A-PROVA-2.json').passou, false)
 })
+
+test('etapa 5: mede, retoma, abre a leitura e junta tudo no arquivo', async () => {
+  const d = pasta(), env = { RESULTADOS: d, MEUS: d, PORTA: '45273' }
+  const nada = await rodar(['evals/paginas.ts', 'conferir-5'], env)
+  assert.equal(nada.codigo, 0); assert.match(nada.saida, /Não há respostas da etapa 5/)
+  const boa = { pergunta: 'quem paga o frete?', regra: 'A3', trecho: 'É por conta da loja.', frase: 'O frete da devolução fica por conta da loja.' }
+  const jeito = { modelos: ['qwen3.5:9b'], frase: () => boa }
+  const caiu = await subir([], { ...jeito, cairNaChamada: 30 })
+  const r = await rodar(['evals/etapa-5.ts'], { ...env, OLLAMA_URL: caiu.url }); await caiu.fechar()
+  assert.equal(r.codigo, 1); assert.match(r.saida, /continua de onde parou/)
+  const s = await subir([], jeito)
+  const fim = await rodar(['evals/etapa-5.ts'], { ...env, OLLAMA_URL: s.url }); await s.fechar()
+  assert.equal(fim.codigo, 0, fim.saida)
+  const x = ler(d, 'ENVIAR-A-ETAPA-5.json')
+  assert.equal(x.linhas.length, 240); assert.equal(x.pares, 10); assert.equal(x.resumo.fatos_perdidos, 0); assert.equal(x.veredito.decidido, false)
+  assert.ok(x.resumo.motivos['acrescentou'] > 50 && x.resumo.motivos['barrada'] > 0, JSON.stringify(x.resumo.motivos))
+
+  const p = await rodar(['evals/paginas.ts', 'conferir-5'], env, /http:\/\/127\.0\.0\.1:\d+\//), url = /http:\/\/127\.0\.0\.1:\d+\//.exec(p.saida)![0]
+  const { itens } = await (await fetch(`${url}dados`)).json() as { itens: Record<string, unknown>[] }
+  assert.ok(itens.length === 20 && itens.every((i) => !('origem' in i) && !('caso' in i)))
+  const post = await fetch(`${url}salvar`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ feito_por_mim: true, votos: itens.map(() => ({ certo: 'sim', responde: 'sim', porque: '' })) }) })
+  assert.equal(post.status, 200); p.matar()
+  const f = ler(d, 'ENVIAR-A-ETAPA-5.json')
+  assert.equal(f.veredito.decidido, true); assert.equal(f.veredito.ia_entra, false); assert.equal(f.conferencia.length, 20)
+})
