@@ -17,7 +17,7 @@ Projeto de aprendizado de FDE, de ponta a ponta: um sistema em que agentes de IA
 7. **Validação:** ainda não começou
 8. **Entrega:** ainda não começou
 
-**Próximo passo:** o sponsor escolhe um dos [três caminhos](docs/etapa-4-evals/9-resultado-prova-3.md#6-a-decisão). Não há nada para rodar no PC agora. As etapas 4, 5 e 6 ainda não estão aprovadas.
+**Próximo passo:** o sponsor refaz o teste na tela, pelo [roteiro do PC](docs/roteiro-do-pc.md), e decide a [regra para acidente](politica/proposta-acidente.md). As etapas 4, 5 e 6 ainda não estão aprovadas.
 
 No fim de cada etapa o trabalho para, o sponsor lê o documento e decide se segue. As etapas 5 e 6 foram adiantadas a pedido dele, só no que não depende da prova.
 

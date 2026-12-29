@@ -19,6 +19,8 @@ Registro curto do que foi decidido, quando e o que isso trava. O sponsor é o do
 - **29/12/2026, a IA na redação:** fica fora, na mesma escolha. O texto pronto ganha duas frases sobre a data. A régua dava a vaga à IA, e o sponsor decidiu depois de ver as 6 frases em discussão.
 - **29/12/2026, jeito de trabalhar:** o sponsor adotou quatro mudanças. Ver o produto antes de medir mais, conversar com uma pessoa real que atende clientes, receber as opções sem a minha preferida e ensaiar com tantos casos sérios quanto a prova.
 - **29/12/2026, resultado da prova 3 (não é uma decisão):** não passou. Cobertura de 54,7%, para uma meta de 60%, e 4 de 10 casos sérios pegos na tela. Nenhum critério mudou. Os [caminhos](etapa-4-evals/9-resultado-prova-3.md#6-a-decisão) esperam o sponsor.
+- **29/12/2026, conserto depois da prova 3:** "Siga com os fixes". Entendido como o caminho 1: só a tela e um novo teste, com a mesma meta. A cobertura fica registrada como meta não cumprida. A segunda leitura e a prova 4 ficam de fora.
+- **29/12/2026, regra para acidente (não é uma decisão):** há uma [proposta](../politica/proposta-acidente.md), que não está em vigor.
 
 **Escolha minha que o sponsor ainda pode vetar:**
 

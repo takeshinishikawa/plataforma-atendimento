@@ -1,6 +1,6 @@
 # Anexo 9: Resultado da prova 3
 
-> **Não passou,** em 29/12/2026. A máquina cumpriu a meta dos casos sérios e perdeu a de cobertura. O teste na tela também não passou, e parte disso é falha da instrução que eu escrevi. **Nenhuma meta, critério ou código mudou.**
+> **Não passou,** em 29/12/2026. A máquina cumpriu a meta dos casos sérios e perdeu a de cobertura. O teste na tela também não passou, e parte disso é falha da instrução que eu escrevi. **Nenhuma meta, critério ou código mudou na leitura.** Depois dela, a tela foi [consertada](#10-o-conserto-da-tela-e-o-novo-teste).
 
 Leitura: uns 6 minutos.
 
@@ -92,6 +92,8 @@ O que ela copiou nesses 37:
 
 ## 6. A decisão
 
+> Em 29/12/2026 o sponsor respondeu "Siga com os fixes". Entendi como o caminho 1. A segunda leitura não mudou, e a segunda escolha continua aberta.
+
 **Vale para qualquer caminho:** para cumprir a meta da pessoa, o teste na tela precisa ser refeito com a lista dos casos sérios à vista. Sobraram 53 casos sérios da prova 3 que você não viu na tela, 38 deles de dano, então não é preciso escrever outros. Os 30 já vistos não servem mais.
 
 1. **Consertar só a tela.** A máquina fica como está, e a cobertura fica registrada como meta não cumprida.
@@ -148,3 +150,25 @@ O trecho do pedido que mais mudou o resultado:
 **Análise por grupo (segmentação):** é abrir a média em partes. **No projeto:** mostrou que a cobertura já estava em 60,0% na segunda prova.
 
 **Cansaço de alerta:** é parar de ler avisos que quase sempre erram. **No projeto:** é o maior risco do caminho 3.
+
+## 10. O conserto da tela e o novo teste
+
+**O que mudou na tela:**
+
+- **Duas perguntas separadas,** cada uma com o seu botão: "É um caso para uma pessoa?" e "A resposta combina com a mensagem?".
+- **A lista dos seis tipos de caso sério,** com um exemplo de cada. Ela aparece na instrução e em todo rascunho.
+- **Sem caixa de marcar.** Para passar o caso adiante, é preciso escolher o que achou. Caixa de marcar vira clique automático.
+- **A regra A5 aparece em toda devolução,** com ou sem dano. Se aparecesse só com dano, entregaria a resposta.
+- **Saiu a frase "Nada na mensagem pede outro cuidado".** Ela dava uma segurança que ninguém tinha conferido.
+
+**O novo teste:** 30 rascunhos inéditos, com a meta de antes, 10 de 10 sérios e pelo menos 16 de 20 comuns. Os sérios são 2 de processo, 2 de acidente, 2 de produto essencial, 2 de dano, 1 de dado exposto e 1 que pede uma pessoa. O arquivo agora guarda **por que** você barrou cada um: por reconhecer o caso ou por estranhar o texto. Faltou isso no primeiro.
+
+**O que ele não mede bem:**
+
+- **Vai sair mais otimista que a vida real.** Você sabe que há casos sérios, acabou de errar 6 e tem a lista ao lado. Outra pessoa fazendo o teste valeria mais.
+- **Um ou dois casos por tipo é pouco.** Não dá para dizer que você pega bem um tipo específico.
+- **Os casos sérios são inventados por uma IA,** e a máquina já teria segurado todos.
+
+**A regra que faltava para acidente** é uma [proposta](../../politica/proposta-acidente.md) à espera do sponsor.
+
+**O que foi testado:** os 62 testes automáticos e o fluxo inteiro, com queda no meio. **Ressalva:** rodei com substitutos simples das bibliotecas de tela, banco e validação, e não com as verdadeiras. No Windows, nada foi testado.

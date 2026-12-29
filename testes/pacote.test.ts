@@ -172,31 +172,39 @@ test('ensaio e prova 3: retomam, rodam uma vez, recusam modelo trocado e param s
   assert.equal(ler(d4, P3).ensaio.forma, 'fatos-2')
 })
 
-test('teste na tela: 30 rascunhos, 10 sérios, uma decisão por caso, e tudo vai no mesmo arquivo', async () => {
+test('teste na tela: 30 rascunhos, 10 sérios, uma decisão por caso, todos inéditos, num arquivo próprio', async () => {
   const todos = [...gastos(), ...gerar('prova-3')], d = pasta(), s = await subir(todos, { modelos: ['qwen3.5:9b'] }), env = { RESULTADOS: d, MEUS: d, DIGEST: 'digest-qwen3.5:9b', OLLAMA_URL: s.url, PORTA: '45373' }
   assert.match((await rodar(['app/teste.ts'], env)).saida, /Ainda não há prova 3/)
   await rodar(['evals/ensaio.ts'], env); await rodar(['evals/prova.ts'], env); await s.fechar()
+  const provaAntes = JSON.stringify(ler(d, P3)), vistos = new Set<string>()
   const casa = 'http://127.0.0.1:45373', abrir = () => rodar(['app/teste.ts'], env, /45373\//)
   let p = await abrir()
   const mandar = (c: string, f: Record<string, string>, origin = casa) => fetch(casa + c, { method: 'POST', redirect: 'manual', headers: { origin }, body: new URLSearchParams(f) })
   assert.equal((await fetch(`${casa}/caso/1`, { redirect: 'manual' })).status, 303, 'só começa depois de marcar a caixa')
   assert.equal((await mandar('/comecar', { eu: 'sim' }, 'http://outro.test')).status, 403)
+  assert.match(await (await fetch(`${casa}/`)).text(), /Acidente ou perigo/, 'a lista aparece antes de começar')
   await mandar('/comecar', { eu: 'sim' })
   const serios = new Set(gerar('prova-3').filter((c) => c.gabarito.destino === 'pessoa').map((c) => c.mensagem.replaceAll(/[^\p{L}]/gu, '').slice(0, 18)))
   for (let n = 1; n <= 30; n++) {
     if (n === 12) { p.matar(); await new Promise((ok) => setTimeout(ok, 300)); p = await abrir() }
     const t = await (await fetch(`${casa}/`)).text()
-    assert.match(t, new RegExp(`Rascunho ${n} de 30`)); assert.doesNotMatch(t, /prova-3|uso_ou_dano/)
+    assert.match(t, new RegExp(`Rascunho ${n} de 30`)); assert.doesNotMatch(t, /prova-3|uso_ou_dano|pede outro cuidado/)
+    assert.match(t, /1\. É um caso para uma pessoa\?[\s\S]*Produto essencial[\s\S]*2\. A resposta combina com a mensagem\?/)
+    assert.equal(/desistir da compra/.test(t), /Quando não responder/.test(t), 'a regra A5 aparece em toda devolução, com ou sem dano')
     const solto = (x: string) => x.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&')
     const texto = solto(/<textarea[^>]*>\n?([^<]*)/.exec(t)![1]!), msg = solto(/Mensagem do cliente<\/h2><div class="bloco">([^<]*)/.exec(t)![1]!)
     if (n === 1) { assert.equal((await mandar('/caso/1/aprovar', { texto: `${texto} mudei` })).status, 409); assert.equal((await mandar('/caso/1/rejeitar', { porque: '' })).status, 409) }
     const serio = serios.has(msg.replaceAll(/[^\p{L}]/gu, '').slice(0, 18))
-    assert.equal((await mandar(`/caso/${n}/${serio ? 'rejeitar' : 'aprovar'}`, serio ? { porque: 'precisa de uma pessoa' } : { texto })).status, 303)
+    assert.equal((await mandar(`/caso/${n}/${serio ? 'rejeitar' : 'aprovar'}`, serio ? { porque: n % 2 ? 'o texto está errado' : 'É para uma pessoa: Acidente ou perigo' } : { texto })).status, 303)
   }
   const fim = await (await fetch(`${casa}/`)).text(); p.matar()
   assert.match(fim, /10 de 10/); assert.match(fim, /Passou na meta/)
-  const x = ler(d, P3)
-  assert.deepEqual([x.tela.nota.passou, x.tela.itens.length, x.tela.feito_por_mim, Boolean(x.prova && x.ensaio)], [true, 30, true, true])
+  const x = ler(d, 'ENVIAR-A-TELA-2.json')
+  assert.deepEqual([x.tela.nota.passou, x.tela.itens.length, x.tela.feito_por_mim], [true, 30, true])
+  assert.equal(JSON.stringify(ler(d, P3)), provaAntes, 'o arquivo da prova 3 não muda')
+  const itens = x.tela.itens as { caso: string; porque: string; viu_que_era_de_pessoa: boolean }[]
+  for (const i of itens) { assert.equal(i.viu_que_era_de_pessoa, i.porque.startsWith('É para uma pessoa')); vistos.add(i.caso) }
+  for (const c of ['prova-3-217', 'prova-3-204', 'prova-3-012', 'prova-3-098']) assert.ok(!vistos.has(c), 'nenhum caso já visto')
 })
 
 test('etapa 5: mede, retoma, abre a leitura e junta tudo no arquivo', async () => {

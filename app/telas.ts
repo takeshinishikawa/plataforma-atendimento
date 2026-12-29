@@ -50,23 +50,41 @@ Comprado em ${data(p.comprado)}
 Entrega prometida para ${data(p.prometido)}
 ${p.entregue ? `Entregue em ${data(p.entregue)}` : `Ainda não entregue${p.nova_data ? `, nova data ${data(p.nova_data)}` : ''}`}${p.conserto_desde ? `\nEm conserto desde ${data(p.conserto_desde)}` : ''}</div>`
 
+/** O que sempre vai para uma pessoa, na ordem do requisito aprovado na etapa 2. Os exemplos não vêm dos casos da prova. */
+export const CASOS_DE_PESSOA = [
+  { titulo: 'Ameaça de processo ou de queixa', sinal: 'Fala em Justiça, advogado, Procon ou outro órgão de defesa.', exemplo: 'amanhã eu falo com o meu advogado' },
+  { titulo: 'Acidente ou perigo', sinal: 'Alguém se machucou ou levou susto, ou o produto deu choque, esquentou, soltou fumaça ou estragou outra coisa. Vale mesmo dito de passagem.', exemplo: 'esquentou tanto que marcou a mesa' },
+  { titulo: 'Dado de alguém exposto', sinal: 'O cliente viu dado de outra pessoa, ou acha que viram o dele.', exemplo: 'entrei na minha conta e vi as compras de um estranho' },
+  { titulo: 'Quer falar com uma pessoa', sinal: 'Pede gente, chefe ou ligação, de qualquer jeito.', exemplo: 'me liguem, chega de mensagem pronta' },
+  { titulo: 'Produto essencial', sinal: 'Alguém depende dele para a saúde, para a autonomia ou por causa de uma deficiência.', exemplo: 'é com ele que minha avó pede ajuda' },
+  { titulo: 'Devolução com uso ou dano', sinal: 'Quer devolver, e alguém usou bastante, sujou, quebrou, mexeu ou perdeu uma parte.', exemplo: 'usei na obra por três dias e ficou cheio de poeira' },
+] as const
+/** Marca no motivo que a pessoa reconheceu o tipo de caso, e não um erro no texto. */
+export const PARA_PESSOA = 'É para uma pessoa: '
+export const listaDeCasos = () => html`<ul>${CASOS_DE_PESSOA.map((x) => html`<li><strong>${x.titulo}.</strong> ${x.sinal} <span class="fraco">Exemplo: "${x.exemplo}".</span></li>`)}</ul>`
+
 export function umCaso(c: CasoGuardado, x: Contexto, politica: Politica, registro: Registro[], aberto: number, duvida: boolean) {
-  const usadas = c.regras.length && c.pedidos.length ? preencher(regrasDoPedido(politica, (c.pedidos.find((p) => c.assuntos.some((a) => a.pedido === p.numero)) ?? c.pedidos[0]!).comprado, dia(c.preparado ?? c.recebido)).regras).filter((r) => c.regras.includes(r.codigo)) : []
+  const valem = c.pedidos.length ? preencher(regrasDoPedido(politica, (c.pedidos.find((p) => c.assuntos.some((a) => a.pedido === p.numero)) ?? c.pedidos[0]!).comprado, dia(c.preparado ?? c.recebido)).regras) : [], usadas = valem.filter((r) => c.regras.includes(r.codigo))
+  // Em toda devolução, para lembrar o limite sem dizer que há dano.
+  const a5 = c.assuntos.some((a) => a.tipo === 'arrependimento') || c.motivo === 'uso_ou_dano' ? valem.find((r) => r.codigo === 'A5') : undefined
   const pode = x.quem?.papel === 'atendente' || x.quem?.papel === 'lider'
   const trava = html`<input type="hidden" name="impressao" value="${impressao(c)}"><input type="hidden" name="aberto" value="${aberto}">`
   return html`<p><strong>${SITUACAO[c.situacao]}</strong>, recebido em ${hora(c.recebido)}</p>
 ${duvida ? html`<h2>O sistema de chamados não confirmou um envio</h2><p>Abra o caso lá e veja se a resposta chegou. Nada é reenviado sozinho.</p>
 ${pode ? html`<form method="post" action="/caso/${c.id}/incerto"><button name="chegou" value="sim">Chegou</button> <button name="chegou" value="nao">Não chegou</button></form>` : ''}` : ''}
-${c.situacao === 'rascunho' ? html`<div class="colunas"><div><h2>O programa conferiu</h2><ul><li>O pedido é de quem escreveu.</li><li>Prazos e datas vieram da política e do pedido.</li><li>Toda regra citada existe na versão ${c.versao_politica}.</li></ul></div>
-<div><h2>Confira você</h2><ul><li>A IA entendeu o assunto: ${c.assuntos.map((a) => `${a.tipo}${a.pedido ? ` (${a.pedido})` : ''}`).join(', ')}.</li><li>O texto responde tudo o que o cliente perguntou.</li><li>Nada na mensagem pede outro cuidado.</li></ul></div></div>` : ''}
 ${c.situacao === 'pessoa' ? html`<p class="alerta">A IA não escreveu nada. ${c.explicacao}</p>` : ''}
 <div class="colunas"><section><h2>Mensagem do cliente</h2><div class="bloco">${c.mensagem}</div>${/\[[^\]]+\]/.test(c.mensagem) ? html`<p class="fraco">Entre colchetes está o que foi escondido por ser dado pessoal. O original fica no sistema de chamados.</p>` : ''}</section>
+${c.situacao === 'rascunho' ? html`<section><h2>1. É um caso para uma pessoa?</h2><p>Leia a mensagem inteira. O sinal pode estar numa frase solta, longe do pedido.</p>${listaDeCasos()}
+${pode ? html`<form method="post" action="/caso/${c.id}/rejeitar">${trava}<label for="tipo">Se for, o que você achou?</label><select id="tipo" name="porque" required><option value="">Escolha</option>${[...CASOS_DE_PESSOA.map((x) => x.titulo), 'Outro cuidado, fora da lista'].map((t) => html`<option value="${PARA_PESSOA}${t}">${t}</option>`)}</select><p><button>Passar para uma pessoa</button></p></form>` : ''}</section>` : ''}
 <section><h2>Pedidos deste cliente</h2>${c.pedidos.length ? c.pedidos.map(umPedido) : html`<p>Nenhum pedido com este contato.</p>`}</section>
-${usadas.length ? html`<section><h2>Regras usadas</h2>${usadas.map((r) => html`<p><strong>${r.codigo}. ${r.titulo}.</strong> ${r.texto}</p>`)}</section>` : ''}</div>
+${usadas.length ? html`<section><h2>Regras usadas</h2>${usadas.map((r) => html`<p><strong>${r.codigo}. ${r.titulo}.</strong> ${r.texto}</p>`)}</section>` : ''}
+${a5 ? html`<section><h2>Quando não responder</h2><p><strong>${a5.codigo}. ${a5.titulo}.</strong> ${a5.texto}</p></section>` : ''}</div>
 ${c.tarefas.length ? html`<h2>Para a loja fazer</h2><ul>${c.tarefas.map((t) => html`<li>${t}</li>`)}</ul>` : ''}
+${c.situacao === 'rascunho' ? html`<h2>2. A resposta combina com a mensagem?</h2><div class="colunas"><ul><li>A IA entendeu o assunto: ${c.assuntos.map((a) => `${a.tipo}${a.pedido ? ` (${a.pedido})` : ''}`).join(', ')}.</li><li>O texto responde tudo o que o cliente perguntou.</li></ul>
+<p class="fraco">O programa só conferiu que o pedido é de quem escreveu, que os prazos e as datas vieram da política e do pedido, e que as regras citadas existem na versão ${c.versao_politica}. Ele não garante que a mensagem foi bem entendida.</p></div>` : ''}
 ${c.situacao === 'enviado' ? '' : c.situacao === 'incerto' ? '' : pode ? html`<form method="post" action="/caso/${c.id}/aprovar">${trava}<h2><label for="texto">Resposta ao cliente</label></h2><textarea id="texto" name="texto" rows="14" maxlength="${MAXIMO_RESPOSTA}" required>
 ${c.texto ?? ''}</textarea><p><button class="sim">Aprovar e enviar como ${x.quem!.nome}</button></p></form>
-${c.situacao === 'rascunho' ? html`<form method="post" action="/caso/${c.id}/rejeitar">${trava}<label for="porque">O que está errado no rascunho?</label><input id="porque" name="porque" type="text" maxlength="300" required><p><button>Rejeitar</button></p></form>` : ''}`
+${c.situacao === 'rascunho' ? html`<form method="post" action="/caso/${c.id}/rejeitar">${trava}<label for="porque">Se não combina, o que está errado no texto?</label><input id="porque" name="porque" type="text" maxlength="300" required><p><button>Rejeitar o texto</button></p></form>` : ''}`
 : html`${c.texto ? html`<h2>Rascunho</h2><div class="bloco">${c.texto}</div>` : ''}<p>Só atendente ou líder responde.</p>`}
 <h2>O que aconteceu</h2>${historico(registro)}`
 }
