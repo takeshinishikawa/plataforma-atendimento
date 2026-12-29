@@ -1,6 +1,6 @@
 # Etapa 4: Evals e escolha do modelo
 
-> **Medição feita em 27/12/2026.** Falta a decisão do sponsor e a prova final. Este texto conta como a etapa foi montada; o que ela achou está no [resultado](4-resultado.md).
+> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. Falta a prova final. Este texto conta como a etapa foi montada; o que ela achou está no [resultado](4-resultado.md).
 >
 > A loja, as pessoas e os chamados são **inventados**. O que é real tem link.
 
@@ -93,7 +93,7 @@ Sobre a sua pergunta: ir para a busca por significado **não** é o passo seguin
 - A placa: se cada modelo cabe em 8 GB e quanto demora.
 - Se um modelo pequeno segue bem os marcadores. **Era a maior dúvida da etapa.** A resposta veio na medição: os dois menores, em cerca de um terço das vezes, e o 9B, em 59 de 71.
 
-**Atualização de 29/12/2026:** o pacote rodou inteiro no Windows, sem erro. A prova final (`4-prova.cmd`) foi testada aqui com o modelo falso e ainda não no Windows.
+**Atualização de 28/12/2026:** o pacote rodou inteiro no Windows, sem erro. A prova final (`4-prova.cmd`) foi testada aqui com o modelo falso e ainda não no Windows.
 
 ## 7. Como foi decidido
 

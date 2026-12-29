@@ -11,7 +11,7 @@ Projeto de aprendizado de FDE, de ponta a ponta: um sistema em que agentes de IA
 1. **Descoberta:** concluída. O sponsor escolheu "acerto primeiro". [Ler o documento](docs/etapa-1-descoberta/README.md)
 2. **Requisitos:** concluída. O sponsor escolheu cobertura de 6 em cada 10. [Ler o documento](docs/etapa-2-requisitos/README.md)
 3. **Arquitetura e guardrails:** concluída. O sponsor escolheu começar com a busca simples. [Ler o documento](docs/etapa-3-arquitetura/README.md)
-4. **Evals e escolha do modelo:** modelos medidos; falta o sponsor decidir quem escreve a resposta e rodar a prova final. [Ler o resultado](docs/etapa-4-evals/4-resultado.md) · [Ler o documento](docs/etapa-4-evals/README.md)
+4. **Evals e escolha do modelo:** o Qwen 3.5 9B entende a mensagem, e um texto pronto responde. Falta a prova final. [Ler o resultado](docs/etapa-4-evals/4-resultado.md) · [Ler o documento](docs/etapa-4-evals/README.md)
 5. **Agentes e RAG:** ainda não começou
 6. **Aplicação:** ainda não começou
 7. **Validação:** ainda não começou

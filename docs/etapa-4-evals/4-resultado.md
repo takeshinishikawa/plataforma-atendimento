@@ -1,6 +1,8 @@
 # Anexo 4: O resultado da medição
 
-Medido em 27/12/2026 no PC do sponsor (RTX 4060 Ti de 8 GB, Windows, Ollama 0.40.26). Lido e conferido em 29/12/2026. Loja e chamados são **inventados**; os números dos modelos são **reais**.
+Medido em 27/12/2026 no PC do sponsor (RTX 4060 Ti de 8 GB, Windows, Ollama 0.40.26). Lido e conferido em 28/12/2026. Loja e chamados são **inventados**; os números dos modelos são **reais**.
+
+> **Decidido em 28/12/2026:** opção 1, texto pronto agora, e a IA tenta de novo na etapa 5. Falta a [prova final](1-roteiro.md#7-a-prova-final).
 
 ## A conclusão
 
@@ -134,4 +136,4 @@ Isso é um resultado, não uma falha: com 16 regras e três assuntos, a peça n�
 2. **Só texto pronto.** É o mais simples e barato. O projeto termina sem RAG escrevendo respostas.
 3. **Consertar a IA antes da prova.** Mantém o desenho da etapa 3, atrasa a prova em uma rodada, e pode não funcionar.
 
-Nas opções 1 e 2, o próximo passo é a [prova final](1-roteiro.md#7-a-prova-final).
+**A escolha foi a 1.** O próximo passo é a [prova final](1-roteiro.md#7-a-prova-final).

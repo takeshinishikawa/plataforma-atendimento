@@ -1,6 +1,6 @@
 # Roteiro para o PC
 
-> **Os passos 1 a 6 já foram feitos.** Falta o 7, a prova final, depois da sua decisão.
+> **Os passos 1 a 6 já foram feitos.** Falta só o [7, a prova final](#7-a-prova-final).
 
 São sete passos. **Você escreve antes de medir e confere depois.** Só o passo 4 é demorado, e ele roda sozinho.
 
@@ -94,24 +94,28 @@ Ele leva os resultados, suas 10 mensagens, suas 20 avaliações, o modelo da pla
 
 ## 7. A prova final
 
-**Só abra depois de escolher a opção 1 ou 2** do [resultado](4-resultado.md#8-a-decisão-do-sponsor). Ela vale uma vez só.
+São uns 8 minutos, pela velocidade medida no seu PC. Não há nada para escrever nem conferir.
 
-1. Abra o PowerShell na pasta do projeto e atualize:
+1. Abra o PowerShell **na pasta do projeto**, a mesma da medição, e atualize:
 
    ```powershell
    git pull
    ```
 
-2. Feche o ComfyUI e abra `4-prova.cmd` com dois cliques. São 240 casos, uns 8 minutos pela velocidade medida no seu PC.
-3. Mande na conversa o arquivo:
+   Seus resultados, mensagens e avaliações ficam onde estão. O Git não mexe neles.
+
+2. Feche o ComfyUI, deixe o Ollama aberto e abra `4-prova.cmd` com dois cliques.
+3. Quando aparecer "Terminou", mande na conversa o arquivo:
 
    ```
    evals\resultados\ENVIAR-A-PROVA.json
    ```
 
-Se cair no meio, abra de novo: ele continua. Não há nada para escrever nem conferir.
+**Se cair ou fechar no meio,** abra o mesmo arquivo de novo. Ele continua de onde parou, e isso ainda conta como a mesma prova. Ela só fica gasta quando termina.
 
-**Se baixou o projeto em ZIP,** baixe de novo numa pasta nova e rode por lá. Os modelos já instalados continuam valendo.
+**Mande o arquivo mesmo se aparecer "não passou".** Não apague nada para tentar de novo: a segunda vez não valeria como prova.
+
+**Se baixou o projeto em ZIP,** o `git pull` não funciona. Baixe o ZIP de novo, extraia numa **pasta nova** e abra o `4-prova.cmd` de lá. Os modelos já instalados continuam valendo.
 
 ## Se algo der errado
 

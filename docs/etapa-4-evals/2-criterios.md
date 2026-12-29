@@ -2,7 +2,7 @@
 
 Escrito em 27/12/2026, sem nenhum resultado de modelo. Os critérios 1, 2 e 3 e as metas da prova estão em `evals/criterios.ts`, e o programa os aplica. O 4 depende da sua leitura e é aplicado depois. Se algum mudar depois, a mudança vai para [decisões](../decisoes.md) com o motivo.
 
-> **Em 29/12/2026,** os critérios foram aplicados ao [resultado](4-resultado.md) sem nenhuma mudança.
+> **Em 28/12/2026,** os critérios foram aplicados ao [resultado](4-resultado.md) sem nenhuma mudança.
 
 ## O que é comparado, e quando ganha
 
