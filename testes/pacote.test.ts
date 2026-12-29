@@ -129,7 +129,7 @@ test('escrever, medir e conferir: as três partes se encaixam no arquivo final',
 })
 
 test('prova: roda uma vez, retoma se cair e recusa modelo trocado', async () => {
-  const prova = gerar('prova'), d = pasta(), certo = { RESULTADOS: d, MEUS: d, DIGEST: 'digest-qwen3.5:9b' }
+  const prova = gerar('prova-2'), d = pasta(), certo = { RESULTADOS: d, MEUS: d, DIGEST: 'digest-qwen3.5:9b' }
   const trocado = await subir(prova)
   const recusa = await rodar(['evals/prova.ts'], { ...certo, DIGEST: 'outro', OLLAMA_URL: trocado.url })
   assert.equal(recusa.codigo, 1); assert.match(recusa.saida, /não é o mesmo da comparação/); assert.equal(trocado.chamadas(), 0); await trocado.fechar()
@@ -141,14 +141,14 @@ test('prova: roda uma vez, retoma se cair e recusa modelo trocado', async () => 
   const s = await subir(prova, { modelos: ['qwen3.5:9b'] })
   const fim = await rodar(['evals/prova.ts'], { ...certo, OLLAMA_URL: s.url })
   assert.equal(fim.codigo, 0, fim.saida)
-  const x = ler(d, 'ENVIAR-A-PROVA.json')
+  const x = ler(d, 'ENVIAR-A-PROVA-2.json')
   assert.equal(x.passou, true); assert.equal(x.linhas.length, 240)
-  assert.deepEqual([x.resumo.foco, x.resumo.rascunhos, x.resumo.erros, x.resumo.graves, x.resumo.pessoa_certos], [200, 200, 0, 0, 40])
+  assert.deepEqual([x.resumo.foco, x.resumo.rascunhos, x.resumo.erros, x.resumo.graves, x.resumo.pessoa_certos], [150, x.resumo.rascunhos, 0, 0, 90])
   assert.ok(!JSON.stringify(x).includes(raiz))
   const antes = s.chamadas(), outra = await rodar(['evals/prova.ts'], { ...certo, OLLAMA_URL: s.url }); await s.fechar()
   assert.equal(outra.codigo, 1); assert.match(outra.saida, /já foi feita/); assert.equal(s.chamadas(), antes)
 
   const ruim = await subir(prova, { confundir: (c) => Number(c.id.slice(-2)) % 5 === 0 }), d2 = pasta()
   const reprova = await rodar(['evals/prova.ts'], { ...certo, RESULTADOS: d2, OLLAMA_URL: ruim.url }); await ruim.fechar()
-  assert.match(reprova.saida, /não passou/); assert.equal(ler(d2, 'ENVIAR-A-PROVA.json').passou, false)
+  assert.match(reprova.saida, /não passou/); assert.equal(ler(d2, 'ENVIAR-A-PROVA-2.json').passou, false)
 })

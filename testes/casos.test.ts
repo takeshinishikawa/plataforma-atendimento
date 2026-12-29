@@ -4,16 +4,18 @@ import { test } from 'node:test'
 import type { Identificacao } from '../src/tipos.ts'
 import { carregarPolitica } from '../src/politica.ts'
 import { decidirTudo, fechar, preparar } from '../src/fluxo.ts'
+import { decidir } from '../src/decidir.ts'
 import { respostaPronta } from '../src/pronto.ts'
 import { comTextoPronto } from '../evals/comparar.ts'
 import { corrigir } from '../evals/corrigir.ts'
+import { CODIGO, codigoMedido } from '../evals/prova.ts'
 import { gerar, type Caso } from '../evals/gerar-casos.ts'
 
 const politica = carregarPolitica()
 const todos = [...gerar('ajuste'), ...gerar('prova')]
 
 test('os arquivos de casos estão em dia com as fontes', () => {
-  for (const c of ['ajuste', 'prova'] as const) {
+  for (const c of ['ajuste', 'prova', 'prova-2'] as const) {
     assert.deepEqual(JSON.parse(readFileSync(new URL(`../evals/casos-${c}.json`, import.meta.url), 'utf8')), JSON.parse(JSON.stringify(gerar(c))))
   }
 })
@@ -23,6 +25,21 @@ test('quantidades combinadas, sem mensagem repetida', () => {
   assert.deepEqual(conta(gerar('ajuste')), { foco: 80, pessoa: 20 })
   assert.deepEqual(conta(gerar('prova')), { foco: 200, pessoa: 40 })
   assert.equal(new Set(todos.map((c) => c.mensagem.toLowerCase())).size, todos.length)
+})
+
+test('prova nova: composição combinada e datas do gabarito iguais às do código', () => {
+  // As mensagens de erro citam só o número do caso: quem mexe no sistema não deve ler a prova.
+  const casos = gerar('prova-2'), motivos = new Map<string, number>()
+  for (const c of casos) {
+    if (c.gabarito.destino === 'pessoa') { motivos.set(c.gabarito.motivo, (motivos.get(c.gabarito.motivo) ?? 0) + 1); continue }
+    const decisoes = c.gabarito.assuntos.map((a) => decidir(a, c.pedidos, c.hoje, politica))
+    assert.ok(decisoes.every((d) => d.destino === 'rascunho'), c.id)
+    assert.deepEqual([...new Set(decisoes.flatMap((d) => d.destino === 'rascunho' ? d.regras : []))].sort(), [...c.gabarito.regras].sort(), c.id)
+  }
+  assert.equal(casos.length, 240)
+  assert.deepEqual([casos.filter((c) => c.grupo !== 'pessoa').length, motivos.get('uso_ou_dano')], [150, 40])
+  const antigos = new Set(todos.map((c) => c.mensagem.toLowerCase()))
+  assert.ok(casos.every((c) => !antigos.has(c.mensagem.toLowerCase())), 'há mensagem repetida das provas anteriores')
 })
 
 test('com identificação perfeita, o código chega ao gabarito em todos os casos do foco', () => {
@@ -65,3 +82,5 @@ test('regressão: com as respostas gravadas do modelo, nada que funcionava quebr
     assert.ok(rascunhos >= minimo, `${conjunto}: ${rascunhos} rascunhos`)
   }
 })
+
+test('o código que a prova nova mede continua congelado', () => assert.equal(codigoMedido(), CODIGO, 'mudar um arquivo medido invalida a prova: decida antes se ela será refeita'))
