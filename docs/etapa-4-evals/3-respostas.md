@@ -15,3 +15,5 @@
 7. **Porque o texto pronto só erra de um jeito.** São sete frases já lidas e aprovadas. Se o assunto e o pedido estão certos, a resposta está certa, e isso o gabarito confere. A IA escreve uma frase nova a cada vez, e pode errar de formas que ninguém previu.
 
 8. **Porque ele foi feito olhando para esses 2 casos.** É como corrigir a prova depois de ver o gabarito. Só casos novos, escritos por quem não viu o conserto, mostram se ele vale para o próximo cliente.
+
+9. **Não.** Zero em 90 ainda admite uma falha real de até 3,3%. O teste diz "não vi", e não "não existe". Por isso há uma pessoa aprovando, e por isso a atenção dela também precisa ser medida.

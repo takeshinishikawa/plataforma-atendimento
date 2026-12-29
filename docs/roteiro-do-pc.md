@@ -2,7 +2,9 @@
 
 Escrito em 29/12/2026. Faça nesta ordem. **Só o passo 2 demora, e quase tudo nele roda sozinho.**
 
-Nada daqui rodou no Windows ainda. Testei com um modelo falso, que imita o Ollama.
+> **Os passos 1 a 3 já foram feitos em 29/12/2026.** A [prova não passou](etapa-4-evals/7-segunda-prova.md), e a [comparação da escrita](etapa-5-agentes-e-rag/1-resultado.md) espera uma decisão. **Falta só o passo 4, as telas.** Não precisa de `git pull`.
+
+Quando escrevi isto, nada daqui tinha rodado no Windows. Eu havia testado com um modelo falso, que imita o Ollama.
 
 ## 1. Atualizar o projeto
 

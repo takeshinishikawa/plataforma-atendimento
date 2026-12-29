@@ -13,6 +13,8 @@ Registro curto do que foi decidido, quando e o que isso trava. O sponsor é o do
 - **29/12/2026, resultado da prova (não é uma decisão):** reprovada. Nenhum critério mudou. As opções estão no [anexo da prova](etapa-4-evals/5-prova.md#5-a-decisão-do-sponsor).
 - **29/12/2026, conserto:** "Consertar e provar já". Três barreiras no código e uma [prova nova](etapa-4-evals/6-prova-nova.md), com as mesmas metas.
 - **29/12/2026, adiantar trabalho:** o sponsor pediu para seguir com o que não depende do PC. Entram a etapa 5 e as telas da etapa 6. Nenhuma etapa fica aprovada por isso.
+- **29/12/2026, resultado da segunda prova (não é uma decisão):** reprovada, por 3 casos sérios em 90. Nenhum critério mudou. As [opções](etapa-4-evals/7-segunda-prova.md#6-a-decisão-do-sponsor) esperam o sponsor.
+- **29/12/2026, resultado da etapa 5 (não é uma decisão):** com os votos do sponsor, a IA passou na régua, 2 a 0. Eu li 6 frases com problema e recomendo que ela fique fora. Votos e critério não mudaram. As [opções](etapa-5-agentes-e-rag/1-resultado.md#6-a-decisão-do-sponsor) esperam o sponsor.
 
 **Escolhas minhas que o sponsor ainda pode vetar:**
 

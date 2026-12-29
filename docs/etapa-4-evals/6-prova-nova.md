@@ -1,6 +1,6 @@
 # Anexo 6: O conserto e a prova nova
 
-> **Pronta, ainda não rodada.** O sponsor escolheu "Consertar e provar já" em 29/12/2026. Os passos estão no [roteiro do PC](../roteiro-do-pc.md).
+> **Rodada em 29/12/2026: não passou.** [Ler o resultado](7-segunda-prova.md). Este texto foi escrito antes, e ficou como estava.
 
 ## 1. O que mudou no código
 

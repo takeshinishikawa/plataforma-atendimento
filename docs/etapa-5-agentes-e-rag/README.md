@@ -1,6 +1,6 @@
 # Etapa 5: Agentes e RAG
 
-> **Código pronto, medição pendente.** Nada desta etapa rodou com o modelo de verdade, e ela não está aprovada. Os passos estão no [roteiro do PC](../roteiro-do-pc.md).
+> **Medida em 29/12/2026.** Pela régua, com os votos do sponsor, a IA entra. Eu recomendo que não, e a decisão é dele: [ler o resultado](1-resultado.md). Este texto conta como a etapa foi montada, antes da medição.
 >
 > A loja e os clientes são **inventados**.
 
@@ -70,9 +70,10 @@ Junto vieram três limites, resumidos: não mexer no código que a prova mede, n
 **O que voltou errado e a correção:**
 
 1. **Voto que sobrevivia ao texto.** Se a medição rodasse de novo, a nota antiga ficaria presa a uma frase nova. Agora cada voto guarda o texto que foi lido.
-2. **Quem leu?** Na etapa 4, as 20 notas tinham sido dadas por uma IA, e só descobri depois. A caixa "Eu mesmo li" nasceu disso. Ela não impede ninguém de mentir, só pergunta.
+2. **Regra interna entregue à IA.** A E4 é uma ordem ao atendente, e eu a pus na lista do que se conta ao cliente. Os 6 problemas da medição vieram dela.
+3. **Quem leu?** Na etapa 4, as 20 notas tinham sido dadas por uma IA, e só descobri depois. A caixa "Eu mesmo li" nasceu disso. Ela não impede ninguém de mentir, só pergunta.
 
-**Custo:** cerca de US$ 4, **estimado**.
+**Custo:** cerca de US$ 5, **estimado**, com a leitura do resultado.
 
 ## 5. Crítica do próprio trabalho
 
@@ -119,4 +120,9 @@ Não. O limite é 1 erro a mais em 10.
 <details><summary>4. Por que as mensagens com ordem escondida não assustam tanto aqui?</summary>
 
 Porque a IA não tem ferramentas. O pior que ela consegue é escrever uma frase ruim, que ainda passa pelo código e por uma pessoa.
+</details>
+
+<details><summary>5. A frase citava um trecho verdadeiro da política. Por que ainda estava errada?</summary>
+
+Porque o trecho não respondia à pergunta. Citar bem é fidelidade; responder é relevância. São duas conferências diferentes.
 </details>

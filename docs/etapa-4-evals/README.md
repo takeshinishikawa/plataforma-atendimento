@@ -1,12 +1,12 @@
 # Etapa 4: Evals e escolha do modelo
 
-> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. **Em 29/12/2026 a prova final não passou,** por 2 erros graves: [o que houve](5-prova.md). O sponsor escolheu consertar, e a [prova nova](6-prova-nova.md) está pronta para rodar. Este texto conta como a etapa foi montada.
+> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. **Em 29/12/2026 a prova final não passou,** por 2 erros graves: [o que houve](5-prova.md). O sponsor escolheu consertar, e a [segunda prova](7-segunda-prova.md) também não passou, por 3. O caminho espera a escolha dele. Este texto conta como a etapa foi montada.
 >
 > A loja, as pessoas e os chamados são **inventados**. O que é real tem link.
 
 Leitura: uns 10 minutos. Quem escreve é o agente de IA que fez a etapa; quem decide é o sponsor.
 
-**Comece pelo [conserto e a prova nova](6-prova-nova.md), pela [primeira prova](5-prova.md) e pelo [resultado da comparação](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
+**Comece pela [segunda prova](7-segunda-prova.md), que tem a decisão pendente. Depois, o [conserto](6-prova-nova.md), a [primeira prova](5-prova.md) e o [resultado da comparação](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
 
 ## Em 1 minuto
 
@@ -127,9 +127,10 @@ Depois da medição, o pedido foi este:
 5. **Correção cega.** Ela apontou 1 erro em 59 rascunhos da IA; a leitura achou pelo menos 12. Conferia se a data estava no texto, não o que o texto dizia dela.
 6. **Marcador mal desenhado.** "30 dias" virou "30 dias dias". O modelo falso nunca faria isso, e por isso o teste não pegou.
 7. **Alerta sem segunda proteção.** Quatro alertas tinham uma lista de palavras no código. Dano causado pelo cliente e produto essencial dependiam só do modelo, e eu não percebi. A prova pegou.
-8. **Pista na conferência.** Os códigos dos casos novos revelavam a ordem, e a ordem revelava o gabarito. A conferência foi refeita.
+8. **Defesa pelo lado errado.** Consertei a primeira falha com mais listas de perigo. A segunda prova mostrou que listar perigos não alcança frases novas.
+9. **Pista na conferência.** Os códigos dos casos novos revelavam a ordem, e a ordem revelava o gabarito. A conferência foi refeita.
 
-**Custo da etapa até aqui:** cerca de US$ 21, **estimado**, entre 13 e 33: uns US$ 9 para montar, US$ 4 para ler a comparação, US$ 3 para a prova e a análise dela, e US$ 5 para o conserto e a prova nova. **Acumulado até esta etapa:** cerca de US$ 32. Não inclui a conversa de coordenação.
+**Custo da etapa até aqui:** cerca de US$ 23, **estimado**, entre 14 e 36: uns US$ 9 para montar, US$ 4 para ler a comparação, US$ 3 para a prova e a análise dela, US$ 5 para o conserto e a prova nova, e US$ 2 para ler o segundo resultado. **Acumulado do projeto,** com as etapas 5 e 6: cerca de US$ 45, entre 28 e 71. Não inclui a conversa de coordenação.
 
 ## 9. Crítica do próprio trabalho
 
@@ -163,11 +164,17 @@ Depois da medição, o pedido foi este:
 
 **Barreira:** é uma regra fixa que age mesmo quando o modelo erra. **No projeto:** manda o caso para uma pessoa, e nunca escreve ao cliente.
 
+**Lista de permitidos e lista de proibidos:** a primeira só deixa passar o que conhece; a segunda barra o que lembrou de proibir. **No projeto:** "não há regra para isso" é do primeiro tipo e segurou 16 casos sérios. As palavras de alerta são do segundo.
+
+**Defesa em camadas:** é ter proteções diferentes, para uma cobrir a falha da outra. **No projeto:** o modelo, o código e a pessoa que aprova.
+
 **Teste de regressão:** é conferir se algo que funcionava deixou de funcionar. **No projeto:** os 240 casos gastos servem para isso.
 
 ## 11. De PO para FDE: o que muda
 
 - **Reprovar é a prova fazendo o trabalho dela.** O erro apareceu num teste, não com um cliente.
+
+- **Meta absoluta precisa de tamanho de amostra.** "Zero erro" soa claro, e em 90 casos ainda esconde até 3%. O FDE diz isso antes de prometer.
 
 - **Número bom pede leitura.** 58 certos em 59 parecia pronto para lançar. Ler os textos levou à decisão contrária.
 
@@ -187,6 +194,7 @@ Responda antes de abrir as [respostas](3-respostas.md).
 6. O teste com o modelo falso passou. O que isso prova?
 7. Por que a correção automática serve para o texto pronto e não serve para o texto da IA?
 8. O conserto resolve os 2 casos que falharam. Por que isso não prova que ele funciona?
+9. Se a segunda prova tivesse dado zero em 90, o sistema estaria livre de erro grave?
 
 ## Fontes
 
