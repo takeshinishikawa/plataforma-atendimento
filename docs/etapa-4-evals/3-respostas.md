@@ -11,3 +11,5 @@
 5. **Só no campo da regra A1, na política.** O cálculo, o texto e a resposta mudam juntos. Quem comprou quando eram 7 dias também ganha os 10, porque vale o melhor para o cliente.
 
 6. **Ele prova que o programa funciona:** retoma, conta, corrige e avisa. Não prova nada sobre a qualidade dos modelos, porque o falso já conhece as respostas.
+
+7. **Porque o texto pronto só erra de um jeito.** São sete frases já lidas e aprovadas. Se o assunto e o pedido estão certos, a resposta está certa, e isso o gabarito confere. A IA escreve uma frase nova a cada vez, e pode errar de formas que ninguém previu.

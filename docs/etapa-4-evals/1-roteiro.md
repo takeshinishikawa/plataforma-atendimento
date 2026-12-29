@@ -1,6 +1,8 @@
 # Roteiro para o PC
 
-São seis passos. **Você escreve antes de medir e confere depois.** Só o passo 4 é demorado, e ele roda sozinho.
+> **Os passos 1 a 6 já foram feitos.** Falta o 7, a prova final, depois da sua decisão.
+
+São sete passos. **Você escreve antes de medir e confere depois.** Só o passo 4 é demorado, e ele roda sozinho.
 
 ## 1. Baixar o projeto
 
@@ -89,6 +91,27 @@ evals\resultados\ENVIAR-ESTE-ARQUIVO.json
 ```
 
 Ele leva os resultados, suas 10 mensagens, suas 20 avaliações, o modelo da placa e as versões dos programas. Não leva seu nome nem pastas do PC. Não precisa abrir nem entender.
+
+## 7. A prova final
+
+**Só abra depois de escolher a opção 1 ou 2** do [resultado](4-resultado.md#8-a-decisão-do-sponsor). Ela vale uma vez só.
+
+1. Abra o PowerShell na pasta do projeto e atualize:
+
+   ```powershell
+   git pull
+   ```
+
+2. Feche o ComfyUI e abra `4-prova.cmd` com dois cliques. São 240 casos, uns 8 minutos pela velocidade medida no seu PC.
+3. Mande na conversa o arquivo:
+
+   ```
+   evals\resultados\ENVIAR-A-PROVA.json
+   ```
+
+Se cair no meio, abra de novo: ele continua. Não há nada para escrever nem conferir.
+
+**Se baixou o projeto em ZIP,** baixe de novo numa pasta nova e rode por lá. Os modelos já instalados continuam valendo.
 
 ## Se algo der errado
 

@@ -9,6 +9,8 @@ const juntar = (pasta: string | URL, nome: string) => typeof pasta === 'string' 
 export const arquivoMeus = () => juntar(PASTA_MEUS, 'mensagens.json')
 export const arquivo = (nome: string) => juntar(RESULTADOS, nome)
 
+export const caminho = (nome: string): string => { const a = arquivo(nome); return typeof a === 'string' ? a : fileURLToPath(a) }
+
 export type Situacao = { titulo: string; contexto: string; jeito: string; linha: string }
 export const SITUACOES = JSON.parse(readFileSync(new URL('situacoes.json', import.meta.url), 'utf8')) as Situacao[]
 

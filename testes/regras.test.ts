@@ -91,6 +91,24 @@ test('pedido antigo fica com o prazo melhor para o cliente', () => {
   assert.equal(prazo('2027-02-10', '2027-03-05', 'D2'), 20, 'para o conserto, menos dias é melhor')
 })
 
+test('atraso de um produto que está no conserto não vira problema de entrega', () => {
+  const noConserto = pedido({ conserto_desde: '2027-01-10' })
+  const d = decidirTudo({ assuntos: [{ tipo: 'defeito', pedido: null }, { tipo: 'atraso', pedido: null }], alertas: [] }, [noConserto], '2027-02-20', politica)
+  assert.equal('barrado' in d && d.barrado.motivo, 'falta')
+})
+
+test('resposta pronta: caixa aberta, e nova data sem dizer que está no prazo', () => {
+  const pronta = (tipo: 'arrependimento' | 'atraso', p: Pedido, hoje: string) => {
+    const id = { assuntos: [{ tipo, pedido: null }], alertas: [] }, d = decidirTudo(id, [p], hoje, politica)
+    assert.ok('cabem' in d)
+    return fechar(respostaPronta(d.cabem), id, d.cabem, d.regras)
+  }
+  const a = pronta('arrependimento', pedido(), '2027-01-05')
+  assert.match(a.texto!, /mesmo com a caixa aberta/); assert.ok(a.regras.includes('A4'))
+  const e = pronta('atraso', pedido({ entregue: null, nova_data: '2027-01-09' }), '2027-01-04')
+  assert.match(e.texto!, /nova data: 9 de janeiro/); assert.doesNotMatch(e.texto!, /dentro do prazo/)
+})
+
 test('o texto da política lido por pessoas está em dia com o usado pelo código', () => assert.ok(estaEmDia(), 'rode: npm run politica'))
 
 test('dados pessoais saem antes do modelo', () => {

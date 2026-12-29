@@ -1,19 +1,21 @@
 # Etapa 4: Evals e escolha do modelo
 
-> **Etapa em andamento.** O pacote está pronto. Nenhum modelo foi medido ainda, e a escolha espera o resultado do PC do sponsor.
+> **Medição feita em 27/12/2026.** Falta a decisão do sponsor e a prova final. Este texto conta como a etapa foi montada; o que ela achou está no [resultado](4-resultado.md).
 >
 > A loja, as pessoas e os chamados são **inventados**. O que é real tem link.
 
 Leitura: uns 10 minutos. Quem escreve é o agente de IA que fez a etapa; quem decide é o sponsor.
 
-**Para rodar no seu PC, vá direto ao [roteiro](1-roteiro.md).** Outros anexos: [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
+**Comece pelo [resultado](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
 
 ## Em 1 minuto
 
 - **340 casos com gabarito:** 100 para comparar e 240 guardados para a prova final.
 - **Um comando** compara três modelos, três buscas, fluxo contra agente, e IA contra resposta pronta.
 - **A régua foi escrita antes:** no empate, fica sempre o mais simples.
-- **O único número real até agora** é o de quem não usa IA: acertou 46 de 80 e errou feio em 2 casos. É o piso a vencer.
+- **O piso, sem IA,** acertou 46 de 80 e errou feio em 2 casos.
+- **O que a medição mostrou:** o Qwen 3.5 9B entende bem as mensagens e acerta 70 de 80 com texto pronto. Quando ele mesmo escreve, erra pelo menos 1 em cada 5.
+- **A correção automática não viu isso.** Só a leitura dos textos mostrou.
 
 ## 1. O que foi feito
 
@@ -89,7 +91,9 @@ Sobre a sua pergunta: ir para a busca por significado **não** é o passo seguin
 - Windows, os arquivos `.cmd` e a abertura do navegador.
 - O Ollama de verdade e os três modelos.
 - A placa: se cada modelo cabe em 8 GB e quanto demora.
-- Se um modelo pequeno segue bem os marcadores. **É a maior dúvida da etapa.**
+- Se um modelo pequeno segue bem os marcadores. **Era a maior dúvida da etapa.** A resposta veio na medição: os dois menores, em cerca de um terço das vezes, e o 9B, em 59 de 71.
+
+**Atualização de 29/12/2026:** o pacote rodou inteiro no Windows, sem erro. A prova final (`4-prova.cmd`) foi testada aqui com o modelo falso e ainda não no Windows.
 
 ## 7. Como foi decidido
 
@@ -107,6 +111,10 @@ De novo um agente só. O trecho do pedido que definiu o conteúdo, copiado como 
 >
 > Ele prefere scripts autônomos: um comando só, que confere o que falta, mostra o andamento, retoma se cair, e deixa um arquivo de resultado que ele possa mandar aqui sem precisar interpretar. Teste aqui tudo que der sem a placa, com um modelo falso no lugar do Ollama, e diga o que não pôde ser testado.
 
+Depois da medição, o pedido foi este:
+
+> Os critérios foram escritos antes da medição: se algum precisar mudar, mostre a mudança como decisão dele, sem ajustar em silêncio. Os 240 casos da prova continuam lacrados.
+
 **Por que o pedido funciona:** exige a régua antes do resultado e pede a lista do que não foi testado. Sem isso, "pronto" esconderia as dúvidas.
 
 **O que voltou errado e a correção:**
@@ -115,8 +123,10 @@ De novo um agente só. O trecho do pedido que definiu o conteúdo, copiado como 
 2. **Alerta exagerado.** "Resposta de robô de rastreio" era lido como pedido por uma pessoa. O teste pegou.
 3. **Conferência apagada.** Medir de novo depois de conferir descartava as 20 avaliações. O teste pegou antes de você perder trabalho.
 4. **Falha silenciosa no Windows.** A primeira versão podia abrir e fechar sem fazer nada, dependendo de como o Windows escreve a letra do disco. Troquei a forma de iniciar.
+5. **Correção cega.** Ela apontou 1 erro em 59 rascunhos da IA; a leitura achou pelo menos 12. Conferia se a data estava no texto, não o que o texto dizia dela.
+6. **Marcador mal desenhado.** "30 dias" virou "30 dias dias". O modelo falso nunca faria isso, e por isso o teste não pegou.
 
-**Custo da etapa até aqui:** cerca de US$ 9, **estimado**, entre 5 e 15. É a mais cara até agora, porque tem código e testes. **Acumulado:** cerca de US$ 20, entre 12 e 33. Não inclui a conversa de coordenação. A leitura do resultado ainda vai somar.
+**Custo da etapa até aqui:** cerca de US$ 13, **estimado**, entre 8 e 21: uns US$ 9 para montar e US$ 4 para ler o resultado e preparar a prova. **Acumulado:** cerca de US$ 24, entre 15 e 39. Não inclui a conversa de coordenação.
 
 ## 9. Crítica do próprio trabalho
 
@@ -144,7 +154,13 @@ De novo um agente só. O trecho do pedido que definiu o conteúdo, copiado como 
 
 **Temperatura:** é quanto o modelo varia a resposta. **No projeto:** zero, para a mesma pergunta dar sempre a mesma resposta, ou quase.
 
+**Texto pronto (template):** é uma resposta fixa com espaços para preencher. **No projeto:** são sete, e o código preenche produto, datas e opções.
+
+**Ponto cego da métrica:** é o erro que a medida não enxerga. **No projeto:** a correção via a data certa e não via a frase errada em volta dela.
+
 ## 11. De PO para FDE: o que muda
+
+- **Número bom pede leitura.** 58 certos em 59 parecia pronto para lançar. Ler os textos levou à decisão contrária.
 
 - **Critério de aceite vem com regra de desempate.** Sem ela, todo mundo defende o favorito depois do resultado.
 - **O FDE testa o não fazer.** O piso sem IA é a pergunta que o cliente deveria fazer, e quase nunca faz.
@@ -160,6 +176,7 @@ Responda antes de abrir as [respostas](3-respostas.md).
 4. Por que você não vê quem escreveu cada resposta?
 5. A loja quer dar 10 dias para desistir. Onde se muda, e o que acontece com quem comprou ontem?
 6. O teste com o modelo falso passou. O que isso prova?
+7. Por que a correção automática serve para o texto pronto e não serve para o texto da IA?
 
 ## Fontes
 

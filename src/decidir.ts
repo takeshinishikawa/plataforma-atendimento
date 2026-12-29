@@ -15,6 +15,7 @@ export function decidir(assunto: Assunto, pedidos: Pedido[], hoje: string, polit
   const { regras } = regrasDoPedido(politica, pedido.comprado, hoje)
   const base = { destino: 'rascunho' as const, pedido, precisaPedir: [], tarefas: [] }
 
+  if (assunto.tipo === 'atraso' && pedido.conserto_desde) return paraPessoa('falta', 'O produto está em conserto, então a reclamação de atraso não é da entrega.')
   if (assunto.tipo === 'atraso') return { ...base, tipo: 'atraso', ...atraso(pedido, hoje, regras) }
 
   if (!pedido.entregue) return paraPessoa('falta', 'O pedido ainda não foi entregue, e a política não trata desse caso.')

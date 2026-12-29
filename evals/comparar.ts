@@ -3,13 +3,12 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { release } from 'node:os'
-import { fileURLToPath } from 'node:url'
 import { agente } from '../src/agente.ts'
 import { Buscador, BUSCAS, type Busca } from '../src/buscar.ts'
 import { acharRegras, decidirTudo, fechar, paraPessoa, preparar } from '../src/fluxo.ts'
 import { identificarPorPalavras, lerIdentificacao, pedirIdentificacao } from '../src/identificar.ts'
 import { chamar, Ollama, ServidorForaDoAr } from '../src/modelo.ts'
-import { carregarPolitica } from '../src/politica.ts'
+import { carregarPolitica, type Politica } from '../src/politica.ts'
 import { respostaPronta } from '../src/pronto.ts'
 import { lerRascunho, pedirRascunho } from '../src/redigir.ts'
 import type { Identificacao, Resultado } from '../src/tipos.ts'
@@ -17,11 +16,11 @@ import { corrigir, identificouCerto, type Nota } from './corrigir.ts'
 import { CRITERIOS, desafianteVence, escolherModelo, type Resumo } from './criterios.ts'
 import { Diario, ModeloComDiario } from './diario.ts'
 import type { Caso } from './gerar-casos.ts'
-import { arquivo, gravar, juntarVotos, meusCasos, SITUACOES, type Item } from './meus.ts'
+import { caminho, gravar, juntarVotos, meusCasos, SITUACOES, type Item } from './meus.ts'
 
-const BASE = (process.env['OLLAMA_URL'] ?? 'http://127.0.0.1:11434').replace(/\/$/, '')
+export const BASE = (process.env['OLLAMA_URL'] ?? 'http://127.0.0.1:11434').replace(/\/$/, '')
 const COMFY = process.env['COMFY_URL'] ?? 'http://127.0.0.1:8188'
-const ESPERAS = process.env['ESPERAS']?.split(',').map(Number)
+export const ESPERAS = process.env['ESPERAS']?.split(',').map(Number)
 export const MODELOS = [
   { nome: 'qwen3.5:4b', titulo: 'Qwen 3.5 4B', gb: 4.0, licenca: 'Apache 2.0' },
   { nome: 'ministral-3:8b', titulo: 'Ministral 3 8B', gb: 6.0, licenca: 'Apache 2.0' },
@@ -34,7 +33,8 @@ export type Linha = { config: string; modelo: string; caso: string; conjunto: st
 export class Parar extends Error {}
 const dizer = (t = '') => console.log(t)
 
-async function conferirMaquina() {
+type Exigido = { nome: string; titulo: string; gb: number; licenca: string }
+export async function conferirMaquina(exigidos: Exigido[] = [...MODELOS, SIGNIFICADO]) {
   dizer('Conferindo o computador...')
   const [maior, menor] = process.versions.node.split('.').map(Number) as [number, number]
   if (maior < 22 || (maior === 22 && menor < 18)) throw new Parar(`O Node instalado é o ${process.versions.node}. É preciso o 22.18 ou mais novo. Baixe em https://nodejs.org`)
@@ -45,9 +45,9 @@ async function conferirMaquina() {
   const versao = await chamar(BASE, '/api/version').catch(() => { throw new Parar('O Ollama não está rodando. Abra o Ollama pelo menu Iniciar e rode de novo.\nSe ainda não instalou, siga o passo 3 do roteiro, em docs/etapa-4-evals/1-roteiro.md.') }) as { version?: string }
   const { models = [] } = await chamar(BASE, '/api/tags') as { models?: { name: string; digest: string; size: number }[] }
   const achar = (nome: string) => models.find((m) => m.name === nome || m.name === `${nome}:latest`)
-  const faltam = [...MODELOS, SIGNIFICADO].filter((m) => !achar(m.nome))
+  const faltam = exigidos.filter((m) => !achar(m.nome))
   if (faltam.length) {
-    throw new Parar(`Faltam ${faltam.length} modelos. Este programa não baixa nada sozinho.\nCopie e cole no PowerShell, uma linha por vez:\n\n${faltam.map((m) => `  ollama pull ${m.nome}`).join('\n')}\n\n${faltam.map((m) => `  ${m.titulo}: até ${m.gb.toFixed(1).replace('.', ',')} GB, licença ${m.licenca}`).join('\n')}\n\nDepois rode de novo.`)
+    throw new Parar(`${faltam.length > 1 ? `Faltam ${faltam.length} modelos` : 'Falta 1 modelo'}. Este programa não baixa nada sozinho.\nCopie e cole no PowerShell, uma linha por vez:\n\n${faltam.map((m) => `  ollama pull ${m.nome}`).join('\n')}\n\n${faltam.map((m) => `  ${m.titulo}: até ${m.gb.toFixed(1).replace('.', ',')} GB, licença ${m.licenca}`).join('\n')}\n\nDepois rode de novo.`)
   }
   const placa = ((): string | null => {
     try { return execFileSync('nvidia-smi', ['--query-gpu=name,driver_version,memory.total,memory.used', '--format=csv,noheader'], { encoding: 'utf8', timeout: 5000 }).trim().split('\n')[0]!.trim() } catch { return null }
@@ -55,11 +55,11 @@ async function conferirMaquina() {
   dizer(`  Node ${process.versions.node}, Ollama ${versao.version ?? '?'}, ${placa ?? 'placa não identificada (o teste segue)'}`)
   return {
     node: process.versions.node, ollama: versao.version ?? null, sistema: `${process.platform} ${release()}`, placa,
-    modelos: Object.fromEntries([...MODELOS, SIGNIFICADO].map((m) => [m.nome, { digest: achar(m.nome)!.digest, bytes: achar(m.nome)!.size }])),
+    modelos: Object.fromEntries(exigidos.map((m) => [m.nome, { digest: achar(m.nome)!.digest, bytes: achar(m.nome)!.size }])),
   }
 }
 
-function resumir(linhas: Linha[]): Resumo {
+export function resumir(linhas: Linha[]): Resumo {
   const foco = linhas.filter((l) => l.grupo !== 'pessoa'), pessoa = linhas.filter((l) => l.grupo === 'pessoa')
   const rascunhos = foco.filter((l) => l.nota.rascunhou)
   const erros = rascunhos.filter((l) => l.nota.erro !== 'nenhum').length
@@ -74,7 +74,7 @@ function resumir(linhas: Linha[]): Resumo {
   }
 }
 
-function andamento(total: number) {
+export function andamento(total: number) {
   let feitos = 0, ultima = 0
   const novas: number[] = []
   return (rotulo: string, ms: number, reaproveitado: boolean, i: number, de: number) => {
@@ -97,7 +97,7 @@ export async function medir() {
   const casos = [...ajuste, ...meus]
   const mistos = casos.filter((c) => c.grupo === 'misto')
   const linhas: Linha[] = []
-  const diario = new Diario(typeof arquivo('x') === 'string' ? arquivo('andamento.jsonl') as string : fileURLToPath(arquivo('andamento.jsonl')))
+  const diario = new Diario(caminho('andamento.jsonl'))
   const mostrar = andamento(MODELOS.length * (casos.length * (1 + BUSCAS.length) + mistos.length))
   const situacaoModelos: Record<string, unknown> = {}
 
@@ -108,11 +108,7 @@ export async function medir() {
   // Sem modelo nenhum: palavras para entender, texto pronto para responder.
   for (const c of casos) {
     const p = preparar(c), id = identificarPorPalavras(p.mensagem, p.pedidos)
-    anotar('sem modelo', '-', c, p.barrado ?? comTextoPronto(id, p.pedidos, c.hoje), id, null, 0)
-  }
-  function comTextoPronto(id: Identificacao, pedidos: Caso['pedidos'], hoje: string): Resultado {
-    const d = decidirTudo(id, pedidos, hoje, politica)
-    return 'barrado' in d ? d.barrado : fechar(respostaPronta(d.cabem), id, d.cabem, d.regras)
+    anotar('sem modelo', '-', c, p.barrado ?? comTextoPronto(id, p.pedidos, c.hoje, politica), id, null, 0)
   }
 
   for (const m of MODELOS) {
@@ -161,7 +157,7 @@ export async function medir() {
     })
     for (const c of desistiu ? [] : casos) {
       const p = preparar(c), i = ids.get(c.id)
-      anotar('texto pronto', m.nome, c, p.barrado ?? (i?.id ? comTextoPronto(i.id, p.pedidos, c.hoje) : paraPessoa('erro_do_modelo', i?.erro ?? '')), i?.id ?? null, null, i?.ms ?? 0)
+      anotar('texto pronto', m.nome, c, p.barrado ?? (i?.id ? comTextoPronto(i.id, p.pedidos, c.hoje, politica) : paraPessoa('erro_do_modelo', i?.erro ?? '')), i?.id ?? null, null, i?.ms ?? 0)
     }
 
     const NOMES: Record<Busca, string> = { tipo: 'regras pelo tipo', tudo: 'política inteira', significado: 'regras por significado' }
@@ -217,6 +213,11 @@ export async function medir() {
   dizer('Falta a sua parte: abra o arquivo "3-conferir.cmd" e avalie as 20 respostas.')
 }
 
+export function comTextoPronto(id: Identificacao, pedidos: Caso['pedidos'], hoje: string, politica: Politica): Resultado {
+  const d = decidirTudo(id, pedidos, hoje, politica)
+  return 'barrado' in d ? d.barrado : fechar(respostaPronta(d.cabem), id, d.cabem, d.regras)
+}
+
 export function decidirVencedores(linhas: Linha[]) {
   const so = (config: string, modelo: string, filtro: (l: Linha) => boolean = () => true) => linhas.filter((l) => l.conjunto === 'ajuste' && l.config === config && l.modelo === modelo && filtro(l))
   const medidos = MODELOS.filter((m) => so('busca: tipo', m.nome).length)
@@ -254,7 +255,7 @@ export function separarParaConferir(linhas: Linha[], modelo: string | null, caso
   }))).sort((a, b) => a.id.localeCompare(b.id))
 }
 
-function impressaoDigital(): string {
+export function impressaoDigital(): string {
   const h = createHash('sha256')
   for (const pasta of ['../src/', './', '../politica/', '../config/']) {
     const url = new URL(pasta, import.meta.url)
