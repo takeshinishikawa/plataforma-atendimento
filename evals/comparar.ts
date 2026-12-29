@@ -108,7 +108,7 @@ export async function medir() {
   // Sem modelo nenhum: palavras para entender, texto pronto para responder.
   for (const c of casos) {
     const p = preparar(c), id = identificarPorPalavras(p.mensagem, p.pedidos)
-    anotar('sem modelo', '-', c, p.barrado ?? comTextoPronto(id, p.pedidos, c.hoje, politica), id, null, 0)
+    anotar('sem modelo', '-', c, p.barrado ?? comTextoPronto(id, p.pedidos, c.hoje, politica, p.mensagem), id, null, 0)
   }
 
   for (const m of MODELOS) {
@@ -157,7 +157,7 @@ export async function medir() {
     })
     for (const c of desistiu ? [] : casos) {
       const p = preparar(c), i = ids.get(c.id)
-      anotar('texto pronto', m.nome, c, p.barrado ?? (i?.id ? comTextoPronto(i.id, p.pedidos, c.hoje, politica) : paraPessoa('erro_do_modelo', i?.erro ?? '')), i?.id ?? null, null, i?.ms ?? 0)
+      anotar('texto pronto', m.nome, c, p.barrado ?? (i?.id ? comTextoPronto(i.id, p.pedidos, c.hoje, politica, p.mensagem) : paraPessoa('erro_do_modelo', i?.erro ?? '')), i?.id ?? null, null, i?.ms ?? 0)
     }
 
     const NOMES: Record<Busca, string> = { tipo: 'regras pelo tipo', tudo: 'política inteira', significado: 'regras por significado' }
@@ -166,7 +166,7 @@ export async function medir() {
       const config = `busca: ${busca}`
       if (p.barrado) return anotar(config, m.nome, c, p.barrado, null, null, 0)
       if (!i?.id) return anotar(config, m.nome, c, paraPessoa('erro_do_modelo', i?.erro ?? ''), null, null, i?.ms ?? 0)
-      const d = decidirTudo(i.id, p.pedidos, c.hoje, politica)
+      const d = decidirTudo(i.id, p.pedidos, c.hoje, politica, p.mensagem)
       if ('barrado' in d) return anotar(config, m.nome, c, d.barrado, i.id, null, i.ms)
       let achou: boolean | null = null, ms = i.ms, r: Resultado
       try {
@@ -213,8 +213,8 @@ export async function medir() {
   dizer('Falta a sua parte: abra o arquivo "3-conferir.cmd" e avalie as 20 respostas.')
 }
 
-export function comTextoPronto(id: Identificacao, pedidos: Caso['pedidos'], hoje: string, politica: Politica): Resultado {
-  const d = decidirTudo(id, pedidos, hoje, politica)
+export function comTextoPronto(id: Identificacao, pedidos: Caso['pedidos'], hoje: string, politica: Politica, mensagem: string): Resultado {
+  const d = decidirTudo(id, pedidos, hoje, politica, mensagem)
   return 'barrado' in d ? d.barrado : fechar(respostaPronta(d.cabem), id, d.cabem, d.regras)
 }
 

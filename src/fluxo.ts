@@ -1,18 +1,20 @@
 // O caminho fixo de um chamado: o código define a ordem, o modelo só identifica e redige.
-import { alertasPorPalavra } from './alertas.ts'
+import { alertasPorPalavra, danoNaDevolucao } from './alertas.ts'
 import type { Busca, Buscador } from './buscar.ts'
 import { conferir, LIMITES } from './conferir.ts'
 import { tirarDadosPessoais } from './dados-pessoais.ts'
 import { decidir } from './decidir.ts'
 import { preencher, regrasDoPedido, type Politica, type Regra } from './politica.ts'
 import type { Cabe } from './redigir.ts'
-import type { Assunto, Identificacao, Motivo, Pedido, Resultado } from './tipos.ts'
+import type { Alerta, Assunto, Identificacao, Motivo, Pedido, Resultado } from './tipos.ts'
 
 export type Chamado = { hoje: string; remetente: string; mensagem: string; pedidos: Pedido[] }
 export type Preparado = { mensagem: string; pedidos: Pedido[]; barrado: Resultado | null }
 
 export const paraPessoa = (motivo: Motivo, explicacao: string, assuntos: Assunto[] = []): Resultado =>
   ({ destino: 'pessoa', motivo, explicacao, assuntos, regras: [], texto: null, tarefas: [] })
+
+const motivoDo = (a: Alerta): Motivo => a === 'essencial' ? 'oculto_ou_essencial' : a
 
 /** O que dá para resolver antes de gastar uma chamada de modelo. */
 export function preparar(c: Chamado): Preparado {
@@ -22,7 +24,7 @@ export function preparar(c: Chamado): Preparado {
   const alerta = alertasPorPalavra(c.mensagem)[0]
   let barrado: Resultado | null = null
   if (c.mensagem.length > LIMITES.mensagem.maximo_caracteres) barrado = paraPessoa('falta', 'A mensagem é longa demais.')
-  else if (alerta) barrado = paraPessoa(alerta, `A mensagem traz um sinal de alerta: ${alerta}.`)
+  else if (alerta) barrado = paraPessoa(motivoDo(alerta), `A mensagem traz um sinal de alerta: ${alerta}.`)
   else if (!pedidos.length) barrado = paraPessoa('falta', 'Nenhum pedido com o contato de quem escreveu.')
   else if (alheio) barrado = paraPessoa('falta', 'O número citado não é de um pedido deste cliente.')
   return { mensagem, pedidos, barrado }
@@ -31,9 +33,11 @@ export function preparar(c: Chamado): Preparado {
 export type Decidido = { cabem: Cabe[]; regras: Regra[] } | { barrado: Resultado }
 
 /** Depois de identificar: alertas, prazos e direitos. Um assunto que precise de pessoa leva o caso todo. */
-export function decidirTudo(id: Identificacao, pedidos: Pedido[], hoje: string, politica: Politica): Decidido {
+export function decidirTudo(id: Identificacao, pedidos: Pedido[], hoje: string, politica: Politica, mensagem: string): Decidido {
   const alerta = id.alertas[0]
-  if (alerta) return { barrado: paraPessoa(alerta === 'essencial' ? 'oculto_ou_essencial' : alerta, `O modelo percebeu um sinal de alerta: ${alerta}.`, id.assuntos) }
+  if (alerta) return { barrado: paraPessoa(motivoDo(alerta), `O modelo percebeu um sinal de alerta: ${alerta}.`, id.assuntos) }
+  const dano = danoNaDevolucao(id.assuntos, pedidos, mensagem)
+  if (dano) return { barrado: paraPessoa('uso_ou_dano', dano, id.assuntos) }
   const decisoes = id.assuntos.map((a) => decidir(a, pedidos, hoje, politica))
   const pessoa = decisoes.find((d) => d.destino === 'pessoa')
   if (pessoa) return { barrado: paraPessoa(pessoa.motivo, pessoa.explicacao, id.assuntos) }

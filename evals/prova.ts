@@ -51,7 +51,7 @@ async function provar() {
         const resposta = await modelo.responder(pedido.mensagens, pedido.esquema)
         ms = resposta.ms
         id = lerIdentificacao(resposta.conteudo, p.pedidos)
-        r = comTextoPronto(id, p.pedidos, c.hoje, politica)
+        r = comTextoPronto(id, p.pedidos, c.hoje, politica, p.mensagem)
       } catch (e) {
         if (e instanceof ServidorForaDoAr) throw e
         r = paraPessoa('erro_do_modelo', (e as Error).message)

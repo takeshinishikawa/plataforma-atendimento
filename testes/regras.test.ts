@@ -11,7 +11,7 @@ import { pedirRascunho } from '../src/redigir.ts'
 import { tirarDadosPessoais } from '../src/dados-pessoais.ts'
 import { alertasPorPalavra } from '../src/alertas.ts'
 import { conferir } from '../src/conferir.ts'
-import type { Pedido } from '../src/tipos.ts'
+import type { Assunto, Pedido } from '../src/tipos.ts'
 
 const politica = carregarPolitica()
 const copiar = (): Politica => structuredClone(politica)
@@ -46,7 +46,7 @@ test('RF17: mudar o prazo num lugar muda o cálculo, o texto da regra e as respo
   p.versoes[0]!.regras.find((r) => r.codigo === 'D1')!.campos['dias']!.valor = 120
   const chamado = { hoje: '2027-01-12', remetente: 'a@exemplo.test', mensagem: 'quero devolver', pedidos: [pedido()] }
   const id = { assuntos: [{ tipo: 'arrependimento' as const, pedido: null }], alertas: [] }
-  const d = decidirTudo(id, preparar(chamado).pedidos, chamado.hoje, p)
+  const d = decidirTudo(id, preparar(chamado).pedidos, chamado.hoje, p, chamado.mensagem)
   assert.ok('cabem' in d)
   const r = fechar(respostaPronta(d.cabem), id, d.cabem, d.regras)
   assert.match(r.texto!, /14 de janeiro de 2027/)
@@ -93,13 +93,13 @@ test('pedido antigo fica com o prazo melhor para o cliente', () => {
 
 test('atraso de um produto que está no conserto não vira problema de entrega', () => {
   const noConserto = pedido({ conserto_desde: '2027-01-10' })
-  const d = decidirTudo({ assuntos: [{ tipo: 'defeito', pedido: null }, { tipo: 'atraso', pedido: null }], alertas: [] }, [noConserto], '2027-02-20', politica)
+  const d = decidirTudo({ assuntos: [{ tipo: 'defeito', pedido: null }, { tipo: 'atraso', pedido: null }], alertas: [] }, [noConserto], '2027-02-20', politica, 'e o conserto?')
   assert.equal('barrado' in d && d.barrado.motivo, 'falta')
 })
 
 test('resposta pronta: caixa aberta, e nova data sem dizer que está no prazo', () => {
   const pronta = (tipo: 'arrependimento' | 'atraso', p: Pedido, hoje: string) => {
-    const id = { assuntos: [{ tipo, pedido: null }], alertas: [] }, d = decidirTudo(id, [p], hoje, politica)
+    const id = { assuntos: [{ tipo, pedido: null }], alertas: [] }, d = decidirTudo(id, [p], hoje, politica, '')
     assert.ok('cabem' in d)
     return fechar(respostaPronta(d.cabem), id, d.cabem, d.regras)
   }
@@ -120,6 +120,18 @@ test('dados pessoais saem antes do modelo', () => {
 test('palavras de alerta não disparam em chamado comum', () => {
   for (const t of ['a caixa está com o som estourado', 'meu fone está atrasado', 'quero devolver o mouse', 'Processador do notebook reconhece o hub?']) assert.deepEqual(alertasPorPalavra(t), [], t)
   assert.deepEqual(alertasPorPalavra('vou ao PROCON'), ['processo'])
+})
+
+test('barreiras de dano: devolver com dano vai para uma pessoa, devolver sem dano não', () => {
+  const p = pedido(), outro = pedido({ numero: '400048', produto: 'hub USB' })
+  const ver = (mensagem: string, assuntos: Assunto[], pedidos = [p]) => { const d = decidirTudo({ assuntos, alertas: [] }, pedidos, '2027-01-05', politica, mensagem); return 'barrado' in d ? d.barrado.motivo : 'rascunho' }
+  const so: Assunto[] = [{ tipo: 'arrependimento', pedido: null }]
+  assert.equal(ver('quero devolver', [...so, { tipo: 'defeito', pedido: p.numero }]), 'uso_ou_dano', 'desistência e defeito no mesmo pedido')
+  assert.equal(ver('devolver um, o outro parou', [{ tipo: 'arrependimento', pedido: p.numero }, { tipo: 'defeito', pedido: outro.numero }], [p, outro]), 'rascunho', 'pedidos diferentes')
+  for (const m of ['derrubei e quero devolver', 'está arranhado, aceitam de volta?', 'molhou na chuva', 'perdi uma peça dele', 'Não gostei. Rasguei a capinha.', 'meu gato roeu o cabo']) assert.equal(ver(m, so), 'uso_ou_dano', m)
+  for (const m of ['está sem nenhum arranhão, quero devolver', 'não molhei nem nada, só não gostei', 'ou perdi o direito?', 'perdi o interesse', 'abri a caixa e testei', 'nunca foi usado, sem riscos']) assert.equal(ver(m, so), 'rascunho', m)
+  assert.equal(ver('derrubei e parou', [{ tipo: 'defeito', pedido: null }]), 'rascunho', 'só vale para devolução')
+  assert.deepEqual(alertasPorPalavra('é para o aparelho auditivo do meu pai'), ['essencial'])
 })
 
 test('quem não é dono do pedido vai para uma pessoa', () => {
