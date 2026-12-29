@@ -1,12 +1,12 @@
 # Etapa 4: Evals e escolha do modelo
 
-> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. **Em 29/12/2026 a prova final não passou,** por 2 erros graves: [o que houve](5-prova.md). O sponsor escolheu consertar, e a [segunda prova](7-segunda-prova.md) também não passou, por 3. A [prova 3](8-terceira-prova.md) está pronta para rodar. Este texto conta como a etapa foi montada.
+> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. **Em 29/12/2026 a prova final não passou,** por 2 erros graves: [o que houve](5-prova.md). O sponsor escolheu consertar, e a [segunda prova](7-segunda-prova.md) também não passou, por 3. A [prova 3](9-resultado-prova-3.md) também não passou, pela cobertura e pelo teste na tela. Este texto conta como a etapa foi montada.
 >
 > A loja, as pessoas e os chamados são **inventados**. O que é real tem link.
 
 Leitura: uns 10 minutos. Quem escreve é o agente de IA que fez a etapa; quem decide é o sponsor.
 
-**Comece pela [prova 3](8-terceira-prova.md), que espera o PC. Depois, a [segunda prova](7-segunda-prova.md), o [conserto](6-prova-nova.md), a [primeira prova](5-prova.md) e o [resultado da comparação](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
+**Comece pelo [resultado da prova 3](9-resultado-prova-3.md). Depois, a [prova 3](8-terceira-prova.md), a [segunda prova](7-segunda-prova.md), o [conserto](6-prova-nova.md), a [primeira prova](5-prova.md) e o [resultado da comparação](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
 
 ## Em 1 minuto
 

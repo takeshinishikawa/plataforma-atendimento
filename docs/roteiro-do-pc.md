@@ -1,5 +1,7 @@
 # Roteiro único para o PC
 
+> **Não há nada para rodar agora.** A prova 3 já foi feita, e o [resultado](etapa-4-evals/9-resultado-prova-3.md) espera uma decisão. O texto abaixo fica como registro.
+
 Atualizado em 29/12/2026. São dois blocos: **ver as telas** e **rodar a prova 3**. Você pode fazer um agora e o outro depois.
 
 ## 1. Atualizar

@@ -1,6 +1,6 @@
 # Anexo 8: O segundo conserto, a prova 3 e o teste na tela
 
-> **Pronta, ainda não rodada.** O sponsor escolheu "1 e A" em 29/12/2026. Os passos estão no [roteiro do PC](../roteiro-do-pc.md).
+> **Rodada em 29/12/2026, e não passou.** O [resultado](9-resultado-prova-3.md) está no anexo 9. O texto abaixo é o de antes da medição.
 
 ## 1. A meta nova
 
