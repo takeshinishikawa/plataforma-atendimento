@@ -63,6 +63,8 @@ Leitura: uns 8 minutos.
 3. **Apagar o que venceu.** Os limites já estão escritos, 6 meses para texto e 24 para o registro, mas nada apaga ainda.
 4. **O que você achar estranho nas telas.**
 
+**Atualização de 29/12/2026:** a tela de aprovar ganhou um [teste](../etapa-4-evals/8-terceira-prova.md#5-o-teste-na-tela), que mede se a pessoa pega os casos sérios. As telas de demonstração usam respostas gravadas e ainda não têm a segunda leitura.
+
 ## 5. O pedido aos agentes, o que voltou errado e o custo
 
 Um agente construiu e outro revisou, sem ver a conversa. O pedido ao revisor, copiado em parte:
@@ -84,7 +86,7 @@ Um agente construiu e outro revisou, sem ver a conversa. O pedido ao revisor, co
 
 **O que eu mesmo peguei:** uma proteção faria o navegador esconder a origem dos nossos próprios formulários, e todos os botões seriam recusados. Nenhum teste via isso, porque os testes não são um navegador. **É por isso que a sua rodada importa.**
 
-**Custo desta parte:** cerca de US$ 6, **estimado**. **Acumulado do projeto:** cerca de US$ 42, entre 26 e 66. Não inclui a conversa de coordenação.
+O custo medido do projeto está no [documento da etapa 4](../etapa-4-evals/README.md#8-o-pedido-ao-agente-o-que-voltou-errado-e-o-custo).
 
 ## 6. Crítica do próprio trabalho
 

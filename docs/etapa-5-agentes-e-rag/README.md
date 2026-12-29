@@ -1,6 +1,6 @@
 # Etapa 5: Agentes e RAG
 
-> **Medida em 29/12/2026.** Pela régua, com os votos do sponsor, a IA entra. Eu recomendo que não, e a decisão é dele: [ler o resultado](1-resultado.md). Este texto conta como a etapa foi montada, antes da medição.
+> **Medida em 29/12/2026.** Pela régua, com os votos do sponsor, a IA entrava. Depois de ver as frases em discussão, ele decidiu deixá-la fora: [ler o resultado](1-resultado.md). Este texto conta como a etapa foi montada, antes da medição.
 >
 > A loja e os clientes são **inventados**.
 
@@ -73,7 +73,7 @@ Junto vieram três limites, resumidos: não mexer no código que a prova mede, n
 2. **Regra interna entregue à IA.** A E4 é uma ordem ao atendente, e eu a pus na lista do que se conta ao cliente. Os 6 problemas da medição vieram dela.
 3. **Quem leu?** Na etapa 4, as 20 notas tinham sido dadas por uma IA, e só descobri depois. A caixa "Eu mesmo li" nasceu disso. Ela não impede ninguém de mentir, só pergunta.
 
-**Custo:** cerca de US$ 5, **estimado**, com a leitura do resultado.
+O custo medido do projeto está no [documento da etapa 4](../etapa-4-evals/README.md#8-o-pedido-ao-agente-o-que-voltou-errado-e-o-custo).
 
 ## 5. Crítica do próprio trabalho
 

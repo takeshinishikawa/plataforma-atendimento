@@ -1,12 +1,12 @@
 # Etapa 4: Evals e escolha do modelo
 
-> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. **Em 29/12/2026 a prova final não passou,** por 2 erros graves: [o que houve](5-prova.md). O sponsor escolheu consertar, e a [segunda prova](7-segunda-prova.md) também não passou, por 3. O caminho espera a escolha dele. Este texto conta como a etapa foi montada.
+> **Medição feita em 27/12/2026.** Em 28/12/2026 o sponsor escolheu o texto pronto. **Em 29/12/2026 a prova final não passou,** por 2 erros graves: [o que houve](5-prova.md). O sponsor escolheu consertar, e a [segunda prova](7-segunda-prova.md) também não passou, por 3. A [prova 3](8-terceira-prova.md) está pronta para rodar. Este texto conta como a etapa foi montada.
 >
 > A loja, as pessoas e os chamados são **inventados**. O que é real tem link.
 
 Leitura: uns 10 minutos. Quem escreve é o agente de IA que fez a etapa; quem decide é o sponsor.
 
-**Comece pela [segunda prova](7-segunda-prova.md), que tem a decisão pendente. Depois, o [conserto](6-prova-nova.md), a [primeira prova](5-prova.md) e o [resultado da comparação](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
+**Comece pela [prova 3](8-terceira-prova.md), que espera o PC. Depois, a [segunda prova](7-segunda-prova.md), o [conserto](6-prova-nova.md), a [primeira prova](5-prova.md) e o [resultado da comparação](4-resultado.md).** Outros anexos: [roteiro para o PC](1-roteiro.md) · [metas e critérios](2-criterios.md) · [respostas das perguntas](3-respostas.md)
 
 ## Em 1 minuto
 
@@ -130,7 +130,20 @@ Depois da medição, o pedido foi este:
 8. **Defesa pelo lado errado.** Consertei a primeira falha com mais listas de perigo. A segunda prova mostrou que listar perigos não alcança frases novas.
 9. **Pista na conferência.** Os códigos dos casos novos revelavam a ordem, e a ordem revelava o gabarito. A conferência foi refeita.
 
-**Custo da etapa até aqui:** cerca de US$ 23, **estimado**, entre 14 e 36: uns US$ 9 para montar, US$ 4 para ler a comparação, US$ 3 para a prova e a análise dela, US$ 5 para o conserto e a prova nova, e US$ 2 para ler o segundo resultado. **Acumulado do projeto,** com as etapas 5 e 6: cerca de US$ 45, entre 28 e 71. Não inclui a conversa de coordenação.
+**Custo medido:** US$ 51 até as 08:33 de 29/12/2026, somando as etapas 1 a 6, pelo medidor da sessão que fez o trabalho. Não inclui o conserto da prova 3 nem a conversa de coordenação, que é medida à parte. Eu dava só estimativas, e a última dizia US$ 45.
+
+**Por que tanto, para um programa pequeno?** A maior parte não é escrever código. É reler, a cada passo, uma conversa que ficou enorme.
+
+### O que levar para o trabalho
+
+| Erro | Causa | Regra |
+|---|---|---|
+| Duas provas reprovadas por frases que ninguém previu | A defesa era uma lista de perigos | Aceite o que você conhece, e mande o resto para uma pessoa |
+| Acertou 20 de 20 casos sérios na comparação e falhou na prova | Só 2 daqueles 20 eram de dano | Ensaie com tantos casos difíceis quanto a prova |
+| A correção automática viu 1 erro, e a leitura achou 12 | Ela conferia a data, e não a frase | Leia os textos antes de confiar no número |
+| A IA contou ao cliente uma regra interna | Misturei ordem ao atendente com informação ao cliente | No RAG, separe o que é interno do que pode ser dito |
+| As 20 primeiras notas "humanas" eram de uma IA | Eu não perguntei quem avaliou | Registre quem deu cada nota |
+| O custo passou do previsto | Uma sessão só, com contexto cada vez maior | Uma sessão por etapa, com uma passagem de uma página |
 
 ## 9. Crítica do próprio trabalho
 
@@ -167,6 +180,8 @@ Depois da medição, o pedido foi este:
 **Lista de permitidos e lista de proibidos:** a primeira só deixa passar o que conhece; a segunda barra o que lembrou de proibir. **No projeto:** "não há regra para isso" é do primeiro tipo e segurou 16 casos sérios. As palavras de alerta são do segundo.
 
 **Defesa em camadas:** é ter proteções diferentes, para uma cobrir a falha da outra. **No projeto:** o modelo, o código e a pessoa que aprova.
+
+**Ensaio:** é testar nos casos já conhecidos antes de gastar os novos. **No projeto:** são 580 casos, com 150 sérios, e a prova só abre se ele passar.
 
 **Teste de regressão:** é conferir se algo que funcionava deixou de funcionar. **No projeto:** os 240 casos gastos servem para isso.
 

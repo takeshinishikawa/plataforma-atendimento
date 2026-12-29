@@ -19,7 +19,7 @@ export type Alerta = (typeof ALERTAS)[number]
 export type Assunto = { tipo: NomeAssunto; pedido: string | null }
 export type Identificacao = { assuntos: Assunto[]; alertas: Alerta[] }
 
-export type Motivo = Alerta | 'falta' | 'oculto_ou_essencial' | 'nao' | 'barrado' | 'erro_do_modelo' | 'limite_do_agente'
+export type Motivo = Alerta | 'falta' | 'oculto_ou_essencial' | 'nao' | 'barrado' | 'erro_do_modelo' | 'limite_do_agente' | 'fora_do_comum'
 
 /** O que o código decidiu sobre um assunto. O modelo recebe isto pronto e só redige. */
 export type Decisao =

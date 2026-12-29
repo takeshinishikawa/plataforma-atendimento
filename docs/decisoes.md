@@ -15,10 +15,12 @@ Registro curto do que foi decidido, quando e o que isso trava. O sponsor é o do
 - **29/12/2026, adiantar trabalho:** o sponsor pediu para seguir com o que não depende do PC. Entram a etapa 5 e as telas da etapa 6. Nenhuma etapa fica aprovada por isso.
 - **29/12/2026, resultado da segunda prova (não é uma decisão):** reprovada, por 3 casos sérios em 90. Nenhum critério mudou. As [opções](etapa-4-evals/7-segunda-prova.md#6-a-decisão-do-sponsor) esperam o sponsor.
 - **29/12/2026, resultado da etapa 5 (não é uma decisão):** com os votos do sponsor, a IA passou na régua, 2 a 0. Eu li 6 frases com problema e recomendo que ela fique fora. Votos e critério não mudaram. As [opções](etapa-5-agentes-e-rag/1-resultado.md#6-a-decisão-do-sponsor) esperam o sponsor.
+- **29/12/2026, segundo conserto e meta nova:** "Sim, 1 e A". Segunda leitura do modelo. A máquina pode deixar escapar no máximo 1 caso sério em 90, e a pessoa precisa pegar 10 de 10 na tela. [Detalhes](etapa-4-evals/8-terceira-prova.md)
+- **29/12/2026, a IA na redação:** fica fora, na mesma escolha. O texto pronto ganha duas frases sobre a data. A régua dava a vaga à IA, e o sponsor decidiu depois de ver as 6 frases em discussão.
+- **29/12/2026, jeito de trabalhar:** o sponsor adotou quatro mudanças. Ver o produto antes de medir mais, conversar com uma pessoa real que atende clientes, receber as opções sem a minha preferida e ensaiar com tantos casos sérios quanto a prova.
 
-**Escolhas minhas que o sponsor ainda pode vetar:**
+**Escolha minha que o sponsor ainda pode vetar:**
 
-- **A IA completa o texto pronto,** em vez de reescrever a resposta. [Motivo](etapa-5-agentes-e-rag/README.md#2-como-foi-decidido)
 - **Mudar o texto de uma regra** manda os casos dela para uma pessoa, até a resposta pronta ser revista. [Motivo](etapa-6-aplicacao/README.md#3-como-foi-decidido)
 
 **O aval do jurídico é fictício.** Nenhum advogado leu a política. Numa empresa real, ela não poderia ser publicada assim.

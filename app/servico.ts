@@ -7,6 +7,7 @@ import { porExtenso, somarDias } from '../src/datas.ts'
 import { decidirTudo, fechar, paraPessoa, preparar } from '../src/fluxo.ts'
 import { ServidorForaDoAr } from '../src/modelo.ts'
 import type { Politica, Regra } from '../src/politica.ts'
+import { comReleitura } from '../src/releitura.ts'
 import { respostaPronta } from '../src/pronto.ts'
 import type { Identificacao, Pedido, Resultado } from '../src/tipos.ts'
 import { caso, casos, politicaPublicada, registrar, type Banco, type CasoGuardado, type Usuario } from './banco.ts'
@@ -98,8 +99,16 @@ export async function prepararFila(p: Pecas): Promise<{ prontos: number; parou: 
     else if (chamado.barrado) r = chamado.barrado
     else try {
       const id = await p.entendimento.entender(chamado.mensagem, chamado.pedidos)
-      politica = politicaPublicada(p.banco) // pode ter sido publicada outra enquanto o modelo pensava
-      r = semTextoVencido(responderNoDiaCerto(id, chamado.mensagem, chamado.pedidos, dia(c.recebido), hoje, politica), politica.versoes.at(-1)!.regras, politica.versoes[0]!.regras)
+      // Uma versão nova da política pode sair enquanto o modelo pensa. Por isso a decisão é tomada depois de cada espera.
+      const decidirAgora = () => {
+        politica = politicaPublicada(p.banco)
+        return semTextoVencido(responderNoDiaCerto(id, chamado.mensagem, chamado.pedidos, dia(c.recebido), hoje, politica), politica.versoes.at(-1)!.regras, politica.versoes[0]!.regras)
+      }
+      r = decidirAgora()
+      if (r.texto && p.entendimento.estranhar) {
+        const achados = await p.entendimento.estranhar(chamado.mensagem)
+        r = comReleitura(decidirAgora(), achados)
+      }
     } catch (e) {
       if (e instanceof ServidorForaDoAr) {
         p.banco.prepare('update casos set erro = ? where id = ?').run('O modelo está fora do ar. O caso continua na fila.', c.id)

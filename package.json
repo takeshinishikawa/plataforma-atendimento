@@ -1,6 +1,6 @@
 {
   "name": "plataforma-atendimento",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "Projeto de aprendizado: atendimento com IA para uma loja fictícia",
   "type": "module",
@@ -18,7 +18,9 @@
     "prova": "node evals/prova.ts",
     "etapa-5": "node evals/etapa-5.ts",
     "conferir-5": "node evals/paginas.ts conferir-5",
-    "telas": "node app/servidor.ts"
+    "telas": "node app/servidor.ts",
+    "ensaio": "node evals/ensaio.ts",
+    "teste-da-tela": "node app/teste.ts"
   },
   "devDependencies": {
     "@types/better-sqlite3": "9.6.0",

@@ -8,7 +8,7 @@ Medido em 29/12/2026, no PC do sponsor, com o Qwen 3.5 9B. A leitura das 20 resp
 - **Na minha leitura, ela não entra ainda.** Das 21 frases que escreveu, 4 têm erro claro e 2 são discutíveis.
 - **As 6 vêm da mesma regra,** a E4, que eu nunca devia ter entregado a ela.
 - **O melhor ganho cabe no texto pronto,** em uma frase, sem IA.
-- **A decisão é do sponsor.** Os votos e o critério ficam como estão.
+- **O sponsor escolheu a opção A.** Os votos e o critério ficaram como estavam.
 
 ## 1. O que foi medido
 
@@ -81,6 +81,8 @@ A segunda responde a "vai chegar mesmo?" sem prometer nada. As duas não custam 
 **O que o texto pronto não resolve:** pergunta que ninguém previu. É a única vantagem que sobra para a IA, e nestas 240 respostas ela quase não apareceu.
 
 ## 6. A decisão do sponsor
+
+> **Ele escolheu a A,** em 29/12/2026. As duas frases já estão no texto pronto, e a prova 3 mede com elas.
 
 - **A. Melhorar o texto pronto e deixar a IA fora da redação (recomendada).** As duas frases acima.
   - *A favor:* resolve a dúvida mais comum em todos os casos, e a próxima prova já mede.

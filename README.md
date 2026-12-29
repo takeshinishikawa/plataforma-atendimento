@@ -11,13 +11,13 @@ Projeto de aprendizado de FDE, de ponta a ponta: um sistema em que agentes de IA
 1. **Descoberta:** concluída. O sponsor escolheu "acerto primeiro". [Ler o documento](docs/etapa-1-descoberta/README.md)
 2. **Requisitos:** concluída. O sponsor escolheu cobertura de 6 em cada 10. [Ler o documento](docs/etapa-2-requisitos/README.md)
 3. **Arquitetura e guardrails:** concluída. O sponsor escolheu começar com a busca simples. [Ler o documento](docs/etapa-3-arquitetura/README.md)
-4. **Evals e escolha do modelo:** o Qwen 3.5 9B entende a mensagem, e um texto pronto responde. As duas provas não passaram, por 2 e 3 casos sérios. O caminho espera a escolha do sponsor. [Ler a segunda prova](docs/etapa-4-evals/7-segunda-prova.md) · [Ler o conserto](docs/etapa-4-evals/6-prova-nova.md) · [Ler a prova](docs/etapa-4-evals/5-prova.md) · [Ler o resultado](docs/etapa-4-evals/4-resultado.md) · [Ler o documento](docs/etapa-4-evals/README.md)
-5. **Agentes e RAG:** medida. A IA passou na régua por pouco, com 6 frases em discussão. Espera a escolha do sponsor. [Ler o resultado](docs/etapa-5-agentes-e-rag/1-resultado.md) · [Ler o documento](docs/etapa-5-agentes-e-rag/README.md)
+4. **Evals e escolha do modelo:** o Qwen 3.5 9B entende a mensagem, e um texto pronto responde. As duas primeiras provas não passaram, por 2 e 3 casos sérios. O segundo conserto está pronto, e a prova 3 espera o PC. [Ler a prova 3](docs/etapa-4-evals/8-terceira-prova.md) · [Ler a segunda prova](docs/etapa-4-evals/7-segunda-prova.md) · [Ler o conserto](docs/etapa-4-evals/6-prova-nova.md) · [Ler a prova](docs/etapa-4-evals/5-prova.md) · [Ler o resultado](docs/etapa-4-evals/4-resultado.md) · [Ler o documento](docs/etapa-4-evals/README.md)
+5. **Agentes e RAG:** medida. A IA passou na régua por pouco, e o sponsor escolheu deixá-la fora da redação. O texto pronto ganhou duas frases. [Ler o resultado](docs/etapa-5-agentes-e-rag/1-resultado.md) · [Ler o documento](docs/etapa-5-agentes-e-rag/README.md)
 6. **Aplicação:** telas prontas com dados inventados, falta o Salesforce. [Ler o documento](docs/etapa-6-aplicacao/README.md)
 7. **Validação:** ainda não começou
 8. **Entrega:** ainda não começou
 
-**Próximo passo:** a [decisão da etapa 4](docs/etapa-4-evals/7-segunda-prova.md#6-a-decisão-do-sponsor) a [decisão da etapa 5](docs/etapa-5-agentes-e-rag/1-resultado.md#6-a-decisão-do-sponsor) e as telas, no [passo 4 do roteiro](docs/roteiro-do-pc.md#4-abrir-as-telas). As etapas 4, 5 e 6 ainda não estão aprovadas.
+**Próximo passo:** ver as telas e rodar a prova 3, pelo [roteiro do PC](docs/roteiro-do-pc.md). As etapas 4, 5 e 6 ainda não estão aprovadas.
 
 No fim de cada etapa o trabalho para, o sponsor lê o documento e decide se segue. As etapas 5 e 6 foram adiantadas a pedido dele, só no que não depende da prova.
 

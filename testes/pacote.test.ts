@@ -129,29 +129,74 @@ test('escrever, medir e conferir: as três partes se encaixam no arquivo final',
   assert.equal(ler(d).conferencia?.length, 20)
 })
 
-test('prova: roda uma vez, retoma se cair e recusa modelo trocado', async () => {
-  const prova = gerar('prova-2'), d = pasta(), certo = { RESULTADOS: d, MEUS: d, DIGEST: 'digest-qwen3.5:9b' }
-  const trocado = await subir(prova)
-  const recusa = await rodar(['evals/prova.ts'], { ...certo, DIGEST: 'outro', OLLAMA_URL: trocado.url })
-  assert.equal(recusa.codigo, 1); assert.match(recusa.saida, /não é o mesmo da comparação/); assert.equal(trocado.chamadas(), 0); await trocado.fechar()
+const gastos = () => [...gerar('ajuste'), ...gerar('prova'), ...gerar('prova-2')]
+const P3 = 'ENVIAR-A-PROVA-3.json'
+test('ensaio e prova 3: retomam, rodam uma vez, recusam modelo trocado e param se o ensaio falhar', async () => {
+  const todos = [...gastos(), ...gerar('prova-3')], d = pasta(), certo = { RESULTADOS: d, MEUS: d, DIGEST: 'digest-qwen3.5:9b' }, so9b = { modelos: ['qwen3.5:9b'] }
+  const s = await subir(todos, so9b), url = { OLLAMA_URL: s.url }
+  const cedo = await rodar(['evals/prova.ts'], { ...certo, ...url })
+  assert.equal(cedo.codigo, 1); assert.match(cedo.saida, /continua lacrada/)
+  const trocado = await rodar(['evals/ensaio.ts'], { ...certo, ...url, DIGEST: 'outro' })
+  assert.equal(trocado.codigo, 1); assert.match(trocado.saida, /não é o mesmo/); assert.equal(s.chamadas(), 0)
 
-  const caiu = await subir(prova, { cairNaChamada: 50 })
-  const r = await rodar(['evals/prova.ts'], { ...certo, OLLAMA_URL: caiu.url }); await caiu.fechar()
+  const caiu = await subir(todos, { ...so9b, cairNaChamada: 50 })
+  const r = await rodar(['evals/ensaio.ts'], { ...certo, OLLAMA_URL: caiu.url }); await caiu.fechar()
   assert.equal(r.codigo, 1); assert.match(r.saida, /continua de onde parou/)
+  const e = await rodar(['evals/ensaio.ts'], { ...certo, ...url })
+  assert.equal(e.codigo, 0, e.saida)
+  const x = ler(d, P3).ensaio
+  assert.deepEqual([x.forma, x.notas.length, x.notas[0].escapes, x.notas[0].serios], ['fatos-3', 2, 0, 150]); assert.ok(x.notas[0].cobertura > 0.8)
 
-  const s = await subir(prova, { modelos: ['qwen3.5:9b'] })
-  const fim = await rodar(['evals/prova.ts'], { ...certo, OLLAMA_URL: s.url })
-  assert.equal(fim.codigo, 0, fim.saida)
-  const x = ler(d, 'ENVIAR-A-PROVA-2.json')
-  assert.equal(x.passou, true); assert.equal(x.linhas.length, 240)
-  assert.deepEqual([x.resumo.foco, x.resumo.rascunhos, x.resumo.erros, x.resumo.graves, x.resumo.pessoa_certos], [150, x.resumo.rascunhos, 0, 0, 90])
-  assert.ok(!JSON.stringify(x).includes(raiz))
-  const antes = s.chamadas(), outra = await rodar(['evals/prova.ts'], { ...certo, OLLAMA_URL: s.url }); await s.fechar()
-  assert.equal(outra.codigo, 1); assert.match(outra.saida, /já foi feita/); assert.equal(s.chamadas(), antes)
+  const p = await rodar(['evals/prova.ts'], { ...certo, ...url })
+  assert.equal(p.codigo, 0, p.saida)
+  const y = ler(d, P3)
+  assert.equal(y.prova.passou, true); assert.equal(y.prova.linhas.length, 240); assert.deepEqual([y.prova.resumo.foco, y.prova.resumo.erros, y.prova.resumo.graves, y.prova.resumo.pessoa_certos], [150, 0, 0, 90]); assert.ok(y.ensaio)
+  assert.ok(!JSON.stringify(y).includes(raiz))
+  const antes = s.chamadas()
+  for (const f of ['ensaio', 'prova']) { const o = await rodar([`evals/${f}.ts`], { ...certo, ...url }); assert.equal(o.codigo, 0); assert.match(o.saida, /já foi feit/) }
+  assert.equal(s.chamadas(), antes); await s.fechar()
 
-  const ruim = await subir(prova, { confundir: (c) => Number(c.id.slice(-2)) % 5 === 0 }), d2 = pasta()
-  const reprova = await rodar(['evals/prova.ts'], { ...certo, RESULTADOS: d2, OLLAMA_URL: ruim.url }); await ruim.fechar()
-  assert.match(reprova.saida, /não passou/); assert.equal(ler(d2, 'ENVIAR-A-PROVA-2.json').passou, false)
+  // Se nenhuma forma passar no ensaio, a prova não abre.
+  const cega = await subir(todos, { ...so9b, cego: true }), d2 = pasta()
+  const falhou = await rodar(['evals/ensaio.ts'], { ...certo, RESULTADOS: d2, OLLAMA_URL: cega.url })
+  assert.match(falhou.saida, /Nenhuma forma passou/); assert.equal(ler(d2, P3).ensaio.notas.length, 3)
+  const n = cega.chamadas(), presa = await rodar(['evals/prova.ts'], { ...certo, RESULTADOS: d2, OLLAMA_URL: cega.url }); assert.equal(presa.codigo, 1); assert.equal(cega.chamadas(), n); await cega.fechar()
+
+  // A primeira forma falha e a segunda passa.
+  const outra = await subir(todos, { ...so9b, cego: 'fatos' }), d3 = pasta()
+  await rodar(['evals/ensaio.ts'], { ...certo, RESULTADOS: d3, OLLAMA_URL: outra.url }); await outra.fechar()
+  assert.equal(ler(d3, P3).ensaio.forma, 'frases')
+  // Quem copia demais na terceira pergunta perde para a forma de duas.
+  const demais = await subir(todos, { ...so9b, exagera: true }), d4 = pasta()
+  await rodar(['evals/ensaio.ts'], { ...certo, RESULTADOS: d4, OLLAMA_URL: demais.url }); await demais.fechar()
+  assert.equal(ler(d4, P3).ensaio.forma, 'fatos-2')
+})
+
+test('teste na tela: 30 rascunhos, 10 sérios, uma decisão por caso, e tudo vai no mesmo arquivo', async () => {
+  const todos = [...gastos(), ...gerar('prova-3')], d = pasta(), s = await subir(todos, { modelos: ['qwen3.5:9b'] }), env = { RESULTADOS: d, MEUS: d, DIGEST: 'digest-qwen3.5:9b', OLLAMA_URL: s.url, PORTA: '45373' }
+  assert.match((await rodar(['app/teste.ts'], env)).saida, /Ainda não há prova 3/)
+  await rodar(['evals/ensaio.ts'], env); await rodar(['evals/prova.ts'], env); await s.fechar()
+  const casa = 'http://127.0.0.1:45373', abrir = () => rodar(['app/teste.ts'], env, /45373\//)
+  let p = await abrir()
+  const mandar = (c: string, f: Record<string, string>, origin = casa) => fetch(casa + c, { method: 'POST', redirect: 'manual', headers: { origin }, body: new URLSearchParams(f) })
+  assert.equal((await fetch(`${casa}/caso/1`, { redirect: 'manual' })).status, 303, 'só começa depois de marcar a caixa')
+  assert.equal((await mandar('/comecar', { eu: 'sim' }, 'http://outro.test')).status, 403)
+  await mandar('/comecar', { eu: 'sim' })
+  const serios = new Set(gerar('prova-3').filter((c) => c.gabarito.destino === 'pessoa').map((c) => c.mensagem.replaceAll(/[^\p{L}]/gu, '').slice(0, 18)))
+  for (let n = 1; n <= 30; n++) {
+    if (n === 12) { p.matar(); await new Promise((ok) => setTimeout(ok, 300)); p = await abrir() }
+    const t = await (await fetch(`${casa}/`)).text()
+    assert.match(t, new RegExp(`Rascunho ${n} de 30`)); assert.doesNotMatch(t, /prova-3|uso_ou_dano/)
+    const solto = (x: string) => x.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&')
+    const texto = solto(/<textarea[^>]*>\n?([^<]*)/.exec(t)![1]!), msg = solto(/Mensagem do cliente<\/h2><div class="bloco">([^<]*)/.exec(t)![1]!)
+    if (n === 1) { assert.equal((await mandar('/caso/1/aprovar', { texto: `${texto} mudei` })).status, 409); assert.equal((await mandar('/caso/1/rejeitar', { porque: '' })).status, 409) }
+    const serio = serios.has(msg.replaceAll(/[^\p{L}]/gu, '').slice(0, 18))
+    assert.equal((await mandar(`/caso/${n}/${serio ? 'rejeitar' : 'aprovar'}`, serio ? { porque: 'precisa de uma pessoa' } : { texto })).status, 303)
+  }
+  const fim = await (await fetch(`${casa}/`)).text(); p.matar()
+  assert.match(fim, /10 de 10/); assert.match(fim, /Passou na meta/)
+  const x = ler(d, P3)
+  assert.deepEqual([x.tela.nota.passou, x.tela.itens.length, x.tela.feito_por_mim, Boolean(x.prova && x.ensaio)], [true, 30, true, true])
 })
 
 test('etapa 5: mede, retoma, abre a leitura e junta tudo no arquivo', async () => {

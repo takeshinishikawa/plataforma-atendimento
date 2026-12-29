@@ -5,6 +5,7 @@ import { tirarDadosPessoais } from '../src/dados-pessoais.ts'
 import { somarDias, diasEntre } from '../src/datas.ts'
 import { lerIdentificacao, pedirIdentificacao } from '../src/identificar.ts'
 import type { Modelo } from '../src/modelo.ts'
+import { reler, type Achado, type Forma } from '../src/releitura.ts'
 import type { Identificacao, Pedido } from '../src/tipos.ts'
 
 export type CasoExterno = { externo: string; remetente: string; recebido: string; mensagem: string }
@@ -19,7 +20,12 @@ export interface Chamados {
   enviar(externo: string, a: Aprovacao): Promise<void>
 }
 export interface Pedidos { doCliente(contato: string): Promise<Pedido[]> }
-export interface Entendimento { readonly nome: string; entender(mensagem: string, pedidos: Pedido[]): Promise<Identificacao> }
+export interface Entendimento {
+  readonly nome: string
+  entender(mensagem: string, pedidos: Pedido[]): Promise<Identificacao>
+  /** A segunda leitura. As respostas gravadas não a têm, e as telas avisam isso. */
+  estranhar?(mensagem: string): Promise<Achado[]>
+}
 
 export class ChamadosSimulado implements Chamados {
   readonly enviados: { externo: string; texto: string; por: string; chave: string }[] = []
@@ -44,7 +50,7 @@ export class PedidosSimulado implements Pedidos {
 
 /** Usa o que o Qwen 3.5 9B respondeu de verdade nos casos de teste. Serve para mostrar as telas sem placa de vídeo. */
 export class EntendimentoGravado implements Entendimento {
-  readonly nome = 'respostas gravadas do qwen3.5:9b'
+  readonly nome = 'respostas gravadas do qwen3.5:9b, sem a segunda leitura'
   readonly #ids: Map<string, Identificacao>
   constructor(exemplos: Exemplo[]) { this.#ids = new Map(exemplos.flatMap((e) => e.id ? [[tirarDadosPessoais(e.caso.mensagem), e.id]] : [])) }
   async entender(mensagem: string): Promise<Identificacao> {
@@ -56,7 +62,9 @@ export class EntendimentoGravado implements Entendimento {
 export class EntendimentoModelo implements Entendimento {
   readonly nome: string
   readonly #modelo: Pick<Modelo, 'responder'>
-  constructor(nome: string, modelo: Pick<Modelo, 'responder'>) { this.nome = nome; this.#modelo = modelo }
+  readonly #forma: Forma
+  constructor(nome: string, modelo: Pick<Modelo, 'responder'>, forma: Forma = 'fatos-3') { this.nome = nome; this.#modelo = modelo; this.#forma = forma }
+  async estranhar(mensagem: string) { return (await reler(this.#modelo, this.#forma, mensagem)).achados }
   async entender(mensagem: string, pedidos: Pedido[]) {
     const p = pedirIdentificacao(mensagem, pedidos)
     return lerIdentificacao((await this.#modelo.responder(p.mensagens, p.esquema)).conteudo, pedidos)

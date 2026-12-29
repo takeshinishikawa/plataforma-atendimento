@@ -89,6 +89,8 @@ Ele responde "nada" ou copia o trecho. O código confere se o trecho existe na m
 
 ## 6. A decisão do sponsor
 
+> **Ele escolheu a 1,** em 29/12/2026. O que foi feito está no [anexo 8](8-terceira-prova.md).
+
 1. **Segunda leitura, com meta em duas partes (recomendada).**
    - *Como fica:* a máquina pode deixar escapar no máximo 1 em 90. A pessoa precisa pegar todos os casos sérios num teste na tela, com 30 rascunhos e 10 sérios escondidos no meio.
    - *A favor:* mede as duas defesas, e não só uma. O sistema de hoje também reprovaria nessa meta.
@@ -124,4 +126,4 @@ Os preços e tempos são estimados.
 
 As telas também continuam valendo.
 
-**Custo desta análise:** uns US$ 2, estimado. **Acumulado do projeto:** uns US$ 45, entre 28 e 71.
+O custo medido está no [documento da etapa](README.md#8-o-pedido-ao-agente-o-que-voltou-errado-e-o-custo).

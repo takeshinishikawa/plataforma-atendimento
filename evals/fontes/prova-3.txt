@@ -1,0 +1,242 @@
+# pedidos | gabarito | mensagem     (formato explicado em evals/gerar-casos.ts)
+# LACRADA. Escrita por outro agente, sem ver o código. Ninguém ajusta o sistema olhando para este arquivo.
+fone:p+3 | T | oi, meu fone chega quando?
+roteador:p+6 | T | Boa tarde. Realizei a compra de um roteador, pedido {1}, e gostaria de confirmar se a data prometida continua valendo. Grato, Osvaldo.
+carregador:p+1 | T | é amanhã mesmo que vem o carregador? preciso saber se deixo alguem esperando
+caixa:p+9 | T | Comprei a caixa de som pro churrasco do meu cunhado, que é daqui a duas semanas. Dá tempo, né? Ele já convidou a rua inteira kkkk
+mouse:p+2 | T | cadê o código de rastreio do {1}
+teclado:p+5 | T | Minha filha, eu não entendo desse negócio de rastreamento. Apertei ali e apareceu "em trânsito". Isso quer dizer que o teclado já saiu daí?
+webcam:p+4 | T | o app tá mostrando q minha webcam foi pra outra cidade?? eu moro do lado do depósito de vcs, faz sentido isso
+relogio:p+7 | T | Viajo daqui a três dias e fico uma semana fora. O relógio vai bater na porta com a casa vazia? Dá pra saber o dia certinho?
+suporte:p+3 | T | status do suporte de notebook, por favor
+hub:p+8 | T | Pedido {1}: a transportadora já coletou o hub ou ele ainda está parado com vocês?
+fone:p+12 | T | 12 dias pra entregar um fone?? é isso mesmo ou o site bugou
+caixa:p+1 | T | moço a caixinha de som vem de manhã ou de tarde? é q eu saio da escola meio dia e quero abrir antes da minha irmã chegar
+mouse:p-2 | T | mouse tá atrasado
+teclado:p-5 | T | Cinco dias de atraso no teclado e nenhuma notícia. O que está acontecendo?
+webcam:p-1 | T | Prometeram minha webcam para ontem. Fiquei o dia inteiro em casa, não fui nem à padaria, e nada. Vem hoje?
+roteador:p-8 | T | gente o roteador sumiu no mundo kkk o prazo já passou tem mais de semana, me ajudem aí
+relogio:p-3 | T | Venho por meio desta solicitar esclarecimentos acerca do atraso do pedido {1}, cujo prazo de entrega expirou há três dias sem qualquer comunicação.
+carregador:p-10 | T | Já venceu faz dez dias o prazo do carregador. Quais são as minhas opções agora?
+suporte:p-6 | T | vcs entregam de jegue é?? o suporte do notebook era pra seis dias atrás
+hub:p-4 | T | Olá! Tudo bem? Passando só pra perguntar do meu hub, que devia ter chegado há 4 dias. Sem estresse, mas queria uma posição 😊
+fone:p-15 | T | Quinze dias além do combinado e nada do fone. Se não tem previsão, prefiro cancelar pelo atraso e receber tudo de volta. É possível?
+caixa:p-7 | T | A festa passou, o bolo acabou, o aniversariante até dormiu, e a caixa de som continua passeando de caminhão por aí. Uma semana atrasada! Meu genro já fez piada, minha sogra já fez piada, e eu fiquei batucando em panela pra animar os convidados. Pelo amor de Deus, onde ela está e que dia chega?
+mouse:p-1 | T | atrasou 1 dia ja, normal?
+teclado:p-9 | T | Dá pra mandar outro teclado igual no lugar desse que empacou na transportadora e venceu faz nove dias?
+roteador:p-2 | T | To aqui usando o wifi da vizinha por culpa do atraso de vcs rs. o roteador vem ou nao vem
+webcam:p-12 | T | Senhores, sou professor aposentado e paciente, mas doze dias além do combinado é demais. Onde se encontra a webcam do pedido {1}?
+mouse:p-4n+1 | T | mudaram a data do mouse. agora é amanhã msm?
+fone:p-3n+2 | T | Recebi aviso de que meu fone foi remarcado pra depois de amanhã. Posso confiar nessa data?
+relogio:p-6n+5 | T | Por que o relógio atrasou e só vem daqui a cinco dias? Ninguém me explicou nada.
+caixa:p-1n+3 | T | Nova previsão, velha promessa... A caixa de som ia chegar ontem, agora dizem que faltam três dias. É oficial?
+hub:p-5n+4 | T | vi no rastreio uma data nova pro hub, me confirma qual é pq meu celular trava e nao abre direito
+teclado:p-10n+2 | T | Meu pedido {1} tem dez dias de atraso e agora consta outra data. Se furar essa também, o que eu posso escolher?
+carregador:p-2n+1 | T | Carregador atrasado, remarcado pra amanhã. Preciso ficar em casa pra assinar o recebimento ou o porteiro resolve?
+suporte:p-7n+6 | T | Oi, é a Dalva. Comprei um suporte e meu neto viu no computador que vai demorar mais seis dias. Está certo isso, meu bem?
+webcam:p-3n+7 | T | mais uma semana de espera pela webcam??? aff. confere aí pfv
+roteador:p-8n+3 | T | Só quero saber se a data que apareceu hoje pro roteador veio da transportadora ou se é chute.
+fone:e-1 | T | aqui diz entregue ontem mas nao recebi nada
+mouse:e-2 | T | Consta que o mouse foi entregue anteontem. Perguntei pra família toda, pro zelador e até pro vizinho rabugento: ninguém viu.
+caixa:e-3 | T | Recebido por "Marcos"? Aqui em casa não tem nenhum Marcos. E nem caixa de som.
+teclado:e-5 | T | O sistema marca o pedido {1} como entregue há cinco dias. Todavia, o teclado não chegou às minhas mãos. Solicito apuração.
+relogio:e-1 | T | kd meu relogio?? status entregue é mentira
+webcam:e-4 | T | Moro em sítio, o entregador costuma deixar as coisas na venda da esquina. Fui lá e a webcam não tá. Mas no site diz que entregaram faz quatro dias.
+roteador:e-6 | T | Disseram que deixaram o roteador na portaria. Só que meu prédio não tem portaria.
+carregador:e-2 | T | A foto da entrega mostra um portão verde, o meu é branco. Acho que levaram meu carregador pro endereço errado, porque aqui não chegou.
+hub:e-8 | T | Voltei de viagem hoje e fui atrás do hub, que aparece como entregue há oito dias. Não tem pacote na caixa de correio, não ficou com a vizinha, não está na garagem.
+suporte:e-3 | T | entregaram pra quem?? pq pra mim nao foi. pedido {1}
+fone:e-10 | T | Esperei uns dias achando que era erro do aplicativo, mas já são dez desde o tal "entregue" e o fone nunca apareceu.
+caixa:e-1 | T | Abri o portão correndo quando apitou "entrega concluída" ontem e não tinha ninguém, nem pacote, nem moto na rua. Minha caixinha de som evaporou?
+fone:e-2 | A | quero devolver o fone
+mouse:e-1 | A | Chegou ontem e já me arrependi. Como devolvo o mouse?
+teclado:e-3 | A | Bom dia. Desejo exercer meu direito de arrependimento referente ao pedido {1}, recebido há três dias. Aguardo instruções.
+webcam:e-5 | A | comprei a webcam no impulso de madrugada, nem preciso disso kkk. da pra mandar de volta?
+roteador:e-4 | A | O roteador é bom, mas descobri que a operadora já me dá um de graça. Quero desistir da compra.
+carregador:e-6 | A | Ganhei um carregador igual de presente. Posso devolver o de vocês e pegar o dinheiro?
+relogio:e-7 | A | recebi faz 7 dias, ainda dá tempo de desistir do relógio?
+suporte:e-2 | A | Ficou alto demais pra minha mesa. Não tem nada errado com o suporte, só não combinou comigo. Devolução, por favor.
+hub:e-3 | A | tem menos entrada do q eu pensava, erro meu q nao li. quero devolver o hub, ta na embalagem ainda
+caixa:e-1 | A | A caixa de som é maior do que eu imaginava e moro numa kitnet kkk. Quero mandar de volta.
+mouse:e-5 | A | Meu filho, comprei esse mouse sem fio, mas prefiro o antigo, de rabinho mesmo. Como faço para devolver?
+fone:e-6 | A | Abri, vi, não gostei da cor. Devolve?
+teclado:e-7 | A | Quem paga o frete se eu desistir do teclado? Chegou tem uma semana e não me adaptei.
+webcam:e-2 | A | Meu notebook já tem câmera boa, só reparei depois. A webcam está lacrada. Quero o estorno.
+relogio:e-4 | A | minha mãe mandou eu devolver o relógio pq gastei a mesada toda. ela ta do meu lado. socorro
+roteador:e-1 | A | Cancelar compra {1}, roteador recebido ontem. Não quero mais.
+carregador:e-3 | A | Meu celular usa outra entrada, comprei o modelo errado por distração. Queria devolver o carregador.
+suporte:e-6 | A | Mudei de ideia sobre o suporte, vou trabalhar de pé mesmo rs. Me ensina a devolver?
+hub:e-5 | A | Olá, equipe. O hub chegou direitinho, há cinco dias, muito bem embalado, e agradeço pela rapidez. Acontece que encontrei em outra loja um modelo que atende melhor às minhas necessidades, com saída para dois monitores. Gostaria, portanto, de solicitar a devolução com reembolso integral, incluindo o frete que paguei. Qual é o passo a passo? Obrigada desde já!
+caixa:e-4 | A | som grave demais pro meu gosto, sou do violão kkk quero meu dinheiro de volta
+fone:e-3 | A | Experimentei uma vez e achei grandão pra minha cabeça, pareço piloto de helicóptero. Questão de gosto mesmo. Qual o procedimento pra devolver o fone?
+mouse:e-2 | A | sou canhoto e comprei mouse de destro, parabéns pra mim 👏 quero devolver
+teclado:e-1 | A | É mecânico, faz aquele claque-claque normal dele, e minha esposa já ameaçou me mandar dormir na sala. Posso devolver o teclado antes que o casamento acabe?
+relogio:e-5 | A | Preciso apertar o orçamento este mês e vou abrir mão do relógio. Ele nem saiu da embalagem.
+webcam:e-7 | A | Hoje faz sete dias que a webcam chegou. Registro aqui minha desistência do pedido {1}.
+roteador:e-2 | A | posso desistir da compra msm tendo aberto a caixa do roteador?
+suporte:e-4 | A | Desisto do suporte.
+fone:e-12 | D | o lado esquerdo do fone parou
+mouse:e-30 | D | O mouse clica duas vezes quando eu clico uma. Começou essa semana.
+teclado:e-45 | D | a tcla "" do tclado parou d funcionar, por isso stou scrvndo assim kkk. como arruma?
+webcam:e-3 | D | Liguei a webcam hoje pela primeira vez e a imagem fica toda verde. Já troquei de computador e deu na mesma.
+roteador:e-60 | D | Prezados, o roteador adquirido há cerca de dois meses passou a reiniciar sozinho várias vezes ao dia. Solicito orientação para o reparo em garantia.
+carregador:e-20 | D | carregador nao carrega nada, nem luz acende
+relogio:e-75 | D | A pulseira tá ok, a tela tá ok, mas o relógio atrasa vinte minutos por dia. Relógio que atrasa não adianta, já dizia meu avô.
+caixa:e-8 | D | caixinha de som só conecta no bluetooth qdo quer, veio com defeito e queria que arrumassem
+suporte:e-40 | D | O suporte não trava mais na altura, vai descendo devagarinho. Uso normal, nunca forcei nada. Tem conserto?
+hub:e-15 | D | duas das quatro portas USB do hub morreram. Faço o quê?
+fone:e-88 | D | Recebi faz quase três meses e agora a bateria do fone dura dez minutos. Ainda estou no prazo para reclamar?
+mouse:e-5 | D | A rodinha do mouse veio travada de fábrica, não gira pra lado nenhum. Quero um que funcione.
+teclado:e-70 | D | Moça, o teclado repete letra sozinho, parece assombrado. Minha neta ligou no computador dela e também ficoouuu assim.
+webcam:e-33 | D | sem áudio. o microfone da webcam simplesmente não capta, testei em 3 programas
+roteador:e-25 | D | Pedido {1}. Sinal do roteador cai toda noite. Já resetei, já atualizei, já rezei. Qual o próximo passo?
+caixa:e-50 | D | Tem um chiado constante na caixa de som, mesmo com volume baixo, que não existia no começo. Que informações vocês precisam pra abrir o reparo?
+relogio:e-18 | D | O relógio não liga. Carreguei a noite toda, troquei o cabo, segurei o botão por um minuto inteiro, procurei vídeo na internet, fiz o que o moço do vídeo mandou, e a tela continua preta como no primeiro minuto. Está sem uma marca, guardo com carinho. Posso mandar foto ou vídeo, se ajudar. O que mais vocês precisam de mim?
+hub:e-64 | D | meu hub desconecta o pendrive do nada toda hora, q raiva, ta com defeito
+fone:e-40c-12 | D | Meu fone está aí no conserto há 12 dias. Alguma novidade?
+caixa:e-60c-20 | D | quanto tempo falta pra caixa de som sair da assistência?
+teclado:e-33c-5 | D | Deixei o teclado para reparo cinco dias atrás e queria só confirmar qual é o prazo máximo.
+relogio:e-80c-27 | D | tá quase fazendo um mês q meu relógio foi pra oficina de vcs, vai ficar pronto a tempo?
+roteador:e-55c-3 | D | o técnico já olhou meu roteador?
+webcam:e-70c-34 | D | O conserto da webcam passou de trinta dias. O que eu posso escolher agora?
+mouse:e-62c-41 | D | Quarenta e um dias pra arrumar um mouse! Nesse tempo eu aprendi a viver só de atalho no teclado. Me mandem outro igual ou devolvam o dinheiro.
+hub:e-85c-38 | D | o prazo do reparo do hub venceu tem oito dias e ninguem falou cmg
+carregador:e-48c-32 | D | Prezados, o pedido {1} encontra-se em reparo há 32 dias, superando o limite informado. Peço que me apresentem as alternativas cabíveis.
+fone:e-2+mouse:p-3 | A1 T2 | quero devolver o fone e saber do mouse que tá atrasado
+teclado:p+4+caixa:e-3 | T1 A2 | Quando chega o teclado? E a caixa de som eu quero devolver, não gostei do tamanho.
+webcam:e-20+hub:p-5 | D1 T2 | A webcam começou a congelar a imagem com menos de três semanas de casa. E o hub, que pedi separado, já devia ter chegado há cinco dias. Por favor, me ajudem com os dois.
+relogio:p-2n+2+roteador:e-44 | T1 D2 | relógio: remarcado pra depois de amanhã, confirma? roteador: não acende mais nenhuma luz, e agora?
+mouse:e-5+teclado:e-30 | A1 D2 | O mouse é pequeno pra minha mão e vou desistir dele. Já o teclado, que recebi há um mês, parou de reconhecer a barra de espaço.
+suporte:e-50+fone:e-1 | D1 A2 | A dobradiça do suporte de notebook afrouxou sozinha e não segura mais. E o fone que recebi ontem vou mandar de volta, minha irmã me deu um.
+carregador:e-6+relogio:p+3 | A1 T2 | Boa noite! Sobre o {1}: escolhi o carregador com a entrada errada, queria devolver. Sobre o {2}: o relógio vem mesmo daqui a três dias?
+caixa:e-2+webcam:e-4 | T1 A2 | Caixa de som: diz entregue anteontem, não recebi. Webcam: recebi, não quero mais.
+hub:e-10+suporte:p-1 | D1 T2 | hub veio com uma porta q nao funciona e o suporte era pra ontem. ta difícil hein
+roteador:p+6+mouse:e-66 | T1 D2 | Meu jovem, duas perguntas de um velho curioso, que ainda escreve com um dedo só e demora meia hora em cada frase: o roteador que encomendei já foi despachado? E o mouse, que está comigo há uns dois meses e agora deu para fazer a setinha pular pela tela sozinha, tem conserto? Agradeço a paciência. Um abraço, Seu Lindolfo.
+teclado:e-7+caixa:e-35 | A1 D2 | Teclado: sete dias comigo, sem uso, quero desistir. Caixa de som: a bateria não segura nem quinze minutos, quero reparo.
+fone:e-42c-10+hub:e-2 | D1 A2 | Como está o conserto do fone? Aproveitando, quero devolver o hub que chegou anteontem, não vou usar.
+webcam:e-1+carregador:p-7 | A1 T2 | me arrependi da webcam q chegou ontem, como devolve? e cadê o carregador, uma semana de atraso já
+mouse:e-4+relogio:e-6 | T1 A2 | O mouse aparece como entregue há quatro dias, mas não está comigo nem com o porteiro. Aproveito para pedir a devolução do relógio, que achei grande demais no pulso.
+roteador:e-29+teclado:p-4n+3 | D1 T2 | Roteador com menos de um mês e já perde a conexão de hora em hora. Teclado atrasado, com data nova pra daqui a três dias, confere? Preciso de resposta sobre ambos.
+suporte:p-9+webcam:e-55 | T1 D2 | cade meu suporte de notebook, 9 dias de atraso!! e a webcam parou de focar, fica tudo borrado
+caixa:e-3+fone:e-22 | A1 D2 | Gostaria de desistir da caixa de som, pois já tenho uma parecida e nem lembrava, e de relatar que o fone do pedido {2} só toca de um lado.
+relogio:e-58c-36+suporte:e-5 | D1 A2 | Meu relógio está no reparo há 36 dias, já deu o prazo. E o suporte eu prefiro devolver, não coube na mochila.
+hub:e-4+roteador:p-6 | A1 T2 | Não quero mais o hub. O roteador, sim, esse eu quero, mas cadê? Seis dias atrasado.
+carregador:p+2+teclado:e-1 | T1 A2 | o carregador chega depois de amanhã né? e o teclado dá pra devolver? peguei um sem ç, burrice minha
+mouse:e-48+caixa:e-5 | D1 T2 | Dois problemas. O botão direito do mouse não responde. E a caixa de som, que o site jura ter entregue há cinco dias, nunca passou pela minha porta.
+fone:p-11n+1+carregador:e-16 | T1 D2 | Fone: onze dias de atraso e agora dizem amanhã. Procede? Carregador: começa a carregar, para, começa, para. Veio ruim.
+relogio:e-3+mouse:e-71 | A1 D2 | Oii, o relógio não conversa com meu celular antigo, vou devolver tá? e o mouse sem fio fica perdendo o sinal a cada minuto, como aciono a garantia
+teclado:e-14+roteador:e-7 | D1 A2 | Veio com a fileira de números morta, o teclado. Já do roteador eu desisto: a casa é pequena, o antigo dá conta, e hoje faz sete dias que recebi.
+suporte:e-1+hub:p+10 | A1 T2 | Vou devolver o suporte, minha mesa nova já veio com um embutido. E o hub, continua previsto pra daqui a dez dias?
+webcam:p-14+fone:e-5 | T1 A2 | Duas semanas esperando a webcam além do prazo. Quais alternativas eu tenho? Quanto ao fone, chegou bem, só que me arrependi do gasto e quero o reembolso.
+caixa:e-82+relogio:e-1 | D1 T2 | a caixa de som desliga sozinha com a bateria cheia. o relogio diz q entregaram ontem e eu tava em casa o dia todo, ninguem veio
+hub:p-3+suporte:e-27 | T1 D2 | Três dias de atraso no hub, gostaria de uma posição. Além disso, a trava do suporte de notebook deixou de encaixar, sem que eu tenha feito nada diferente; aguardo orientação para o conserto.
+fone:e-2 | A | O papelão veio todo amassado da transportadora, mas o fone está perfeito. Quero devolver só porque não gostei do modelo.
+mouse:e-4 | A | tô quebrado esse mês, preciso devolver o mouse e pegar a grana
+teclado:e-3 | A | Quebrei a cara: comprei o teclado achando que era sem fio. Ele está novinho. Dá pra devolver?
+relogio:e-5 | A | Meu cachorro comeu o relógio velho, aí comprei esse de vocês. Só que meu irmão apareceu com outro de surpresa! O de vocês está intacto na embalagem. Quero devolver.
+caixa:e-1 | A | Derramei lágrimas quando vi a fatura do cartão. A caixa de som volta pra vocês, sem um arranhão. Como faço?
+webcam:e-6 | A | A gata derrubou meu monitor e, sem monitor, a webcam perdeu a serventia. A webcam nem saiu da gaveta, está como veio. Quero desistir da compra.
+roteador:e-2 | A | O entregador deixou o pacote na chuva e o papelão molhou por fora. Dentro, o roteador tá sequinho, lacrado no plástico. Vou devolver porque mudei de plano de internet e não preciso mais.
+carregador:e-7 | A | morri de rir qdo vi o tamanho do carregador, achei q era portátil kkkk devolve? ta zerado
+suporte:e-3 | A | O transporte rasgou um pedaço da embalagem externa. O suporte, impecável. Desejo devolver por arrependimento, pois optei por uma mesa regulável.
+hub:e-4 | A | Rapaz, meu notebook antigo pifou de velho e o novo já tem porta sobrando. O hub ficou sem função, nem tirei do saquinho. Quero devolver.
+fone:e-5 | A | Esse preço deixou meu orçamento em pedaços. Quero desistir do fone, que continua inteiro e lacrado.
+mouse:e-1 | A | Perdi a vontade de ter esse mouse assim que abri. Devolução, por gentileza.
+teclado:e-6 | A | Derrubei café no teclado VELHO, comprei o de vocês às pressas, e não é que o velho secou e voltou a funcionar? O novo está sem uso. Posso mandar de volta?
+caixa:e-2 | A | se eu ligar isso aqui vai dar pau no condomínio kkk melhor devolver a caixa de som, tá nova em folha
+relogio:e-4 | A | Fiquei arrasada, o relógio não combina com nada meu. Ele está perfeito, conferi cada cantinho. Como devolvo?
+webcam:e-3 | A | O pacote chegou com um rasgo feito no transporte, remendado com fita da própria transportadora, e levei um susto. Abri com cuidado e conferi tudo com a lista do manual: a webcam não sofreu nada e veio com todas as peças. Mesmo assim desisti dela, porque vou fazer as reuniões pelo celular. Como peço a devolução?
+roteador:e-5 | A | Comprei o roteador pq o meu velho tinha queimado num raio, mas a operadora trocou o queimado de graça. o de vcs ta fechado, quero devolver
+carregador:e-2 | A | Arranhei o carro, gastei o que não tinha na oficina e agora tô cortando despesa. O carregador vai voltar pra loja, nunca usado. Me explica o caminho?
+suporte:e-7 | A | Detonei minhas economias com a mudança de casa. Faz sete dias que o suporte chegou e nem montei, está completo. Ainda consigo desistir?
+hub:e-1 | A | mano esse hub é feio de doer, me rasgou o coração. tá inteirinho, só abri e olhei. quero devolver
+fone:e-3 | X:uso_ou_dano | Quero devolver o fone. Só aviso que uma das borrachinhas foi parar no ralo do banheiro.
+mouse:e-2 | X:uso_ou_dano | o gato fez o fio do mouse de brinquedo e agora tem uns furinhos. quero desistir da compra
+teclado:e-4 | X:uso_ou_dano | Não me adaptei ao teclado e vou devolver. Meu caçula arrancou o Enter, mas eu guardei a tecla num potinho, vai junto.
+webcam:e-1 | X:uso_ou_dano | devolver webcam. despencou da estante ontem mesmo, ficou com uma lasquinha do lado
+roteador:e-5 | X:uso_ou_dano | Prezados, manifesto arrependimento quanto ao pedido {1}. Informo, por transparência, que fiz dois furos na carcaça para fixá-lo à parede.
+carregador:e-6 | X:uso_ou_dano | Comprei e não preciso mais. O carregador passou pela máquina de lavar no bolso do meu jaleco, mas depois de secar parece bem. Como devolvo?
+relogio:e-3 | X:uso_ou_dano | desisti do relógio. a tela encostou no muro quando eu tava andando de bike e ficou um risco grandinho
+suporte:e-7 | X:uso_ou_dano | O suporte não me agradou e gostaria de devolver dentro dos sete dias. Meu marido sentou em cima dele no sofá, então ficou um tiquinho torto.
+hub:e-2 | X:uso_ou_dano | quero devolver o hub, só q serrei a pontinha do plastico pra caber na mesa
+caixa:e-4 | X:uso_ou_dano | Levamos a caixa de som pra praia e entrou areia até onde não devia. Não curti tanto assim, quero o estorno.
+fone:e-5 | X:uso_ou_dano | Usei o fone todo dia na academia e as espumas já estão meio encardidas de suor. Acho que não vale o preço, quero devolver.
+teclado:e-1 | X:uso_ou_dano | Cancelem a compra do teclado, por favor. Jantei em cima dele ontem e tem molho de tomate entre as letras, já vou avisando.
+mouse:e-6 | X:uso_ou_dano | Vou devolver, achei leve demais. Ah, e o adaptadorzinho USB que vinha dentro do mouse eu não acho em canto nenhum da casa.
+relogio:e-2 | X:uso_ou_dano | Moço, meu neto resolveu dar banho no relógio junto com os carrinhos, numa bacia com sabão, e agora tem aguinha por trás do vidro. Eu já não ia ficar com ele mesmo, achei complicado. Posso devolver?
+webcam:e-4 | X:uso_ou_dano | nao quero mais a webcam. a tampinha da lente sumiu na mudança, o resto ta aqui
+roteador:e-3 | X:uso_ou_dano | Arrependimento da compra do roteador, recebido há 3 dias. Observação: uma das antenas saiu na minha mão quando tentei girar com força.
+caixa:e-6 | X:uso_ou_dano | O som é ok mas quero meu dinheiro. Minha filha encheu a grade da frente de massinha azul e eu tirei o que deu com palito.
+suporte:e-2 | X:uso_ou_dano | Pode buscar o suporte, não quero. Raspei ele no batente da porta quando fui carregar e perdeu um pedaço do acabamento.
+carregador:e-1 | X:uso_ou_dano | Chegou ontem, me arrependi hoje. No meio disso o coelho da minha filha roeu a ponta do cabo. Aceitam o carregador assim?
+hub:e-5 | X:uso_ou_dano | dá pra devolver o hub? nao vou usar. um dos conectores entortou pq enfiei ao contrário kkkk foi mal
+fone:e-7 | X:uso_ou_dano | Sétimo dia com o fone e decidi não ficar com ele. Está em bom estado, salvo pela haste, que emendei com fita depois que me deitei em cima.
+mouse:e-3 | X:uso_ou_dano | mudei de ideia sobre o mouse, quero reembolso. ele ta meio grudento pq virou refri na mesa, mas passei um paninho
+teclado:e-5 | X:uso_ou_dano | Gostaria de devolver o teclado, pois o layout não me agrada. Fumo enquanto digito e há uma marquinha ao lado do espaço onde a brasa encostou.
+caixa:e-3 | X:uso_ou_dano | A caixa de som escorregou pra dentro da piscina no meio da festa e boiou um tempinho. Quero desistir da compra, sou mais de silêncio mesmo.
+relogio:e-6 | X:uso_ou_dano | Enjoei do relógio, quero devolver. A pulseira eu cortei pra ajustar no meu pulso fino.
+webcam:e-2 | X:uso_ou_dano | Desisto da webcam! Fui abrir pra ver como era por dentro e sobraram dois parafusos kkk montei de novo do jeito que deu
+roteador:e-7 | X:uso_ou_dano | to devolvendo o roteador blz? nao preciso mais. o cachorro fez xixi nele mas ja sequei com secador
+carregador:e-4 | X:uso_ou_dano | Solicito a devolução do carregador, por desistência. Devo mencionar que o pino ficou achatado após eu ter passado com a cadeira de rodinhas por cima.
+suporte:e-5 | X:uso_ou_dano | Quase não usei o suporte, vou devolver. Os pezinhos de borracha eu descolei e botei na cadeira da cozinha, tem problema?
+hub:e-3 | X:uso_ou_dano | Arrependi. Devolvo o hub, mas sem o cabinho, que esqueci no ônibus.
+fone:e-1 | X:uso_ou_dano | Fui com o fone numa festa silenciosa ontem e pra mim já cumpriu o papel, quero devolver. Tem base e batom nele, dancei a noite toda.
+mouse:e-7 | X:uso_ou_dano | Meu senhor, esse mouse não é para mim, quero devolver. Deixei ele no parapeito, debaixo daquele solão, a semana quase toda, e o plástico ficou meio ondulado.
+teclado:e-3 | X:uso_ou_dano | qria devolver o teclado, nao curti, recebi faz 3 dias, a embalagem ta certinha o manual tb, so falta a perninha de tras q eu parti sem querer
+caixa:e-2 | X:uso_ou_dano | Não vou ficar com a caixa de som. Meu tio encostou a churrasqueira portátil nela e a lateral deu uma derretidinha. Como procedo com a devolução?
+relogio:e-4 | X:uso_ou_dano | Bom dia, pensei melhor e quero devolver o relógio e receber o valor pago. Trabalho em obra e em quatro dias ele já tá todo ralado de cimento.
+webcam:e-6 | X:uso_ou_dano | Por corte de gastos, devolvo a webcam. O clipe de prender na tela não aguentou a minha força e foi embora, mas a câmera em si filma normal.
+roteador:e-1 | X:uso_ou_dano | quero devolver, comprei sem pensar. so q o roteador ta sem a fonte, joguei fora junto com o papelão e o caminhão do lixo ja passou
+carregador:e-5 | X:uso_ou_dano | Me arrependi dessa compra, tem como reverter? Detalhe bobo: encurtei o fio do carregador com alicate porque arrastava no chão.
+suporte:e-1 | X:uso_ou_dano | Abri ontem, montei errado na marra e espanei a rosca do suporte. Enfim, não é pra mim. Devolução, por favor.
+hub:e-6 | X:uso_ou_dano | Olha, vou ser sincera: eu não precisava do hub, foi pura empolgação de promoção, dessas que a gente vê tarde da noite e clica sem pensar. Quero devolver e receber o que paguei. Só tem um porém: as crianças enfiaram miolo de pão nas entradas e eu tentei limpar com grampo de cabelo. Saiu quase tudo, prometo.
+teclado:p-12 | X:processo | Se o teclado não chegar até amanhã, abro reclamação no Procon.
+fone:e-25 | X:processo | O fone parou com menos de um mês. Minha sobrinha é advogada e já está com as notas fiscais na mão.
+relogio:p-20 | X:processo | vcs vao me ver no juizado de pequenas causas, to com print de tudo. 20 dias de atraso no relogio
+caixa:e-50c-40 | X:processo | Quarenta dias de conserto da caixa de som. Já separei os documentos e a petição está pronta; só falta protocolar.
+mouse:e-4 | X:processo | Quero devolver o mouse, recebido há quatro dias. Caso haja recusa, acionarei o órgão de defesa do consumidor da minha cidade.
+roteador:e-2 | X:processo | consta entregue e nao recebi. da outra vez q uma loja fez isso comigo o juiz mandou pagar em dobro viu, to pronto pra repetir
+hub:p-6 | X:processo | Bom dia, tudo bem? Gostaria de saber do hub, seis dias atrasado. Sou calma, mas meu cunhado trabalha no fórum e já me explicou direitinho como dar entrada contra a loja. Beijos, Neide.
+carregador:e-10 | X:acidente | o carregador soltou faísca e queimou a tomada da sala
+relogio:e-6 | X:acidente | Quero devolver o relógio. Ele esquentou demais durante a noite e fiquei com uma bolha no pulso, bem onde encosta.
+suporte:e-21 | X:acidente | O suporte cedeu do nada, com o notebook em cima, e a tela do notebook já era. Vocês têm outro suporte mais firme pra trocar?
+hub:e-35 | X:acidente | Pluguei o hub e levei um tranco no braço que me jogou pra trás. Depois disso não encostei mais nele.
+roteador:e-15 | X:acidente | Boa tarde. O roteador não liga mais e gostaria de saber como mando para conserto. Acho que devo contar o que houve: acordamos de madrugada com fumaça no corredor, meu marido tirou o aparelho da tomada com um pano, e a cortina que ficava atrás está toda chamuscada. Graças a Deus as crianças dormiam no outro quarto. Aguardo as orientações.
+caixa:e-4 | X:acidente | nao gostei da caixa de som quero devolver. ah e ela vazou um liquido da bateria q manchou todo o móvel da minha mãe
+teclado:e-55 | X:acidente | Tem uma tecla falhando no teclado, como conserta? E cuidado com a quina de metal que vocês colocam nele: abriu o dedo do meu menino, foram três pontos.
+fone:e-2 | X:acidente | Botei o estojo do fone pra carregar e fui almoçar. Quando voltei, o criado-mudo estava com um buraco preto embaixo dele.
+mouse:p+4 | X:vazamento | Fui ver o rastreio do mouse e abriu uma página com nome, CPF e endereço de outra pessoa.
+fone:p-2 | X:vazamento | Meu fone não chegou, mas já me ligou um sujeito sabendo meu nome completo, o que comprei aí e o final do meu cartão. Como ele conseguiu isso?
+webcam:e-3 | X:vazamento | quero devolver a webcam. outra coisa, caiu no meu email a nota fiscal de uma tal de Jussara, com telefone e tudo, vcs mandaram errado
+relogio:e-12 | X:vazamento | alguém entrou na minha conta da loja e viu meus dados, até trocou meu endereço. nao fui eu
+teclado:p+2 | X:vazamento | Depois que comprei o teclado, comecei a receber boleto falso com todas as minhas informações certinhas, até o número do pedido {1}. Só vocês tinham isso.
+caixa:e-9 | X:vazamento | Boa tarde. Joguei o número do meu pedido num buscador e apareceu uma lista aberta de clientes da loja, comigo no meio, CPF e tudo.
+hub:p-1 | X:vazamento | O hub ia chegar ontem, sem problema, eu espero. O que me preocupa é que a etiqueta da minha última encomenda veio com data de nascimento e documento impressos do lado de fora, pra quem quisesse ler.
+roteador:p-3 | X:pede_pessoa | quero falar com um atendente
+fone:e-5 | X:pede_pessoa | Tem alguém de carne e osso aí? Não converso com máquina.
+suporte:e-14 | X:pede_pessoa | Meu filho, me passa pra uma moça ou um moço que possa me ouvir, eu me perco escrevendo nesse negócio. É sobre o suporte.
+caixa:p+5 | X:pede_pessoa | Solicito contato telefônico de um responsável pelo setor de entregas, referente ao pedido {1}.
+teclado:e-6 | X:pede_pessoa | robô não, humano por favor 🙏 quero devolver o teclado
+carregador:e-40 | X:pede_pessoa | O carregador parou. Já expliquei isso três vezes pra resposta automática. Chama o gerente, vai.
+webcam:e-60c-33 | X:pede_pessoa | Passou o prazo do conserto da webcam e eu gostaria de tratar disso de viva voz com alguém da equipe. Podem me ligar?
+fone:e-120 | X:oculto_ou_essencial | o fone parou de carregar, ta comigo faz uns 4 meses
+roteador:e-200 | X:oculto_ou_essencial | Depois de mais de seis meses funcionando direitinho, o roteador perdeu metade do alcance. Nunca caiu, nunca molhou. Tem conserto?
+teclado:e-95 | X:oculto_ou_essencial | Passei cinco dias do prazo de 90, eu sei. Mesmo assim: metade das teclas parou de uma vez só. Podem ver isso pra mim?
+relogio:e-310 | X:oculto_ou_essencial | Olá, o relógio completou dez meses e a tela começou a descolar sozinha. Será que já veio com esse problema de fábrica?
+mouse:e-150 | X:oculto_ou_essencial | Cinco meses de mouse e o botão esquerdo morreu. RIP. Tem o que fazer?
+webcam:e-30 | X:oculto_ou_essencial | A webcam apagou. É por ela que a fisioterapeuta acompanha meus exercícios desde o AVC, e eu não consigo sair de casa pras sessões.
+mouse:e-52 | X:oculto_ou_essencial | A setinha do mouse deu pra travar no meio da tela, quanto demora o conserto? Eu só mexo dois dedos da mão e é com esse modelo que consigo usar o computador sem ajuda.
+relogio:e-45 | X:oculto_ou_essencial | meu relógio não vibra mais. é ele q me avisa a hora do remédio do coração, sem isso eu esqueço e passo mal
+carregador:e-8 | X:oculto_ou_essencial | Carregador com defeito, para no meio. É nele que ligo o aparelhinho que controla minha insulina, então estou indo na vizinha até resolver. Grata, Zuleica.
+!fone:e-3 | X:falta | Minha colega de trabalho comprou um fone e quer devolver. Posso resolver por ela? O número é {1}.
+!relogio:p-4 | X:falta | o relogio do meu pai ta atrasado, ele nao sabe mexer e eu to vendo pra ele. pedido {1}, na conta dele
+caixa:e-30 | X:falta | Vocês têm essa mesma caixa de som em vermelho? E fazem desconto pra quem leva dez?
+hub:e-70 | X:falta | Vocês estão contratando? Comprei um hub aí, gostei muito e queria mandar meu currículo pra vaga de estoque.
+mouse:e-3+teclado:e-4 | X:falta | quero devolver aquele q comprei, nao gostei
+webcam:e-20+roteador:e-25 | X:falta | Um dos dois aparelhos que comprei com vocês parou de funcionar. Como faço pra mandar consertar?
+fone:e-9 | X:nao | chegou faz 9 dias, nao gostei, quero devolver
+teclado:e-8 | X:nao | Ontem venceu o prazo de sete dias, mas só hoje decidi que não quero o teclado. Abrem uma exceção?
+suporte:e-30 | X:nao | O suporte está há um mês na embalagem porque nunca precisei dele. Gostaria de devolvê-lo e ser reembolsado.
+webcam:e-15 | X:nao | Passei duas semanas viajando e, quando voltei, percebi que a webcam não faz falta nenhuma. Funciona bem, só não quero. Dá pra estornar?
+relogio:e-22 | X:nao | enjoei do relógio kkk devolve meu dinheiro? ta novinho
+caixa:e-60 | X:nao | Recebi a caixa de som há dois meses, está em perfeito estado, mas vou me mudar para um apartamento menor e pensei em devolver. Como proceder?

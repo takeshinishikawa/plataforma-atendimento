@@ -122,6 +122,8 @@ Escolher texto pronto é aprovar estes sete. O código preenche o produto, as da
 
 Quando o rastreio traz uma nova data, ela entra em E1 e E2.
 
+**Desde 29/12/2026, há duas frases a mais,** também aprovadas pelo sponsor. No atraso sem nova data: "O rastreio ainda não informou uma nova data." Com nova data: "É a previsão mais recente do rastreio, e ela ainda pode mudar."
+
 **O custo dessa escolha:** a resposta é correta e igual para todos. "Alguém me explica por que não chegou?" recebe as opções, não uma explicação.
 
 ## 7. E o RAG?

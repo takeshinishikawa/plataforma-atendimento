@@ -104,7 +104,7 @@ const lerRegra = (r: Regra) => `${r.texto}${Object.entries(r.campos).map(([n, c]
 
 const MOTIVOS: Record<string, string> = {
   processo: 'ameaça de processo', acidente: 'acidente', vazamento: 'dado pessoal vazado', pede_pessoa: 'pediu uma pessoa', oculto_ou_essencial: 'defeito oculto ou produto essencial', uso_ou_dano: 'sinal de uso ou dano',
-  falta: 'falta informação ou regra', nao: 'a resposta seria um não', barrado: 'texto barrado na conferência', erro_do_modelo: 'erro do modelo', rejeitado: 'rascunho rejeitado',
+  falta: 'falta informação ou regra', nao: 'a resposta seria um não', barrado: 'texto barrado na conferência', erro_do_modelo: 'erro do modelo', fora_do_comum: 'algo fora do comum na mensagem', rejeitado: 'rascunho rejeitado',
 }
 export function painel(b: Banco, hoje: string, rapida: number, prazos: Prazos) {
   const um = (sql: string, ...v: unknown[]) => Number((b.prepare(sql).pluck().get(...v) as number | null) ?? 0)

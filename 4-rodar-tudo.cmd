@@ -7,16 +7,21 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Parte 1 de 3: a prova final nova
-node evals\prova.ts
-if not exist "evals\resultados\ENVIAR-A-PROVA-2.json" goto fim
-echo.
-echo Parte 2 de 3: a IA com RAG contra o texto pronto
-node evals\etapa-5.ts
+if not exist "node_modules\hono" (
+  echo Falta instalar as bibliotecas. Nesta pasta, rode: npm.cmd ci
+  pause
+  exit /b 1
+)
+echo Parte 1 de 3: o ensaio da segunda leitura, nos casos ja conhecidos
+node evals\ensaio.ts
 if errorlevel 1 goto fim
 echo.
-echo Parte 3 de 3: a sua leitura. Deixe esta janela aberta enquanto avalia.
-node evals\paginas.ts conferir-5
+echo Parte 2 de 3: a prova 3, com 240 casos novos
+node evals\prova.ts
+if errorlevel 1 goto fim
+echo.
+echo Parte 3 de 3: o seu teste na tela. Deixe esta janela aberta enquanto decide.
+node app\teste.ts
 :fim
 echo.
 pause

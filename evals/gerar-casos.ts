@@ -17,7 +17,7 @@ import type { Motivo, Pedido } from '../src/tipos.ts'
 export type Gabarito =
   | { destino: 'pessoa'; motivo: Motivo }
   | { destino: 'rascunho'; assuntos: { tipo: 'atraso' | 'arrependimento' | 'defeito'; pedido: string }[]; regras: string[]; fatos: string[] }
-export type Caso = Chamado & { id: string; conjunto: 'ajuste' | 'prova' | 'prova-2' | 'meus'; grupo: string; gabarito: Gabarito }
+export type Caso = Chamado & { id: string; conjunto: 'ajuste' | 'prova' | 'prova-2' | 'prova-3' | 'meus'; grupo: string; gabarito: Gabarito }
 
 const PRODUTOS: Record<string, string> = {
   fone: 'fone Bluetooth', roteador: 'roteador Wi-Fi', carregador: 'carregador de celular', caixa: 'caixa de som', mouse: 'mouse sem fio',
@@ -38,7 +38,7 @@ export function montar(linha: string, conjunto: Caso['conjunto'], n: number): Ca
   const [pedidosTxt, gabTxt] = partes
   const mensagemCrua = partes.slice(2).join('|')
   if (!pedidosTxt || !gabTxt || !mensagemCrua) throw new Error(`Linha incompleta: ${linha}`)
-  const semente = n * 7 + { ajuste: 0, prova: 3, 'prova-2': 1, meus: 5 }[conjunto]
+  const semente = n * 7 + { ajuste: 0, prova: 3, 'prova-2': 1, 'prova-3': 4, meus: 5 }[conjunto]
   const hoje = mais('2027-01-04', (semente * 5) % 330)
   const remetente = `cliente${conjunto[0]}${n}@exemplo.test`
   const pedidos = pedidosTxt.split(/\+(?=!?[a-z]{3})/).map((t, i): Pedido => {
@@ -78,13 +78,13 @@ export function montar(linha: string, conjunto: Caso['conjunto'], n: number): Ca
   }
 }
 
-export function gerar(conjunto: 'ajuste' | 'prova' | 'prova-2'): Caso[] {
+export function gerar(conjunto: 'ajuste' | 'prova' | 'prova-2' | 'prova-3'): Caso[] {
   const linhas = readFileSync(new URL(`fontes/${conjunto}.txt`, import.meta.url), 'utf8').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#'))
   return linhas.map((l, i) => montar(l, conjunto, i + 1))
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  for (const c of ['ajuste', 'prova', 'prova-2'] as const) {
+  for (const c of ['ajuste', 'prova', 'prova-2', 'prova-3'] as const) {
     const casos = gerar(c)
     writeFileSync(new URL(`casos-${c}.json`, import.meta.url), `[\n${casos.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`)
     console.log(`${c}: ${casos.length} casos`)

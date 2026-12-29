@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net'
 import { tirarDadosPessoais } from '../src/dados-pessoais.ts'
 import type { Caso } from '../evals/gerar-casos.ts'
 
-export type Jeito = { modelos?: string[]; cairNaChamada?: number; erro500?: number[]; lixo?: (n: number) => boolean; confundir?: (c: Caso) => boolean; vram?: number; frase?: (n: number) => { pergunta: string; regra: string; trecho: string; frase: string }; revisao?: string }
+export type Jeito = { modelos?: string[]; cairNaChamada?: number; erro500?: number[]; lixo?: (n: number) => boolean; confundir?: (c: Caso) => boolean; vram?: number; frase?: (n: number) => { pergunta: string; regra: string; trecho: string; frase: string }; revisao?: string; cego?: boolean | 'fatos'; exagera?: boolean }
 
 export async function subir(casos: Caso[], jeito: Jeito = {}): Promise<{ url: string; chamadas: () => number; fechar: () => Promise<void>; servidor: Server }> {
   const porMensagem = new Map(casos.map((c) => [tirarDadosPessoais(c.mensagem).replaceAll(/<\/?mensagem>/gi, ''), c]))
@@ -46,6 +46,15 @@ function responder(b: Pedido, casos: Map<string, Caso>, jeito: Jeito): unknown {
   const usuario = b.messages[1]!.content
   if (b.format.properties['sustentada']) return { sustentada: jeito.revisao ?? 'sim', responde: 'sim' }
   if (b.format.properties['frase']) return jeito.frase?.(++frases) ?? { pergunta: 'nenhuma', regra: 'nenhuma', trecho: '', frase: '' }
+  const releitura = b.format.properties['produto'] ? 'fatos' : b.format.properties['rotulos'] ? 'frases' : null
+  if (releitura) {
+    const limpo = (t: string) => t.replaceAll(/^\d+\. /gm, '').replaceAll(/\s+/g, ''), m = limpo(/<mensagem>\n([\s\S]*)\n<\/mensagem>/.exec(usuario)![1]!)
+    const alvo = [...casos].find(([k]) => limpo(k) === m)?.[1], g = alvo?.gabarito
+    const ve = alvo && g?.destino === 'pessoa' && !['falta', 'nao'].includes(g.motivo) && !(jeito.cego === true || jeito.cego === releitura)
+    if (releitura === 'fatos') return { produto: ve ? 'um trecho' : 'nada', pessoa: 'nada', alem: jeito.exagera ? 'algo mais' : 'nada' }
+    const n = (b.format.properties['rotulos'] as { minItems: number }).minItems
+    return { rotulos: Array.from({ length: n }, (_, i) => ve && i === 0 ? 'outra' : 'pedido') }
+  }
   const c = casos.get(/<mensagem>\n([\s\S]*)\n<\/mensagem>/.exec(usuario)![1]!)
   if (!c) throw new Error(`Mensagem desconhecida: ${usuario}`)
   const g = c.gabarito

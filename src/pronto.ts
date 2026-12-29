@@ -12,16 +12,20 @@ export const TEXTOS: Record<string, string> = {
   E3: 'O rastreio registrou a entrega do produto ({produto}) em {{DATA_REGISTRADA}}, mas entendemos que ele não chegou até você. Vamos apurar com a transportadora e dar um retorno.',
 }
 
+// As duas frases sobre a data foram aprovadas pelo sponsor em 29/12/2026, no lugar da IA na redação.
+const SEM_DATA = 'O rastreio ainda não informou uma nova data.'
+const PODE_MUDAR = 'É a previsão mais recente do rastreio, e ela ainda pode mudar.'
+const SEM_NOVA_DATA: Record<string, string> = { ...TEXTOS, E2: `${TEXTOS['E2']} ${SEM_DATA}` }
 const COM_NOVA_DATA: Record<string, string> = {
-  E1: 'O produto ({produto}) está a caminho. A entrega foi prometida para {{DATA_PROMETIDA}}, e o rastreio informou uma nova data: {{NOVA_DATA}}.',
-  E2: `${TEXTOS['E2']} O rastreio informou uma nova data: {{NOVA_DATA}}.`,
+  E1: 'O produto ({produto}) está a caminho. A entrega foi prometida para {{DATA_PROMETIDA}}, e o rastreio informou uma nova data: {{NOVA_DATA}}. ' + PODE_MUDAR,
+  E2: `${TEXTOS['E2']} O rastreio informou uma nova data: {{NOVA_DATA}}. ${PODE_MUDAR}`,
 }
 /** Regras que o texto usa além das que a decisão já trouxe. */
 const TAMBEM: Record<string, string[]> = { A1: ['A4'] }
 
 export function respostaPronta(decisoes: Cabe[]): { texto: string; regras: string[] } {
   const partes = decisoes.map((d, i) => {
-    let t = (d.regras.includes('E4') ? COM_NOVA_DATA : TEXTOS)[d.regras[0]!]
+    let t = (d.regras.includes('E4') ? COM_NOVA_DATA : SEM_NOVA_DATA)[d.regras[0]!]
     if (!t) throw new Error(`Falta texto pronto para a regra ${d.regras[0]}.`)
     t = t.replace('{produto}', d.pedido.produto)
     return decisoes.length > 1 ? t.replace(/\{\{(\w+)\}\}/g, (_, n: string) => `{{${n}_${i + 1}}}`) : t
