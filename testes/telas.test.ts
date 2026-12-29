@@ -6,19 +6,22 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { abrirBanco, caso, casos, politicaPublicada, type Banco } from '../app/banco.ts'
+import { abrirBanco, caso, casos, politicaPublicada, USUARIOS, type Banco } from '../app/banco.ts'
 import { ChamadosSimulado, demonstracao, EntendimentoGravado, exemplos, PedidosSimulado, type Entendimento } from '../app/conectores.ts'
+import { abrirRascunho, efeito, emEdicao, impressaoDaPolitica, publicar, salvarRascunho } from '../app/politicas.ts'
 import { criarApp } from '../app/servidor.ts'
-import { impressao, prepararFila, receber, responder, responderNoDiaCerto, type Pecas } from '../app/servico.ts'
+import { dia, impressao, prepararFila, receber, responder, responderNoDiaCerto, type Pecas } from '../app/servico.ts'
 import { ServidorForaDoAr } from '../src/modelo.ts'
-import { preparar } from '../src/fluxo.ts'
+import { porExtenso, somarDias } from '../src/datas.ts'
+import { decidirTudo, fechar, preparar } from '../src/fluxo.ts'
+import { respostaPronta } from '../src/pronto.ts'
 import { carregarPolitica, numero } from '../src/politica.ts'
 import type { Pedido } from '../src/tipos.ts'
 
 const HOJE = '2026-12-29', todos = exemplos(), casa = 'http://127.0.0.1:4310'
 const montar = (o: { banco?: Banco; entendimento?: Entendimento } = {}) => {
   const demo = demonstracao(todos, HOJE)
-  const p = { banco: o.banco ?? abrirBanco(':memory:', carregarPolitica()), chamados: new ChamadosSimulado(demo.fila), pedidos: new PedidosSimulado(demo.pedidos), entendimento: o.entendimento ?? new EntendimentoGravado(todos), agora: () => relogio.agora }
+  const p: Pecas & { chamados: ChamadosSimulado } = { banco: o.banco ?? abrirBanco(':memory:', carregarPolitica()), chamados: new ChamadosSimulado(demo.fila), pedidos: new PedidosSimulado(demo.pedidos), entendimento: o.entendimento ?? new EntendimentoGravado(todos), agora: () => relogio.agora }
   const relogio = { agora: new Date(`${HOJE}T15:00:00Z`) }
   const app = criarApp(p, todos)
   const ver = async (caminho: string, quem = 'julia') => { const r = await app.request(casa + caminho, { headers: { cookie: `quem=${quem}` } }); return { status: r.status, texto: await r.text() } }
@@ -50,7 +53,7 @@ test('nenhuma resposta sai sem alguém que possa aprovar', async () => {
   assert.equal((await mandar(`/caso/${c.id}/aprovar`, dados(c), 'julia', 'http://outro.exemplo')).status, 403)
   assert.equal(p.chamados.enviados.length, 0)
   await assert.rejects(p.chamados.enviar('x', { texto: 'x', por: ' ', chave: 'x' }), /quem aprovou/)
-  assert.throws(() => p.banco.prepare("insert into respostas (caso, revisao, texto, editado, aprovado_por, aprovado_em, situacao) values (?, 1, 'x', 0, '', 'x', 'enviando')").run(c.id), /CHECK/)
+  assert.throws(() => p.banco.prepare("insert into respostas (caso, revisao, texto, da_ia, editado, aprovado_por, aprovado_em, situacao) values (?, 1, 'x', 1, 0, '', 'x', 'enviando')").run(c.id), /CHECK/)
 })
 
 test('aprovar envia o texto exato, uma vez só, com nome e tempo de leitura', async () => {
@@ -107,7 +110,7 @@ test('fechar e abrir não perde nada, e um envio cortado no meio vira dúvida', 
   const arquivo = join(mkdtempSync(join(tmpdir(), 'telas-')), 'a.sqlite')
   const um = montar({ banco: abrirBanco(arquivo, carregarPolitica()) }); await um.ver('/')
   const antes = casos(um.p.banco), c = primeiro(um.p)
-  um.p.banco.prepare("insert into respostas (caso, revisao, texto, editado, aprovado_por, aprovado_em, situacao) values (?, 1, ?, 0, 'Júlia', 'x', 'enviando')").run(c.id, c.texto)
+  um.p.banco.prepare("insert into respostas (caso, revisao, texto, da_ia, editado, aprovado_por, aprovado_em, situacao) values (?, 1, ?, 1, 0, 'Júlia', 'x', 'enviando')").run(c.id, c.texto)
   um.p.banco.close()
   const dois = montar({ banco: abrirBanco(arquivo, carregarPolitica()) }); await dois.ver('/')
   assert.deepEqual(casos(dois.p.banco), antes.map((x) => x.id === c.id ? { ...x, situacao: 'incerto' } : x))
@@ -166,7 +169,72 @@ test('a demora da loja não tira o direito do cliente', () => {
   const pedido: Pedido = { numero: '123456', contato: 'a@x', produto: 'fone', comprado: '2026-12-10', prometido: '2026-12-20', entregue: '2026-12-20', nova_data: null, conserto_desde: null }
   const id = { assuntos: [{ tipo: 'arrependimento' as const, pedido: '123456' }], alertas: [] }, politica = carregarPolitica()
   assert.equal(responder(id, 'Quero devolver.', [pedido], '2026-12-30', politica).destino, 'pessoa')
-  assert.equal(responderNoDiaCerto(id, 'Quero devolver.', [pedido], '2026-12-26', '2026-12-30', politica).destino, 'rascunho')
+  assert.equal(responderNoDiaCerto(id, 'Quero devolver.', [pedido], '2026-12-26', '2026-12-30', politica).motivo, 'falta', 'uma pessoa resolve, em vez de um não')
+})
+
+test('mensagem nova durante o envio não some, e mudar a política no meio não gera segunda resposta', async () => {
+  const { p, ver, mandar } = montar(); await ver('/')
+  const [a, b] = casos(p.banco).filter((c) => c.situacao === 'rascunho') as [ReturnType<typeof primeiro>, ReturnType<typeof primeiro>]
+  const enviar = p.chamados.enviar.bind(p.chamados)
+  p.chamados.enviar = async (e, x) => {
+    if (e === a.externo) { p.chamados.fila = p.chamados.fila.map((f) => f.externo === e ? { ...f, mensagem: 'Pegou fogo, estou no hospital.', recebido: `${HOJE}T15:00:01Z` } : f); await receber(p) }
+    else { const beatriz = USUARIOS[2]!; const id = abrirRascunho(p, beatriz); salvarRascunho(p, beatriz, id, impressaoDaPolitica(emEdicao(p)!), [{ codigo: 'A1', texto: emEdicao(p)!.regras[0]!.texto, campos: { dias: '15' } }]); publicar(p, USUARIOS[3]!, id, impressaoDaPolitica(emEdicao(p)!), true) }
+    await enviar(e, x)
+  }
+  await mandar(`/caso/${a.id}/aprovar`, dados(a)); await ver('/')
+  assert.deepEqual([caso(p.banco, a.id)!.situacao, caso(p.banco, a.id)!.motivo], ['pessoa', 'acidente'])
+  await mandar(`/caso/${b.id}/aprovar`, dados(b)); await ver('/')
+  assert.deepEqual([caso(p.banco, b.id)!.situacao, caso(p.banco, b.id)!.revisao], ['enviado', 1])
+})
+
+test('esconder o endereço não esconde a ameaça escrita ao lado', async () => {
+  const { p, ver } = montar(), f = p.chamados.fila[0]!
+  p.chamados.fila = [{ ...f, mensagem: 'Deixaram o pacote na rua e agora vou ao Procon processar a loja' }]; await ver('/')
+  assert.deepEqual([caso(p.banco, 1)!.situacao, caso(p.banco, 1)!.motivo], ['pessoa', 'processo'])
+})
+
+test('política publicada enquanto o modelo pensa já vale, inclusive para mensagem de ontem', async () => {
+  const { p, ver } = montar(), gravado = p.entendimento
+  let publicou = false
+  p.entendimento = { nome: 'lento', entender: async (m, x) => {
+    if (!publicou) { publicou = true; const id = abrirRascunho(p, USUARIOS[2]!); salvarRascunho(p, USUARIOS[2]!, id, impressaoDaPolitica(emEdicao(p)!), [{ codigo: 'A1', texto: emEdicao(p)!.regras[0]!.texto, campos: { dias: '15' } }]); publicar(p, USUARIOS[3]!, id, impressaoDaPolitica(emEdicao(p)!), true) }
+    return gravado.entender(m, x)
+  } }
+  await ver('/')
+  const c = casos(p.banco).find((x) => x.situacao === 'rascunho' && x.regras.includes('A1') && dia(x.recebido) < HOJE)!
+  assert.equal(c.versao_politica, 2)
+  const pedido = c.pedidos.find((x) => x.numero === c.assuntos.find((a) => a.tipo === 'arrependimento')!.pedido) ?? c.pedidos[0]!
+  assert.ok(c.texto!.includes(porExtenso(somarDias(pedido.entregue!, 15))), c.texto!)
+})
+
+test('mudar só o texto de uma regra manda os casos dela para uma pessoa, e o efeito aparece antes', async () => {
+  const { p } = montar(), id = abrirRascunho(p, USUARIOS[2]!)
+  salvarRascunho(p, USUARIOS[2]!, id, impressaoDaPolitica(emEdicao(p)!), [{ codigo: 'A3', texto: 'É por conta do cliente.', campos: {} }])
+  const e = efeito(p, emEdicao(p)!, todos)
+  assert.ok(e.mudaram.length > 20 && e.mudaram.every((m) => /texto da regra A3 mudou/.test(m.depois)))
+  assert.ok(salvarRascunho(p, USUARIOS[2]!, id, impressaoDaPolitica(emEdicao(p)!), [{ codigo: 'A3', texto: ' ', campos: {} }]).some((x) => /vazio/.test(x)))
+})
+
+test('erro qualquer no envio vira dúvida, e a dúvida continua na tela depois de mensagem nova', async () => {
+  const { p, ver, mandar } = montar(); await ver('/')
+  const c = primeiro(p), enviar = p.chamados.enviar
+  p.chamados.enviar = async () => { throw new TypeError('fetch failed') }
+  await mandar(`/caso/${c.id}/aprovar`, dados(c))
+  assert.equal(caso(p.banco, c.id)!.situacao, 'incerto')
+  p.chamados.enviar = enviar
+  p.chamados.fila = p.chamados.fila.map((f) => f.externo === c.externo ? { ...f, recebido: `${HOJE}T15:00:01Z` } : f)
+  await ver('/')
+  assert.equal(caso(p.banco, c.id)!.revisao, 2, 'a mesma mensagem mandada de novo conta como nova')
+  assert.match((await ver(`/caso/${c.id}`)).texto, /não confirmou um envio/)
+  await mandar(`/caso/${c.id}/incerto`, { chegou: 'sim' })
+  assert.notEqual(caso(p.banco, c.id)!.situacao, 'enviado')
+})
+
+test('nenhuma resposta promete uma data que já passou', () => {
+  const pedido: Pedido = { numero: '123456', contato: 'a@x', produto: 'fone', comprado: '2026-12-10', prometido: '2026-12-20', entregue: '2026-12-20', nova_data: null, conserto_desde: null }
+  const id = { assuntos: [{ tipo: 'arrependimento' as const, pedido: '123456' }], alertas: [] }
+  const r = responderNoDiaCerto(id, 'Quero devolver.', [pedido], '2026-12-26', '2026-12-29', carregarPolitica())
+  assert.deepEqual([r.destino, r.explicacao], ['pessoa', 'A resposta traria uma data que já passou.'])
 })
 
 test('com todos os assuntos no mesmo dia, as telas decidem igual ao código que foi para a prova', () => {
@@ -175,7 +243,7 @@ test('com todos os assuntos no mesmo dia, as telas decidem igual ao código que 
   for (const { caso: c, id } of todos) {
     const chamado = preparar(c)
     if (!id || chamado.barrado) continue
-    const a = responder(id, chamado.mensagem, chamado.pedidos, c.hoje, politica), b = responderNoDiaCerto(id, chamado.mensagem, chamado.pedidos, c.hoje, c.hoje, politica)
+    const d = decidirTudo(id, chamado.pedidos, c.hoje, politica, chamado.mensagem), a = 'barrado' in d ? d.barrado : fechar(respostaPronta(d.cabem), id, d.cabem, d.regras), b = responderNoDiaCerto(id, chamado.mensagem, chamado.pedidos, c.hoje, c.hoje, politica)
     assert.deepEqual([b.destino, b.motivo, b.texto, b.regras], [a.destino, a.motivo, a.texto, a.regras], c.id); n++
   }
   assert.ok(n > 250, String(n))

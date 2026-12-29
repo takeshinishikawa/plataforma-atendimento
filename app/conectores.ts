@@ -9,8 +9,8 @@ import type { Identificacao, Pedido } from '../src/tipos.ts'
 
 export type CasoExterno = { externo: string; remetente: string; recebido: string; mensagem: string }
 export type Aprovacao = { texto: string; por: string; chave: string }
-/** O sistema de chamados não confirmou. Pode ter enviado ou não. */
-export class EnvioIncerto extends Error {}
+/** O sistema de chamados disse não, com clareza. Qualquer outro erro conta como dúvida. */
+export class EnvioRecusado extends Error {}
 
 export interface Chamados {
   novos(): Promise<CasoExterno[]>
@@ -30,10 +30,10 @@ export class ChamadosSimulado implements Chamados {
   async novos() { return this.fila }
   async anotar(externo: string, nota: string) { this.notas.push({ externo, nota }) }
   async enviar(externo: string, a: Aprovacao) {
-    if (!a.por.trim()) throw new Error('Envio recusado: falta o nome de quem aprovou.')
-    if (this.falha === 'recusado') throw new Error('O sistema de chamados recusou o envio.')
+    if (!a.por.trim()) throw new EnvioRecusado('Falta o nome de quem aprovou.')
+    if (this.falha === 'recusado') throw new EnvioRecusado('O sistema de chamados recusou o envio.')
     if (!this.enviados.some((e) => e.chave === a.chave)) this.enviados.push({ externo, ...a })
-    if (this.falha === 'incerto') throw new EnvioIncerto('O sistema de chamados não confirmou o envio.')
+    if (this.falha === 'incerto') throw new Error('O sistema de chamados não confirmou o envio.')
   }
 }
 export class PedidosSimulado implements Pedidos {

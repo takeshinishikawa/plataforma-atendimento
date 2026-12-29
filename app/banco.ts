@@ -1,7 +1,7 @@
 // O banco é um arquivo SQLite. Um programa só escreve nele.
 import Database from 'better-sqlite3'
 import type { Politica, Regra, Versao } from '../src/politica.ts'
-import type { Assunto, Pedido } from '../src/tipos.ts'
+import type { Alerta, Assunto, Pedido } from '../src/tipos.ts'
 
 export type Papel = 'atendente' | 'lider' | 'juridico' | 'ti'
 export type Usuario = { id: string; nome: string; papel: Papel }
@@ -15,7 +15,7 @@ export const PAPEIS: Record<Papel, string> = { atendente: 'atendente', lider: 'l
 export type Situacao = 'novo' | 'rascunho' | 'pessoa' | 'enviado' | 'incerto'
 export type CasoGuardado = {
   id: number; externo: string; remetente: string; recebido: string; mensagem: string; pedidos: Pedido[]; situacao: Situacao; motivo: string | null; explicacao: string | null
-  assuntos: Assunto[]; regras: string[]; tarefas: string[]; texto: string | null; revisao: number; versao_politica: number | null; modelo: string | null; preparado: string | null; erro: string | null
+  alertas: Alerta[]; assuntos: Assunto[]; regras: string[]; tarefas: string[]; texto: string | null; revisao: number; versao_politica: number | null; modelo: string | null; preparado: string | null; erro: string | null
 }
 export type VersaoGuardada = { id: number; versao: number | null; situacao: 'rascunho' | 'publicada' | 'descartada'; regras: Regra[]; editores: string[]; aprovada_por: string | null; vigente_desde: string | null; baseada_em: number | null }
 
@@ -23,11 +23,11 @@ const ESQUEMA = `
 create table if not exists casos (
   id integer primary key, externo text not null unique, remetente text not null, recebido text not null, mensagem text not null, pedidos text not null,
   situacao text not null default 'novo' check (situacao in ('novo','rascunho','pessoa','enviado','incerto')),
-  motivo text, explicacao text, assuntos text not null default '[]', regras text not null default '[]', tarefas text not null default '[]', texto text,
+  motivo text, explicacao text, alertas text not null default '[]', assuntos text not null default '[]', regras text not null default '[]', tarefas text not null default '[]', texto text,
   revisao integer not null default 1, versao_politica integer, modelo text, preparado text, erro text
 ) strict;
 create table if not exists respostas (
-  id integer primary key, caso integer not null references casos(id), revisao integer not null, texto text not null, editado integer not null,
+  id integer primary key, caso integer not null references casos(id), revisao integer not null, texto text not null, da_ia integer not null, editado integer not null,
   aprovado_por text not null check (length(aprovado_por) > 0), aprovado_em text not null, segundos integer,
   situacao text not null check (situacao in ('enviando','enviado','incerto','falhou'))
 ) strict;
@@ -62,7 +62,7 @@ export function abrirBanco(arquivo: string, inicial: Politica): Banco {
   return b
 }
 
-const lerCaso = (l: Record<string, unknown>): CasoGuardado => ({ ...l, ...Object.fromEntries(['pedidos', 'assuntos', 'regras', 'tarefas'].map((c) => [c, JSON.parse(l[c] as string)])) }) as CasoGuardado
+const lerCaso = (l: Record<string, unknown>): CasoGuardado => ({ ...l, ...Object.fromEntries(['pedidos', 'alertas', 'assuntos', 'regras', 'tarefas'].map((c) => [c, JSON.parse(l[c] as string)])) }) as CasoGuardado
 export const caso = (b: Banco, id: number): CasoGuardado | null => { const l = b.prepare('select * from casos where id = ?').get(id) as Record<string, unknown> | undefined; return l ? lerCaso(l) : null }
 export const casos = (b: Banco): CasoGuardado[] => (b.prepare('select * from casos order by recebido, id').all() as Record<string, unknown>[]).map(lerCaso)
 

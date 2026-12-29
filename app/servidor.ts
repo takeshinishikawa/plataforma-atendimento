@@ -13,10 +13,9 @@ import { Ollama } from '../src/modelo.ts'
 import { carregarPolitica } from '../src/politica.ts'
 import { abrirBanco, caso, casos, politicaPublicada, registrar, USUARIOS } from './banco.ts'
 import { ChamadosSimulado, demonstracao, EntendimentoGravado, EntendimentoModelo, exemplos, PedidosSimulado, type Exemplo } from './conectores.ts'
-import { abrirRascunho, comoVersao, descartar, diferencas, efeito, emEdicao, publicadas, publicar, salvarRascunho } from './politicas.ts'
+import { abrirRascunho, impedimentos, descartar, diferencas, efeito, emEdicao, publicadas, publicar, salvarRascunho } from './politicas.ts'
 import { aprovar, dia, prepararFila, receber, Recusa, rejeitar, resolverIncerto, type Pecas } from './servico.ts'
 import { ESTILO, lista, mudanca, pagina, painel, politicaPublicadaTela, umCaso, type Contexto, type Registro } from './telas.ts'
-import { problemas } from '../src/politica.ts'
 
 const LIMITES = JSON.parse(readFileSync(new URL('../config/limites.json', import.meta.url), 'utf8')) as { resposta: { prazo_dias: number; alerta_no_dia: number }; tela: { aprovacao_rapida_segundos: number } }
 const VOLTAR = html`<p><a href="/">Voltar para os casos</a></p>`
@@ -29,9 +28,9 @@ export function criarApp(p: Pecas, todos: Exemplo[]) {
   /** Recebe e prepara. Um de cada vez, mesmo que duas telas peçam juntas. */
   const passo = () => andando ??= (async () => { await receber(p); await prepararFila(p) })().catch((e: Error) => registrar(p.banco, p.agora(), 'sistema', 'falha ao preparar a fila', null, e.message)).finally(() => { andando = null })
   const quem = (c: Context) => USUARIOS.find((u) => u.id === getCookie(c, 'quem')) ?? null
-  const ctx = (c: Context, erro?: string): Contexto => ({ quem: quem(c), hoje: dia(p.agora()), aviso: AVISOS[c.req.query('ok') ?? ''], erro, entendimento: p.entendimento.nome })
+  const ctx = (c: Context, erro?: string): Contexto => ({ quem: quem(c), hoje: dia(p.agora()), aviso: AVISOS.get(c.req.query('ok') ?? ''), erro, entendimento: p.entendimento.nome })
   const registro = (id: number) => p.banco.prepare('select em, quem, acao, detalhe from registro where caso = ? order by id').all(id) as Registro[]
-  const AVISOS: Record<string, string> = { enviado: 'Resposta enviada.', rejeitado: 'Rascunho rejeitado. O caso agora é de uma pessoa.', salvo: 'Rascunho da política salvo.', publicada: 'Nova versão publicada. Os rascunhos abertos foram refeitos com ela.', descartada: 'Mudança descartada.', resolvido: 'Situação atualizada.' }
+  const AVISOS = new Map(Object.entries({ enviado: 'Resposta enviada.', rejeitado: 'Rascunho rejeitado. O caso agora é de uma pessoa.', salvo: 'Rascunho da política salvo.', publicada: 'Nova versão publicada. Os rascunhos abertos foram refeitos com ela.', descartada: 'Mudança descartada.', resolvido: 'Situação atualizada.' }))
 
   app.use(bodyLimit({ maxSize: 200_000 }))
   app.use(async (c, next) => {
@@ -58,11 +57,11 @@ export function criarApp(p: Pecas, todos: Exemplo[]) {
     setCookie(c, 'quem', u, { httpOnly: true, sameSite: 'Strict', path: '/' })
     return c.redirect('/', 303)
   })
-  app.get('/', async (c) => { await passo(); return c.html(pagina('Casos', ctx(c), lista(casos(p.banco), dia(p.agora()), LIMITES.resposta))) })
+  app.get('/', async (c) => { await Promise.race([passo(), new Promise((ok) => setTimeout(ok, 1500).unref())]); return c.html(pagina('Casos', ctx(c), lista(casos(p.banco), dia(p.agora()), LIMITES.resposta))) })
   app.get('/caso/:id', (c) => {
     const x = caso(p.banco, Id.parse(c.req.param('id')))
     if (!x) return c.html(pagina('Caso não encontrado', ctx(c), VOLTAR), 404)
-    return c.html(pagina(`Caso ${x.id}`, ctx(c), umCaso(x, ctx(c), politicaPublicada(p.banco), registro(x.id), p.agora().getTime())))
+    return c.html(pagina(`Caso ${x.id}`, ctx(c), umCaso(x, ctx(c), politicaPublicada(p.banco), registro(x.id), p.agora().getTime(), Boolean(p.banco.prepare("select 1 from respostas where caso = ? and situacao = 'incerto'").get(x.id)))))
   })
   app.post('/caso/:id/aprovar', async (c) => {
     const id = Id.parse(c.req.param('id'))
@@ -89,7 +88,7 @@ export function criarApp(p: Pecas, todos: Exemplo[]) {
   app.get('/politica/mudanca', (c) => {
     const v = emEdicao(p)
     if (!v) return c.redirect('/politica', 303)
-    const erros = problemas(comoVersao(v))
+    const erros = impedimentos(v)
     return c.html(pagina('Mudança na política', ctx(c), mudanca(v, quem(c), erros, diferencas(p, v), erros.length ? null : efeito(p, v, todos))))
   })
   app.post('/politica/salvar', async (c) => {
@@ -113,20 +112,25 @@ export function criarApp(p: Pecas, todos: Exemplo[]) {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href.toLowerCase().endsWith('/servidor.ts')) {
-  const pasta = process.env['DADOS'] ?? fileURLToPath(new URL('./dados/', import.meta.url))
-  mkdirSync(pasta, { recursive: true })
-  const banco = abrirBanco(join(pasta, 'demonstracao.sqlite'), carregarPolitica())
-  // A fila de exemplo nasce uma vez. O dia em que nasceu fica no banco, para fechar e abrir sem perder nem repetir nada.
-  let inicio = banco.pragma('user_version', { simple: true }) as number
-  if (!inicio) { inicio = Number(dia(new Date()).replaceAll('-', '')); banco.pragma(`user_version = ${inicio}`) }
-  const todos = exemplos(), demo = demonstracao(todos, String(inicio).replace(/(....)(..)(..)/, '$1-$2-$3'))
   const comModelo = process.argv.includes('--modelo')
-  const p: Pecas = {
-    banco, chamados: new ChamadosSimulado(demo.fila), pedidos: new PedidosSimulado(demo.pedidos), agora: () => new Date(),
-    entendimento: comModelo ? new EntendimentoModelo('qwen3.5:9b, neste computador', new Ollama('http://127.0.0.1:11434', 'qwen3.5:9b', '', true)) : new EntendimentoGravado(todos),
+  const montar = () => {
+    const pasta = process.env['DADOS'] ?? fileURLToPath(new URL('./dados/', import.meta.url))
+    mkdirSync(pasta, { recursive: true })
+    const banco = abrirBanco(join(pasta, 'demonstracao.sqlite'), carregarPolitica())
+    // A fila de exemplo nasce uma vez. O dia em que nasceu fica no banco, para fechar e abrir sem perder nem repetir nada.
+    let inicio = banco.pragma('user_version', { simple: true }) as number
+    if (!inicio) { inicio = Number(dia(new Date()).replaceAll('-', '')); banco.pragma(`user_version = ${inicio}`) }
+    const todos = exemplos(), demo = demonstracao(todos, String(inicio).replace(/(....)(..)(..)/, '$1-$2-$3'))
+    return criarApp({
+      banco, chamados: new ChamadosSimulado(demo.fila), pedidos: new PedidosSimulado(demo.pedidos), agora: () => new Date(),
+      entendimento: comModelo ? new EntendimentoModelo('qwen3.5:9b, neste computador', new Ollama('http://127.0.0.1:11434', 'qwen3.5:9b', '', true)) : new EntendimentoGravado(todos),
+    }, todos)
   }
   const porta = Number(process.env['PORTA'] ?? 4310)
-  const s = serve({ fetch: criarApp(p, todos).fetch, hostname: '127.0.0.1', port: porta }, () => {
+  let app: ReturnType<typeof criarApp> | undefined
+  // O banco só abre depois que a porta é nossa: uma segunda janela não mexe no que a primeira está fazendo.
+  const s = serve({ fetch: (r) => (app ??= montar()).fetch(r), hostname: '127.0.0.1', port: porta }, () => {
+    app ??= montar()
     const endereco = `http://127.0.0.1:${porta}/`
     console.log(`As telas estão em ${endereco}\nPara fechar, feche esta janela.`)
     if (process.platform === 'win32' && !process.env['SEM_NAVEGADOR']) spawn('cmd', ['/c', 'start', '', endereco], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref()

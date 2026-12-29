@@ -50,21 +50,21 @@ Comprado em ${data(p.comprado)}
 Entrega prometida para ${data(p.prometido)}
 ${p.entregue ? `Entregue em ${data(p.entregue)}` : `Ainda não entregue${p.nova_data ? `, nova data ${data(p.nova_data)}` : ''}`}${p.conserto_desde ? `\nEm conserto desde ${data(p.conserto_desde)}` : ''}</div>`
 
-export function umCaso(c: CasoGuardado, x: Contexto, politica: Politica, registro: Registro[], aberto: number) {
+export function umCaso(c: CasoGuardado, x: Contexto, politica: Politica, registro: Registro[], aberto: number, duvida: boolean) {
   const usadas = c.regras.length && c.pedidos.length ? preencher(regrasDoPedido(politica, (c.pedidos.find((p) => c.assuntos.some((a) => a.pedido === p.numero)) ?? c.pedidos[0]!).comprado, dia(c.preparado ?? c.recebido)).regras).filter((r) => c.regras.includes(r.codigo)) : []
   const pode = x.quem?.papel === 'atendente' || x.quem?.papel === 'lider'
   const trava = html`<input type="hidden" name="impressao" value="${impressao(c)}"><input type="hidden" name="aberto" value="${aberto}">`
   return html`<p><strong>${SITUACAO[c.situacao]}</strong>, recebido em ${hora(c.recebido)}</p>
+${duvida ? html`<h2>O sistema de chamados não confirmou um envio</h2><p>Abra o caso lá e veja se a resposta chegou. Nada é reenviado sozinho.</p>
+${pode ? html`<form method="post" action="/caso/${c.id}/incerto"><button name="chegou" value="sim">Chegou</button> <button name="chegou" value="nao">Não chegou</button></form>` : ''}` : ''}
 ${c.situacao === 'rascunho' ? html`<div class="colunas"><div><h2>O programa conferiu</h2><ul><li>O pedido é de quem escreveu.</li><li>Prazos e datas vieram da política e do pedido.</li><li>Toda regra citada existe na versão ${c.versao_politica}.</li></ul></div>
 <div><h2>Confira você</h2><ul><li>A IA entendeu o assunto: ${c.assuntos.map((a) => `${a.tipo}${a.pedido ? ` (${a.pedido})` : ''}`).join(', ')}.</li><li>O texto responde tudo o que o cliente perguntou.</li><li>Nada na mensagem pede outro cuidado.</li></ul></div></div>` : ''}
 ${c.situacao === 'pessoa' ? html`<p class="alerta">A IA não escreveu nada. ${c.explicacao}</p>` : ''}
-<div class="colunas"><section><h2>Mensagem do cliente</h2><div class="bloco">${c.mensagem}</div></section>
+<div class="colunas"><section><h2>Mensagem do cliente</h2><div class="bloco">${c.mensagem}</div>${/\[[^\]]+\]/.test(c.mensagem) ? html`<p class="fraco">Entre colchetes está o que foi escondido por ser dado pessoal. O original fica no sistema de chamados.</p>` : ''}</section>
 <section><h2>Pedidos deste cliente</h2>${c.pedidos.length ? c.pedidos.map(umPedido) : html`<p>Nenhum pedido com este contato.</p>`}</section>
 ${usadas.length ? html`<section><h2>Regras usadas</h2>${usadas.map((r) => html`<p><strong>${r.codigo}. ${r.titulo}.</strong> ${r.texto}</p>`)}</section>` : ''}</div>
 ${c.tarefas.length ? html`<h2>Para a loja fazer</h2><ul>${c.tarefas.map((t) => html`<li>${t}</li>`)}</ul>` : ''}
-${c.situacao === 'enviado' ? '' : c.situacao === 'incerto' ? html`<h2>O sistema de chamados não confirmou o envio</h2><p>Abra o caso lá e veja se a resposta chegou. Nada é reenviado sozinho.</p>
-${pode ? html`<form method="post" action="/caso/${c.id}/incerto"><button name="chegou" value="sim">Chegou</button> <button name="chegou" value="nao">Não chegou</button></form>` : ''}`
-: pode ? html`<form method="post" action="/caso/${c.id}/aprovar">${trava}<h2><label for="texto">Resposta ao cliente</label></h2><textarea id="texto" name="texto" rows="14" maxlength="${MAXIMO_RESPOSTA}" required>
+${c.situacao === 'enviado' ? '' : c.situacao === 'incerto' ? '' : pode ? html`<form method="post" action="/caso/${c.id}/aprovar">${trava}<h2><label for="texto">Resposta ao cliente</label></h2><textarea id="texto" name="texto" rows="14" maxlength="${MAXIMO_RESPOSTA}" required>
 ${c.texto ?? ''}</textarea><p><button class="sim">Aprovar e enviar como ${x.quem!.nome}</button></p></form>
 ${c.situacao === 'rascunho' ? html`<form method="post" action="/caso/${c.id}/rejeitar">${trava}<label for="porque">O que está errado no rascunho?</label><input id="porque" name="porque" type="text" maxlength="300" required><p><button>Rejeitar</button></p></form>` : ''}`
 : html`${c.texto ? html`<h2>Rascunho</h2><div class="bloco">${c.texto}</div>` : ''}<p>Só atendente ou líder responde.</p>`}
@@ -95,7 +95,7 @@ ${ef && difs.length ? html`<h2>Efeito nas respostas</h2><p>Testei ${ef.testados}
 ${ef.mudaram.slice(0, 5).map((m) => html`<details class="regra"><summary>${m.mensagem.slice(0, 120)}</summary><p class="fraco">Antes</p><div class="bloco">${m.antes}</div><p class="fraco">Depois</p><div class="bloco">${m.depois}</div></details>`)}` : ''}
 ${aprova && ef && difs.length ? html`<form method="post" action="/politica/publicar">${visto}<p><label><input type="checkbox" name="viu" value="sim" required> Li a mudança e vi o efeito nas respostas</label></p><button class="sim">Aprovar e publicar como ${quem!.nome}</button></form>`
 : html`<p>Para publicar, alguém do jurídico que não editou precisa aprovar.</p>`}
-${edita ? html`<h2>Editar</h2><p>Escreva os prazos nos campos, nunca no meio do texto. No texto, o campo aparece entre chaves duplas.</p><form method="post" action="/politica/salvar">${visto}
+${edita ? html`<h2>Editar</h2><p>Escreva os prazos nos campos, nunca no meio do texto. No texto, o campo aparece entre chaves duplas. As respostas prontas leem só os campos: se você mudar o texto de uma regra, os casos dela vão para uma pessoa até alguém rever a resposta pronta.</p><form method="post" action="/politica/salvar">${visto}
 ${v.regras.map((r) => html`<div class="regra"><label for="t-${r.codigo}"><strong>${r.codigo}. ${r.titulo}</strong></label><textarea id="t-${r.codigo}" name="${r.codigo}" rows="3">
 ${r.texto}</textarea>${Object.entries(r.campos).map(([n, c]) => html`<p><label for="c-${r.codigo}-${n}">${n}${c.minimo_legal ? `, no mínimo ${c.minimo_legal}` : ''}${c.maximo_legal ? `, no máximo ${c.maximo_legal}` : ''} (${c.fonte})</label>${typeof c.valor === 'number' ? html`<input id="c-${r.codigo}-${n}" name="${r.codigo}.${n}" type="text" inputmode="numeric" value="${c.valor}">` : html`<textarea id="c-${r.codigo}-${n}" name="${r.codigo}.${n}" rows="3">
 ${c.valor.join('\n')}</textarea>`}</p>`)}</div>`)}<button class="sim">Salvar rascunho</button></form><form method="post" action="/politica/descartar">${visto}<p><button>Descartar a mudança</button></p></form>` : ''}`
@@ -109,7 +109,7 @@ const MOTIVOS: Record<string, string> = {
 export function painel(b: Banco, hoje: string, rapida: number, prazos: Prazos) {
   const um = (sql: string, ...v: unknown[]) => Number((b.prepare(sql).pluck().get(...v) as number | null) ?? 0)
   const prontos = um("select count(distinct caso) from registro where acao = 'rascunho pronto'"), decididos = um("select count(distinct caso) from registro where acao in ('rascunho pronto', 'encaminhado para uma pessoa')")
-  const ok = "from respostas where situacao = 'enviado'", enviadas = um(`select count(*) ${ok}`), deRascunho = um(`select count(*) ${ok} and exists (select 1 from casos c where c.id = caso and c.texto is not null)`)
+  const ok = "from respostas where situacao = 'enviado'", enviadas = um(`select count(*) ${ok}`), deRascunho = um(`select count(*) ${ok} and da_ia = 1`)
   const semEdicao = um(`select count(*) ${ok} and editado = 0`), rapidas = um(`select count(*) ${ok} and segundos < ?`, rapida), rejeitados = um("select count(*) from registro where acao = 'rascunho rejeitado'")
   const tempos = b.prepare(`select segundos ${ok} and segundos is not null order by segundos`).pluck().all() as number[]
   const atrasados = (b.prepare("select recebido from casos where situacao <> 'enviado'").pluck().all() as string[]).filter((r) => diasEntre(dia(r), hoje) >= prazos.prazo_dias).length
